@@ -1,4 +1,4 @@
-"""Passive Task Progress summaries for explicitly identified local chats."""
+"""Passive Task Progress summaries for the current chat."""
 import argparse
 from collections import Counter
 from contextlib import closing
@@ -39,8 +39,11 @@ def summarize(body):
 
 
 def snapshot(path, chats):
-    if not chats or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", c) for c in chats):
-        raise ValueError("Use explicit local chat IDs")
+    if len(chats) != 1 or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", c) for c in chats):
+        raise ValueError("Use one local chat ID")
+    bound = os.environ.get("CODEX_THREAD_ID")
+    if bound and chats[0] != bound:
+        raise ValueError("Session mismatch")
     result = {c: dict(planning=None, latestPlan=None, panelConnection="unknown",
                       visible="unknown") for c in chats}
     if not path.is_file():
@@ -61,7 +64,7 @@ def snapshot(path, chats):
             row = db.execute(
                 "SELECT body FROM progress WHERE chat=? AND "
                 "(completed IS NULL OR completed>?) ORDER BY position DESC LIMIT 1",
-                (chat, now - 14 * 86400),
+                (chat, now - 3 * 86400),
             ).fetchone()
             if row:
                 item["latestPlan"] = summarize(row[0])
@@ -70,12 +73,12 @@ def snapshot(path, chats):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("chat", nargs="*", help="Known chat ID (default: current chat)")
+    parser.add_argument("chat", nargs="?", help="Known chat ID (default: current chat)")
     args = parser.parse_args()
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
     try:
         data = snapshot(home / "task-progress/plans.sqlite",
-                        args.chat or [os.environ.get("CODEX_THREAD_ID", "")])
+                        [args.chat or os.environ.get("CODEX_THREAD_ID", "")])
     except (ValueError, sqlite3.Error, OSError, KeyError, TypeError):
         parser.error("Unable to read progress. Check chat ID and local store.")
     print(json.dumps(data, ensure_ascii=False))

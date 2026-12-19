@@ -85,8 +85,10 @@ class Catalog(unittest.TestCase):
                 for skill in (dest / "skills").glob("*/SKILL.md"):
                     check_skill(skill, skill.parent.name)
                 if name == "task-progress":
-                    subprocess.run([sys.executable, "-B", "smoke.py"], cwd=dest,
-                                   env=env, check=True, timeout=45)
+                    subprocess.run([sys.executable, "-B", str(ROOT / "tests/task-progress/support/smoke.py"),
+                                    str(dest)], cwd=home, env=env, check=True, timeout=45)
+            subprocess.run([sys.executable, "-B", str(ROOT / "tests/host.py")],
+                           cwd=home, env=env, check=True, timeout=40)
 
 
 if __name__ == "__main__":

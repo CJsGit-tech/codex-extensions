@@ -3,7 +3,7 @@
 from pathlib import Path
 
 HTML = Path(__file__).with_name("panel.html").read_text(encoding="utf-8")
-URI = "ui://task-progress/thread-v2"
+URI = "ui://task-progress/thread-v5"
 RESOURCE = {
     "uri": URI,
     "name": "Task Progress",
@@ -40,7 +40,7 @@ def descriptor(name, description, fields=()):
 
 tools = [
     descriptor(
-        "show_progress", "Only for an explicit native view request with no open or pending tracker. Pass showProgress from this chat’s planning or panel response as arguments on hosts without a thread binding."
+        "show_progress", "Show this conversation’s inline task checklist once. Pass showProgress from create, revise or panel. Reuse the existing view for updates."
     ),
     descriptor("panel_state", "Read the current chat checklist for the progress view."),
     descriptor(
@@ -55,8 +55,7 @@ tools[0].update(
     },
 )
 
-# The same HTML is used by the browser fallback. In the MCP iframe, route only
-# the two existing panel requests through the host. No loopback access required.
+# The panel communicates only through the MCP host.
 BRIDGE = """
 <script>
 (() => {
@@ -93,7 +92,7 @@ BRIDGE = """
       if(msg.params?.structuredContent?.plans && window.render) window.render(msg.params.structuredContent);
     }
     if(msg.method==='ui/notifications/host-context-changed') safeArea(msg.params);
-    if(msg.method==='ui/resource-teardown') post({id:msg.id,result:{}});
+    if(msg.method==='ui/resource-teardown') { window.stopProgress?.(); post({id:msg.id,result:{}}); }
     if(msg.method || !pending.has(msg.id)) return;
     if(event.origin && event.origin!=='null') origin=event.origin;
     pending.get(msg.id)(msg);
@@ -101,7 +100,7 @@ BRIDGE = """
   });
   async function connect() {
     const result=await request('ui/initialize',{
-      appInfo:{name:'Task Progress',version:'0.4.0'},
+      appInfo:{name:'Task Progress',version:'0.5.2'},
       protocolVersion:'2026-01-26',appCapabilities:{availableDisplayModes:['fullscreen','inline']}
     });
     post({method:'ui/notifications/initialized',params:{}});
@@ -140,7 +139,7 @@ def handle(method, params, dispatch, scoped=None):
                     "_meta": {
                         "openai/ui": {
                             "availableDisplayModes": ["fullscreen", "inline"],
-                            "preferredDisplayMode": "fullscreen",
+                            "preferredDisplayMode": "inline",
                         }
                     },
                 }
@@ -170,7 +169,7 @@ def handle(method, params, dispatch, scoped=None):
         state = scoped(key, action, args) if key else dispatch(action, args)
     except Exception:
         return error(
-            "Progress unavailable. Open the local panel link in the intended chat."
+            "Progress unavailable. Request a fresh inline view in this chat."
         )
     return {
         "content": [

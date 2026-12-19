@@ -7,7 +7,7 @@ import sqlite3
 import time
 from contextlib import closing
 
-TTL = 14 * 86400
+TTL = 3 * 86400
 PLANNING_TTL = 180
 STATES = {"running", "passed", "failed", "blocked", "skipped"}
 OPEN = {"failed", "blocked", "skipped"}

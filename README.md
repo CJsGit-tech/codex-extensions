@@ -6,7 +6,7 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | --- | --- | --- |
 | [Ambition](skills/ambition/) · 0.1.0 | Turn “build a dashboard” into a prompt with a concrete decision and acceptance criteria. | Codex skills |
 | [Diagram Studio](plugins/diagram-studio/) · 0.5.0 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
-| [Task Progress](plugins/task-progress/) · 0.4.0 | Follow task steps, evidence and reruns in a local sidebar. | macOS, Codex Desktop, Python 3.10+ |
+| [Task Progress](plugins/task-progress/) · 0.5.2 | Track steps and check types in the current chat. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
 
 ## Install only what you need
 
@@ -35,7 +35,7 @@ Restart Codex and try a prompt in a fresh conversation. [Installation and verifi
 
 ## From idea to evidence
 
-| Ambition · sample exchange | Diagram Studio · sample flow | Task Progress · [panel preview](plugins/task-progress/assets/panel-light.png) |
+| Ambition · sample exchange | Diagram Studio · sample flow | Task Progress · [panel preview](examples/task-progress/compact.png) |
 | --- | --- | --- |
 | **You** — Build a dashboard. <br> **Codex** — Which decision should it support? <br> **You** — Choose late orders to expedite. | Checkout → Payment timeout → Retry with the same key | ✓ Read requirements <br> ✓ Build view <br> ✗ Check overdue orders |
 

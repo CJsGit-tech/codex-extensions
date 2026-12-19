@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3] / "plugins/task-progress"
 
 
 def test_mcp_round_trip():
@@ -55,5 +55,7 @@ def test_mcp_round_trip():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without Python optimization.")
+    if len(sys.argv) == 2:
+        ROOT = Path(sys.argv[1]).resolve()
     test_mcp_round_trip()
     print("PASS test_mcp_round_trip (hook, discovery, progress, isolation, status)")

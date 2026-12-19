@@ -11,11 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import engine
 
 
-def lookup(path, plan, step, check, revision, chat=None):
+def lookup(path, plan, step, check, revision, chat):
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
-        for owner, body in db.execute("SELECT chat,body FROM progress WHERE id=?", (plan,)):
-            if chat is not None and owner != chat:
-                continue
+        for owner, body in db.execute("SELECT chat,body FROM progress WHERE chat=? AND id=?", (chat, plan)):
             saved = engine.load_plan(body)
             for item in saved["steps"]:
                 if item["id"] != step:
@@ -27,17 +25,15 @@ def lookup(path, plan, step, check, revision, chat=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__,
-        usage="%(prog)s [--find | CHAT] PLAN STEP CHECK REVISION")
-    parser.add_argument("--find", action="store_true", help="List matching chat IDs without changing anything")
-    parser.add_argument("chat", nargs="?")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("chat")
     parser.add_argument("plan")
     parser.add_argument("step")
     parser.add_argument("check")
     parser.add_argument("revision", type=int)
     args = parser.parse_args()
-    if args.find == bool(args.chat):
-        parser.error("Specify either --find or a chat ID")
+    if os.environ.get("CODEX_THREAD_ID"):
+        parser.error("Confirm personally in a separate interactive terminal")
     db = Path(os.environ.get("CODEX_HOME") or Path.home()/".codex").expanduser() / "task-progress/plans.sqlite"
     matches = list(lookup(db, args.plan, args.step, args.check, args.revision, args.chat))
     if not matches:
@@ -47,9 +43,7 @@ def main():
         print("Chat", repr(owner), "Plan", repr(plan), "Step", repr(step))
         print("Check", repr(row["title"]), "Revision", args.revision)
         print("Expected", repr(row["expected"]))
-    if args.find:
-        return
-    if os.environ.get("CODEX_THREAD_ID") or not (sys.stdin.isatty() and sys.stdout.isatty()):
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
         parser.error("Confirm personally in a separate interactive terminal")
     observation = input("What did you verify? Do not include secrets. ").strip()
     if not observation or input("Type CONFIRM to approve this check: ") != "CONFIRM":
