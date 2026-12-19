@@ -45,6 +45,20 @@ class Catalog(unittest.TestCase):
             data = (gallery / "jpg" / (name + ".jpg")).read_bytes()
             self.assertTrue(data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"))
 
+    def test_ambition_plugin(self):
+        root = ROOT / "plugins/ambition"
+        manifest = json.loads((root / "plugin.json").read_text())
+        overlay = json.loads((root / ".codex-plugin/plugin.json").read_text())
+        ui = manifest["extensions"]["com.openai"]["interface"]
+        self.assertEqual(ui, overlay["interface"])
+        self.assertEqual(manifest["version"], overlay["version"])
+        self.assertEqual(ui["composerIcon"], "./assets/icon.png")
+        self.assertEqual(ui["logo"], ui["composerIcon"])
+        self.assertEqual((root / ui["logo"]).read_bytes()[:24], bytes.fromhex(
+            "89504e470d0a1a0a0000000d494844520000020000000200"))
+        skill = Path("skills/ambition/SKILL.md")
+        self.assertEqual((root / skill).read_bytes(), (ROOT / skill).read_bytes())
+
     def test_clean_install(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)

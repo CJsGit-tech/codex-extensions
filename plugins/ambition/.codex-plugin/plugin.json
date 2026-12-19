@@ -1,0 +1,32 @@
+{
+  "name": "ambition",
+  "description": "Develop a rough idea into a precise prompt through targeted questions.",
+  "version": "0.1.1",
+  "skills": "./skills/",
+  "keywords": [
+    "prompts",
+    "planning"
+  ],
+  "interface": {
+    "displayName": "Ambition",
+    "shortDescription": "Turn ideas into clear prompts",
+    "longDescription": "Explore goals, evidence, perspectives, efficiency and prerequisites. Receive a reusable prompt while retaining control of execution.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Help me rewrite a prompt for an order dashboard."
+    ],
+    "developerName": "CJsGit-tech",
+    "websiteURL": "https://github.com/CJsGit-tech/codex-extensions",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#FF601C"
+  },
+  "author": {
+    "name": "CJsGit-tech"
+  },
+  "repository": "https://github.com/CJsGit-tech/codex-extensions",
+  "homepage": "https://github.com/CJsGit-tech/codex-extensions"
+}

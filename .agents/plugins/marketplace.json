@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "ambition",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ambition"
+      },
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      }
+    },
+    {
       "name": "diagram-studio",
       "source": {
         "source": "local",

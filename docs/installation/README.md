@@ -2,7 +2,7 @@
 
 Use Git and a signed-in Codex client. For plugins, check that `codex plugin marketplace add --help` is available. These instructions use the CLI and a local clone registered by absolute path. Keep that clone in place.
 
-Follow the [quick start](../../README.md). To install Ambition manually from the clone on macOS or Linux, run this from the root. It refuses to replace an existing directory.
+Follow the [quick start](../../README.md). For `@Ambition`, install the plugin with `codex plugin add ambition@codex-extensions` after registering the marketplace. To install only the standalone `$ambition` skill manually from the clone on macOS or Linux, run this from the root. It refuses to replace an existing directory.
 
 ```sh
 dest="${CODEX_HOME:-$HOME/.codex}/skills"

@@ -4,7 +4,7 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 
 | Extension | Try it | Requirements |
 | --- | --- | --- |
-| [Ambition](skills/ambition/) · 0.1.0 | Turn “build a dashboard” into a prompt with a concrete decision and acceptance criteria. | Codex skills |
+| [Ambition](plugins/ambition/) · 0.1.1 | Turn “build a dashboard” into a prompt with a concrete decision and acceptance criteria. | Codex plugins |
 | [Diagram Studio](plugins/diagram-studio/) · 0.5.0 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
 | [Task Progress](plugins/task-progress/) · 0.5.2 | Track steps and check types in the current chat. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
 
@@ -17,19 +17,16 @@ git clone https://github.com/CJsGit-tech/codex-extensions.git
 cd codex-extensions
 ```
 
-**Ambition** runs as a standalone skill. In Codex, ask:
-
-```text
-$skill-installer Install skills/ambition from https://github.com/CJsGit-tech/codex-extensions
-```
-
-**Plugins** use the Codex CLI. Register the collection once, then run either or both install commands.
+Register the collection once and run the install commands for the plugins you want.
 
 ```sh
 codex plugin marketplace add "$PWD"
+codex plugin add ambition@codex-extensions
 codex plugin add diagram-studio@codex-extensions
 codex plugin add task-progress@codex-extensions
 ```
+
+For prompt rewriting, type `@` and choose **Ambition** with the flame icon. The [standalone Ambition skill](skills/ambition/) remains available for those who prefer `$ambition`.
 
 Restart Codex and try a prompt in a fresh conversation. [Installation and verification](docs/installation/) · [Contributing](CONTRIBUTING.md) · [Release guide](docs/publishing/)
 
