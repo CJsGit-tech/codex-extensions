@@ -1,0 +1,32 @@
+{
+  "name": "codex-extensions",
+  "interface": {
+    "displayName": "Codex Extensions"
+  },
+  "plugins": [
+    {
+      "name": "diagram-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/diagram-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "task-progress",
+      "source": {
+        "source": "local",
+        "path": "./plugins/task-progress"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

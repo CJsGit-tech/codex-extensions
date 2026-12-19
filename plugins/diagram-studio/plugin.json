@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "diagram-studio",
+  "version": "0.2.1",
+  "description": "Turns product and technical documents into architecture, workflow, and timeline diagrams.",
+  "author": {
+    "name": "Plugin owner"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Diagram Studio",
+        "shortDescription": "Turn text into clear diagrams",
+        "longDescription": "Create Mermaid diagrams from product and technical documents. Choose AWS-style system architecture, feature workflows, or ordered timelines, then request HTML or SVG when needed.",
+        "developerName": "Plugin owner",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": [
+          "Turn this document into a Mermaid diagram.",
+          "Create an AWS-style system architecture diagram from this description.",
+          "Map this feature workflow or timeline from the notes below."
+        ]
+      }
+    }
+  }
+}

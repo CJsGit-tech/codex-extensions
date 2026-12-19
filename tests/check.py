@@ -1,0 +1,76 @@
+"""Validate the catalog using a temporary profile. Run from a trusted checkout."""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Catalog(unittest.TestCase):
+    def test_links_and_catalog(self):
+        for doc in ROOT.rglob("*.md"):
+            for url in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
+                if "://" in url:
+                    continue
+                dest = (doc.parent / url.split("#")[0]).resolve()
+                self.assertTrue(dest.is_relative_to(ROOT) and dest.exists(), (doc, url))
+                if dest.is_dir():
+                    self.assertTrue((dest / "README.md").is_file(), dest)
+        for kind in ("skills", "plugins"):
+            for package in (ROOT / kind).iterdir():
+                if package.is_dir():
+                    self.assertTrue((package / "README.md").is_file())
+                    self.assertIn(f"({kind}/{package.name}/)", (ROOT / "README.md").read_text())
+
+    def test_clean_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            profile = home / ".codex"
+            profile.mkdir()
+            env = dict(HOME=tmp, CODEX_HOME=str(profile), PATH=os.environ["PATH"])
+
+            def install(*args):
+                subprocess.run(["codex", "plugin", *args], env=env, cwd=home,
+                               check=True, timeout=45)
+
+            def check_skill(path, name):
+                text = path.read_text()
+                self.assertTrue(text.startswith("---\n"))
+                header, body = text[4:].split("\n---\n", 1)
+                self.assertIn("name: " + name, header.splitlines())
+                self.assertIn("description:", header)
+                self.assertTrue(body.strip())
+
+            for src in (ROOT / "skills").glob("*/SKILL.md"):
+                dest = profile / "skills" / src.parent.name
+                shutil.copytree(src.parent, dest)
+                check_skill(dest / "SKILL.md", dest.name)
+            self.assertTrue((profile / "skills/ambition/SKILL.md").exists())
+            install("marketplace", "add", str(ROOT))
+            market = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+            names = [entry["name"] for entry in market["plugins"]]
+            self.assertCountEqual(names, [d.name for d in (ROOT / "plugins").iterdir() if d.is_dir()])
+            for name in names:
+                src = ROOT / "plugins" / name
+                meta = json.loads((src / ".codex-plugin/plugin.json").read_text())
+                self.assertEqual(meta["name"], name)
+                install("add", name + "@codex-extensions")
+                dest = profile / "plugins/cache/codex-extensions" / name / meta["version"]
+                for file in src.rglob("*"):
+                    if file.is_file() and "__pycache__" not in file.parts:
+                        self.assertEqual(file.read_bytes(), (dest / file.relative_to(src)).read_bytes(), file)
+                for skill in (dest / "skills").glob("*/SKILL.md"):
+                    check_skill(skill, skill.parent.name)
+                if name == "task-progress":
+                    subprocess.run([sys.executable, "-B", "smoke.py"], cwd=dest,
+                                   env=env, check=True, timeout=45)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
