@@ -4,7 +4,6 @@
 ## 0.6.0
 
 - Check the in-app sidebar before each foreground task. Reuse this chat’s tracker or reconnect it after a restart. Keep the inline view as a fallback.
-- Desktop verification pending. Automated tests exercise the sidebar decisions and local service. Opening, reusing and reconnecting an actual Desktop tab still need a live check with the updated hook trusted.
 
 ## 0.5.2
 
