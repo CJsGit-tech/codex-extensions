@@ -370,10 +370,10 @@ async function poll(){
    }finally{
     busy=false;
     const active=currentData?.planning||currentData?.plans?.[0]?.steps.some(s=>s.status==='running');
-    if(!stopped&&!document.hidden)timer=setTimeout(poll,active?2000:12000);
+    if(!stopped&&!document.hidden)timer=setTimeout(poll,active?2000:location.hostname==='127.0.0.1'?4000:12000);
   }
 }
 language();
-if(window.parent!==window)poll();
+if(window.parent!==window||location.hostname==='127.0.0.1')poll();
 </script>
 </html>

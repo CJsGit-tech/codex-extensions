@@ -58,11 +58,15 @@ with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE,
         def track(i, action, **payload):
             result = invoke(i, "progress", chat=thread, action=action, payload=payload)
             data = json.loads(result["content"][0]["text"])
-            if {"url", "tabAction", "openInCodex"}.intersection(data):
+            if {"url", "openInCodex"}.intersection(data):
                 raise RuntimeError("Browser tracking requested")
             return data
 
-        track(7, "planning", title="Inline trial")
+        start = track(7, "planning", title="Inline trial")
+        if start.get("tabAction") != "inspect" or not start.get("tabPath"):
+            raise RuntimeError("Missing sidebar preflight")
+        if track(70, "panel", pending=True, tabs=[])["tabAction"] != "update":
+            raise RuntimeError("Duplicate sidebar request")
         plan = track(8, "create", id="qa", title="Inline trial",
                      steps=[dict(id=k, title=k) for k in ("Inspect", "Edit", "Test")])
         view = plan["showProgress"]

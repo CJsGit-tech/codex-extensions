@@ -34,7 +34,7 @@ class Panel(unittest.TestCase):
 
     def test_native_check_controls(self):
         doc = native.handle("resources/read", {"uri": native.URI}, None)["contents"][0]["text"]
-        self.assertIn("version:'0.5.2'", doc)
+        self.assertIn("version:'0.6.0'", doc)
         self.assertIn("Recheck", doc)
         self.assertIn("等待人工確認", doc)
         self.assertIn("scripts/confirm.py --help", doc)

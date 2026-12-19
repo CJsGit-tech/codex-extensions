@@ -3,7 +3,7 @@
 from pathlib import Path
 
 HTML = Path(__file__).with_name("panel.html").read_text(encoding="utf-8")
-URI = "ui://task-progress/thread-v5"
+URI = "ui://task-progress/thread-v6"
 RESOURCE = {
     "uri": URI,
     "name": "Task Progress",
@@ -100,7 +100,7 @@ BRIDGE = """
   });
   async function connect() {
     const result=await request('ui/initialize',{
-      appInfo:{name:'Task Progress',version:'0.5.2'},
+      appInfo:{name:'Task Progress',version:'0.6.0'},
       protocolVersion:'2026-01-26',appCapabilities:{availableDisplayModes:['fullscreen','inline']}
     });
     post({method:'ui/notifications/initialized',params:{}});

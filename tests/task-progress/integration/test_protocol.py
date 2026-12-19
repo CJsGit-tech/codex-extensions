@@ -61,7 +61,7 @@ class Protocol(unittest.TestCase):
         self.assertEqual(created["id"], "new")
         saved = json.loads(created["result"]["content"][0]["text"])
         self.assertTrue(saved.pop("showProgress")["view"])
-        self.assertEqual(saved["display"], "inline")
+        self.assertEqual(saved["display"], "sidebar")
         self.assertEqual(saved["completedSteps"], 0)
         self.assertNotIn("url", saved)
         data = json.loads(state["result"]["content"][0]["text"])
@@ -80,7 +80,7 @@ class Protocol(unittest.TestCase):
         def data(i):
             return json.loads(replies[i]["result"]["content"][0]["text"])
         for i in (0,1,2,3,5):
-            for key in ("url","tabAction","openInCodex","tabPath"):
+            for key in ("url","openInCodex"):
                 self.assertNotIn(key,data(i))
         self.assertEqual(data(1)["showProgress"],data(5)["showProgress"])
         self.assertEqual(data(3)["completedSteps"],1)
@@ -92,7 +92,7 @@ class Protocol(unittest.TestCase):
 
     def test_background_has_no_view(self):
         plan = dict(id="new", title="Ship", steps=[dict(id=k,title=k) for k in "abc"])
-        reply, = self.exchange(progress(1, "create", payload=dict(plan,background=True)))
+        reply, = self.exchange(progress(1, "create", payload=dict(plan,background=True,userRequestedBackground=True)))
         self.assertNotIn("showProgress",reply["result"]["content"][0]["text"])
 
     def test_session_mismatch_stays_a_tool_error(self):

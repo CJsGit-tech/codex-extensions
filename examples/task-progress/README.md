@@ -14,9 +14,9 @@ Each test copies the plugin to a temporary directory and uses a fresh MCP proces
 | Stock reservation | Need 3, have 2, request recheck twice, replenish to 5 | Failed check, one queued request, then a pass and an empty queue |
 | Session isolation | Open a second chat identity, then resume the first | Empty second chat and the original checklist still on Verify |
 
-For a live trial, select **@Task Progress** in Desktop and ask it to run these tests one at a time with an in-chat checklist. Check for one updating card, no browser tab, and three completed steps. Run the same request without a mention in a fresh chat to test automatic activation separately.
+For a live trial, select **@Task Progress** in Desktop and ask it to run these tests one at a time with a sidebar checklist. Check for one updating in-app sidebar, and three completed steps. Run the same request without a mention in a fresh chat to test automatic activation separately.
 
-## Inline view
+## Panel layout
 
 Local render with sample data. The right column lists distinct check types. Expand a task for details.
 

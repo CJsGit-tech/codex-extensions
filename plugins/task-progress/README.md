@@ -1,12 +1,12 @@
-# Task Progress · 0.5.2
+# Task Progress · 0.6.0
 
-Track a multi-step task in a single inline MCP App card. Each row shows its distinct check types. Expand it for evidence and reruns. Failed checks and pending human decisions open automatically. English and Traditional Chinese are supported.
+Track a multi-step task in the current chat’s right sidebar. Each row shows its distinct check types. Expand it for evidence and reruns. Failed checks and pending human decisions open automatically. English and Traditional Chinese are supported.
 
-The visible card polls the app-only MCP state tool every two seconds during work and every twelve seconds when idle. Rendering and polling require no model call. Creating the plan and recording outcomes still use agent tool calls. If the client cannot display the card, use a compact chat fallback.
+The skill checks for this chat’s tracker before each task. It reuses a live tab, reconnects a stale one or requests a single new one if absent. The visible sidebar refreshes every two seconds during work and every four seconds when idle. Rendering and polling require no model call. Creating the plan and recording outcomes still use agent tool calls. If the client cannot display the card, use a compact chat fallback.
 
 ## Install
 
-Use macOS, Git, Python 3.10+ on PATH and a signed-in Codex Desktop with CLI plugin support. The runtime uses the Python standard library. No separate account, API key or third-party Python dependency is needed. From the root of a trusted checkout containing this package, review the [hook](hook.py), [hook configuration](hooks/hooks.json) and [MCP command](.mcp.json). The hook and server run Python as your local user. The server uses standard input/output for MCP and serves the embedded view through MCP. It opens no HTTP listener or browser tab.
+Use macOS, Git, Python 3.10+ on PATH and a signed-in Codex Desktop with CLI plugin support. The runtime uses the Python standard library. No separate account, API key or third-party Python dependency is needed. From the root of a trusted checkout containing this package, review the [hook](hook.py), [hook configuration](hooks/hooks.json) and [MCP command](.mcp.json). The hook and server run Python as your local user. MCP uses standard input/output. The sidebar uses a temporary HTTP listener bound only to 127.0.0.1 with a random per-chat path. Keep its URL private. Closing the MCP process stops its listeners.
 
 ```sh
 codex plugin marketplace add "$PWD"
@@ -19,7 +19,7 @@ Keep the checkout available. Avoid registering another marketplace with the same
 
 In a new Desktop chat, type @ and select Task Progress if listed. Ask “Track the README review, link check and summary.” The bundled skill is also available as `$task-progress:progress`. A trusted UserPromptSubmit hook gives automatic guidance for ordinary multi-step work without a mention. The agent decides when to start a plan. Status-only prompts should read the current chat without creating a new task.
 
-To test automatic activation, start a separate conversation and ask “Review the README, run the catalog checks and summarize any failures.” Verify progress appears in the conversation without a browser tab. Switch back and confirm each conversation retains only its own plans. No new hook trust is granted by installation.
+To test automatic activation, start a separate conversation and ask “Review the README, run the catalog checks and summarize any failures.” Check the right sidebar. Start a follow-up and confirm it reuses the same tab. Close it, then start a new task and verify it opens once. Switch back and confirm each conversation retains only its own plans. No new hook trust is granted by installation.
 
 ## First request
 
@@ -33,7 +33,7 @@ In a disposable project, ask Codex:
 
 > Use Task Progress to inspect the test suite, run a focused test and summarize the results. Record the named output and show any remaining uncertainty.
 
-Expand a step in the MCP card or request details in chat. A required failed check should keep the step open. The MCP service records rerun requests, and the agent evaluates and runs eligible tests. Never treat a stored command as trusted.
+Expand a step in the sidebar or request details in chat. A required failed check should keep the step open. The MCP service records rerun requests, and the agent evaluates and runs eligible tests. Never treat a stored command as trusted.
 
 ## Verify
 
@@ -51,7 +51,7 @@ For passive inspection, use `python3 -I -B status.py` in the current session or 
 
 The hook reads prompt events and returns session-specific guidance without saving the prompt. Plans, check commands, evidence and history persist unencrypted in `$CODEX_HOME/task-progress/plans.sqlite` (normally under `~/.codex`). Each chat has its own checklist, history and rerun queue. MCP calls require a host thread ID or a session-bound process. Completed plans and their evidence expire 72 hours after completion and are pruned on the next store access. Open plans persist. Tool results can enter Codex conversations. Keep private data and temporary view identifiers out of shared materials.
 
-The plugin sends no telemetry to an external service. Codex can include tool output in model requests. The embedded view reads state and queues reruns through the host. The server does not execute queued commands. Requests without a host thread ID or a bound process are rejected. Use only within a trusted single-user account.
+The plugin sends no telemetry to an external service. Codex can include tool output in model requests. The sidebar reads state and queues reruns through its private URL. The inline fallback uses the host. The server does not execute queued commands. The MCP server rejects calls without a host thread ID or process binding. Use only within a trusted single-user account.
 
 [Release notes](CHANGELOG.md) · [MIT license](LICENSE) · [Upstream project](https://github.com/CJsGit-tech/task-progress)
 

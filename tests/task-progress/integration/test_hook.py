@@ -23,9 +23,10 @@ class Hook(unittest.TestCase):
         self.assertEqual(context["hookEventName"], "UserPromptSubmit")
         self.assertIn("chat-1", context["additionalContext"])
         self.assertNotIn("private fixture", line)
-        self.assertIn("inline checklist", line)
+        self.assertIn("in-app sidebar", line)
+        self.assertIn("then call panel", line)
         self.assertIn("explicit Task Progress", line)
-        self.assertNotIn("resolve panel", line)
+        self.assertNotIn("Never inspect", line)
 
     def test_ignore_unbound_and_subagent(self):
         for event in (

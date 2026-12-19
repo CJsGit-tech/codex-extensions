@@ -38,7 +38,7 @@ class Examples(unittest.TestCase):
         steps[1]["checks"] = [dict(id="value", kind="validation", mode="evidence",
                                    title=title, expected=expected)]
         plan = self.call(action="create", payload=dict(id="order", title=title, steps=steps))
-        self.assertEqual(plan["display"], "inline")
+        self.assertEqual(plan["display"], "sidebar")
         self.advance("read")
         self.call(action="step", payload=dict(plan="order", step="verify", status="running"))
 
