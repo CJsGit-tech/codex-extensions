@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "task-progress",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Track work and verified checks in the current conversation.",
   "author": {
     "name": "Task Progress contributors",
@@ -19,7 +19,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Task Progress",
-        "shortDescription": "Progress in the sidebar",
+        "shortDescription": "Embedded task progress",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
@@ -30,7 +30,7 @@
         "developerName": "Task Progress contributors",
         "websiteURL": "https://github.com/CJsGit-tech/task-progress",
         "privacyPolicyURL": "https://github.com/CJsGit-tech/task-progress/blob/f01aad1699eec92830e0b1c0be3db17d73f209b6/PRIVACY.md",
-        "longDescription": "Track tasks automatically or mention Task Progress. View a checklist in the in-app sidebar, inspect evidence and request rechecks. Uses a local Python MCP server and SQLite on macOS.",
+        "longDescription": "Track tasks automatically or mention Task Progress. View a checklist in the embedded app, inspect evidence and request rechecks. Uses a local Python MCP server and SQLite on macOS.",
         "defaultPrompt": [
           "Track this task in chat and verify each step.",
           "Show progress for this conversation."

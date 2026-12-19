@@ -1,5 +1,9 @@
 # Task Progress changelog
 
+## 0.7.0
+
+- Display the live checklist in an embedded MCP App with sidebar and inline support.
+- Read progress and queue rechecks through MCP. Remove the localhost listener and browser tab management.
 
 ## 0.6.0
 

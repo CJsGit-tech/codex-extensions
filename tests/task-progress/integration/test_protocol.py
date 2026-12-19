@@ -61,7 +61,7 @@ class Protocol(unittest.TestCase):
         self.assertEqual(created["id"], "new")
         saved = json.loads(created["result"]["content"][0]["text"])
         self.assertTrue(saved.pop("showProgress")["view"])
-        self.assertEqual(saved["display"], "sidebar")
+        self.assertEqual(saved["display"], "embedded")
         self.assertEqual(saved["completedSteps"], 0)
         self.assertNotIn("url", saved)
         data = json.loads(state["result"]["content"][0]["text"])

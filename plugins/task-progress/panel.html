@@ -239,7 +239,7 @@ function checkView(p,s,t){
   rerun.onclick=async()=>{
     rerun.disabled=true;
     try{
-      const response=await fetch('rerun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ids),redirect:'error',signal:AbortSignal.timeout(7000)});
+      const response=await progressRequest('rerun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ids),redirect:'error',signal:AbortSignal.timeout(7000)});
       if(!response.ok)throw Error();
       requests.set(key,signature);hint.textContent=tr('Queued for the next Codex sync.');
     }catch{hint.textContent=tr('Could not confirm the request. Check Codex before retrying.');rerun.disabled=false}
@@ -358,7 +358,7 @@ async function poll(){
   if(stopped||document.hidden||busy)return;
   busy=true;
   try{
-    const response=await fetch('state');
+    const response=await progressRequest('state');
     if(!response.ok)throw Error();
     render(await response.json());
   }catch{
@@ -370,10 +370,10 @@ async function poll(){
    }finally{
     busy=false;
     const active=currentData?.planning||currentData?.plans?.[0]?.steps.some(s=>s.status==='running');
-    if(!stopped&&!document.hidden)timer=setTimeout(poll,active?2000:location.hostname==='127.0.0.1'?4000:12000);
+    if(!stopped&&!document.hidden)timer=setTimeout(poll,active?2000:4000);
   }
 }
 language();
-if(window.parent!==window||location.hostname==='127.0.0.1')poll();
+if(window.parent!==window)poll();
 </script>
 </html>

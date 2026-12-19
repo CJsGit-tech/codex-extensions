@@ -4,7 +4,7 @@ From the repository root, run `python3 -B tests/task-progress/run.py` with Pytho
 
 - Unit tests cover state transitions, evidence, rerun queues, revisions, expiry and offline selection examples.
 - Integration tests cover the packaged manifest, hook, read-only status tool, JSON-RPC, inline behavior and a simulated JavaScript host bridge.
-- Security tests verify credential masking and chat isolation, including scoped view handles and no listener until an explicit sidebar request. The engine tests reject automated manual approval.
+- Security tests verify credential masking and chat isolation, including scoped view handles and no HTTP listener even on explicit reopen. The engine tests reject automated manual approval.
 - The separate smoke script exercises the package in a clean directory.
 
 These tests do not verify an actual macOS Desktop session, a human confirmation or the quality of live model choices.

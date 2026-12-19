@@ -21,10 +21,10 @@ class Panel(unittest.TestCase):
         self.assertEqual(meta["openai/ui"]["entrypoints"], [{"type": "thread"}])
         params = {"uri": meta["ui"]["resourceUri"]}
         (item,) = native.handle("resources/read", params, None)["contents"]
-        self.assertEqual(item["_meta"]["openai/ui"]["preferredDisplayMode"], "inline")
+        self.assertEqual(item["_meta"]["openai/ui"]["preferredDisplayMode"], "fullscreen")
         self.assertEqual(item["mimeType"], "text/html;profile=mcp-app")
         self.assertLess(
-            item["text"].index("ui/initialize"), item["text"].index("fetch('state'")
+            item["text"].index("ui/initialize"), item["text"].index("progressRequest('state'")
         )
         dispatch = Mock(return_value={"plans": []})
         self.assertEqual(
@@ -34,7 +34,7 @@ class Panel(unittest.TestCase):
 
     def test_native_check_controls(self):
         doc = native.handle("resources/read", {"uri": native.URI}, None)["contents"][0]["text"]
-        self.assertIn("version:'0.6.0'", doc)
+        self.assertIn("version:'0.7.0'", doc)
         self.assertIn("Recheck", doc)
         self.assertIn("等待人工確認", doc)
         self.assertIn("scripts/confirm.py --help", doc)
@@ -90,6 +90,7 @@ global.parent={postMessage(msg) {
   calls.push(msg);
   if(!msg.id)return;
   const data={jsonrpc:'2.0',id:msg.id,result:{structuredContent:{plans:[]}}};
+  if(msg.method==='ui/initialize')data.result.hostContext={displayMode:'inline',availableDisplayModes:['inline','fullscreen']};
   listener({data:{...data,error:{}},source:{},origin:'https://bad.example'});
   listener({data,source:parent,origin:'https://host.example'});
 }};
@@ -97,16 +98,19 @@ global.parent={postMessage(msg) {
                 + bridge
                 + """
 (async()=>{
-  assert.deepEqual(await (await fetch('state')).json(),{plans:[]});
+  assert.deepEqual(await (await progressRequest('state')).json(),{plans:[]});
   const args={plan:'a',step:'b',test:'c'};
-  await fetch('rerun',{method:'POST',body:JSON.stringify(args)});
+  await progressRequest('rerun',{method:'POST',body:JSON.stringify(args)});
+  const mode=calls.splice(2,1)[0];
+  assert.equal(mode.method,'ui/request-display-mode');
+  assert.deepEqual(mode.params,{mode:'fullscreen'});
   assert.deepEqual(calls.map(c=>c.method),['ui/initialize','ui/notifications/initialized','tools/call','tools/call']);
   assert.equal(calls[2].params.name,'panel_state');
   assert.deepEqual(calls[3].params,{name:'panel_rerun',arguments:args});
-  await assert.rejects(fetch('https://bad.example/'));
+  await assert.rejects(progressRequest('https://bad.example/'));
   listener({source:parent,origin:'https://host.example',data:{jsonrpc:'2.0',method:'ui/notifications/tool-result',params:{_meta:{view:'fixture'}}}});
-  await fetch('state');
-  await fetch('rerun',{method:'POST',body:JSON.stringify(args)});
+  await progressRequest('state');
+  await progressRequest('rerun',{method:'POST',body:JSON.stringify(args)});
   assert.deepEqual(calls[4].params.arguments,{view:'fixture'});
   assert.deepEqual(calls[5].params.arguments,{...args,view:'fixture'});
 })();

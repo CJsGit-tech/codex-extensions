@@ -23,8 +23,8 @@ class Hook(unittest.TestCase):
         self.assertEqual(context["hookEventName"], "UserPromptSubmit")
         self.assertIn("chat-1", context["additionalContext"])
         self.assertNotIn("private fixture", line)
-        self.assertIn("in-app sidebar", line)
-        self.assertIn("then call panel", line)
+        self.assertIn("embedded app", line)
+        self.assertIn("show_progress", line)
         self.assertIn("explicit Task Progress", line)
         self.assertNotIn("Never inspect", line)
 

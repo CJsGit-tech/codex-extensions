@@ -3,7 +3,7 @@
 from pathlib import Path
 
 HTML = Path(__file__).with_name("panel.html").read_text(encoding="utf-8")
-URI = "ui://task-progress/thread-v6"
+URI = "ui://task-progress/thread-v7"
 RESOURCE = {
     "uri": URI,
     "name": "Task Progress",
@@ -40,7 +40,7 @@ def descriptor(name, description, fields=()):
 
 tools = [
     descriptor(
-        "show_progress", "Show this conversation’s inline task checklist once. Pass showProgress from create, revise or panel. Reuse the existing view for updates."
+        "show_progress", "Show this conversation’s embedded task checklist once. Pass showProgress from create, revise or panel. Reuse the existing view for updates."
     ),
     descriptor("panel_state", "Read the current chat checklist for the progress view."),
     descriptor(
@@ -100,13 +100,17 @@ BRIDGE = """
   });
   async function connect() {
     const result=await request('ui/initialize',{
-      appInfo:{name:'Task Progress',version:'0.6.0'},
+      appInfo:{name:'Task Progress',version:'0.7.0'},
       protocolVersion:'2026-01-26',appCapabilities:{availableDisplayModes:['fullscreen','inline']}
     });
     post({method:'ui/notifications/initialized',params:{}});
     safeArea(result.hostContext);
+    const context=result.hostContext;
+    if(context?.displayMode==='inline' && context.availableDisplayModes?.includes('fullscreen'))
+      request('ui/request-display-mode',{mode:'fullscreen'}).catch(()=>{});
+
   }
-  window.fetch=async (path,options={})=>{
+  window.progressRequest=async (path,options={})=>{
     const rerun=path==='rerun' && options.method==='POST';
     if(!rerun && path!=='state') throw Error('Unknown operation');
     if(!handshake) handshake=connect().catch(error=>{handshake=null;throw error});
@@ -139,7 +143,7 @@ def handle(method, params, dispatch, scoped=None):
                     "_meta": {
                         "openai/ui": {
                             "availableDisplayModes": ["fullscreen", "inline"],
-                            "preferredDisplayMode": "inline",
+                            "preferredDisplayMode": "fullscreen",
                         }
                     },
                 }

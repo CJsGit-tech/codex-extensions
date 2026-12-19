@@ -63,10 +63,8 @@ with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE,
             return data
 
         start = track(7, "planning", title="Inline trial")
-        if start.get("tabAction") != "inspect" or not start.get("tabPath"):
-            raise RuntimeError("Missing sidebar preflight")
-        if track(70, "panel", pending=True, tabs=[])["tabAction"] != "update":
-            raise RuntimeError("Duplicate sidebar request")
+        if track(70, "panel")["display"] != "embedded":
+            raise RuntimeError("Missing embedded view")
         plan = track(8, "create", id="qa", title="Inline trial",
                      steps=[dict(id=k, title=k) for k in ("Inspect", "Edit", "Test")])
         view = plan["showProgress"]
