@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant C as Storefront
+    participant A as Orders API
+    participant D as Orders DB
+    participant P as Payment provider
+    C->>A: POST /orders with key K
+    A->>D: Claim K and store pending order
+    D-->>A: Created order 42
+    A->>P: Charge order 42 with key K
+    Note over A,P: Reply times out. Charge status unknown.
+    A-->>C: 202 Accepted, location /orders/42
+    C->>A: Retry same POST with K
+    A->>D: Look up K for this customer
+    D-->>A: Existing order 42, pending
+    A-->>C: 202 Accepted, same location
+    P->>A: Payment webhook for order 42
+    A->>A: Verify signature and event ID
+    alt First valid success
+        A->>D: Commit paid state and dispatch event together
+        D-->>A: Committed
+        A-->>P: 200 OK
+    else Already processed
+        A-->>P: 200 OK without another dispatch
+    else Invalid signature
+        A-->>P: 401 Unauthorized
+    end

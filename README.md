@@ -5,7 +5,7 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | Extension | Try it | Requirements |
 | --- | --- | --- |
 | [Ambition](skills/ambition/) · 0.1.0 | Turn “build a dashboard” into a prompt with a concrete decision and acceptance criteria. | Codex skills |
-| [Diagram Studio](plugins/diagram-studio/) · 0.2.1 | Turn notes into editable architecture diagrams, workflows or timelines. | Codex plugins |
+| [Diagram Studio](plugins/diagram-studio/) · 0.5.0 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
 | [Task Progress](plugins/task-progress/) · 0.4.0 | Follow task steps, evidence and reruns in a local sidebar. | macOS, Codex Desktop, Python 3.10+ |
 
 ## Install only what you need
@@ -37,6 +37,6 @@ Restart Codex and try a prompt in a fresh conversation. [Installation and verifi
 
 | Ambition · sample exchange | Diagram Studio · sample flow | Task Progress · [panel preview](plugins/task-progress/assets/panel-light.png) |
 | --- | --- | --- |
-| **You** — Build a dashboard. <br> **Codex** — Which decision should it support? <br> **You** — Choose late orders to expedite. | Order received → Check stock → Reserve or backorder | ✓ Read requirements <br> ✓ Build view <br> ✗ Check overdue orders |
+| **You** — Build a dashboard. <br> **Codex** — Which decision should it support? <br> **You** — Choose late orders to expedite. | Checkout → Payment timeout → Retry with the same key | ✓ Read requirements <br> ✓ Build view <br> ✗ Check overdue orders |
 
 Task Progress includes its [MIT license](plugins/task-progress/LICENSE). License terms are per extension. This is an independent collection.

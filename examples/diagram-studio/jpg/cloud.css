@@ -1,0 +1,2 @@
+svg text, svg tspan {paint-order: stroke fill !important; stroke: white !important; stroke-width: 4px !important; stroke-linejoin: round !important;}
+[id$="-service-pay"] text, [id$="-service-api"] text, [id$="-service-relay"] text { translate: -43px 0; }

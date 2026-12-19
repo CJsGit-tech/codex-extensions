@@ -1,0 +1,21 @@
+architecture-beta
+    group edge(cloud)[Public edge]
+    group core(cloud)[Private services]
+    group asyncwork(cloud)[Fulfillment]
+    service shop(internet)[Storefront]
+    service gateway(server)[Gateway] in edge
+    service api(server)[Orders API] in core
+    service db(database)[Orders and outbox] in core
+    service relay(server)[Event relay] in core
+    service pay(internet)[Payment provider]
+    service queue(disk)[Paid orders] in asyncwork
+    service worker(server)[Dispatch worker] in asyncwork
+    service review(disk)[Dead letter queue] in asyncwork
+    shop:R --> L:gateway
+    gateway:R --> L:api
+    api:T --> B:pay
+    api:B --> T:db
+    db:L --> R:relay
+    relay:B --> T:queue
+    queue:R --> L:worker
+    queue:L --> R:review

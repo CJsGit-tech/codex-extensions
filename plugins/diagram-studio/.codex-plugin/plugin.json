@@ -2,8 +2,8 @@
   "interface": {
     "displayName": "Diagram Studio",
     "shortDescription": "Turn text into clear diagrams",
-    "longDescription": "Create Mermaid diagrams from product and technical documents. Choose AWS-style system architecture, feature workflows, or ordered timelines, then request HTML or SVG when needed.",
-    "developerName": "Plugin owner",
+    "longDescription": "Turn everyday notes into native Mermaid diagrams in chat. Trace service boundaries, API retries and operational decisions. Export Mermaid directly to JPG or request ImageGen for a separate illustration.",
+    "developerName": "CJsGit-tech",
     "category": "Productivity",
     "capabilities": [
       "Interactive"
@@ -12,14 +12,20 @@
       "Turn this document into a Mermaid diagram.",
       "Create an AWS-style system architecture diagram from this description.",
       "Map this feature workflow or timeline from the notes below."
-    ]
+    ],
+    "websiteURL": "https://github.com/CJsGit-tech/codex-extensions"
   },
   "name": "diagram-studio",
-  "version": "0.2.1",
-  "description": "Turns product and technical documents into architecture, workflow, and timeline diagrams.",
+  "version": "0.5.0",
+  "description": "Explain cloud architecture, API sequences, procedures and timelines with native Mermaid in chat or ImageGen on request.",
   "author": {
-    "name": "Plugin owner"
+    "name": "CJsGit-tech"
   },
-  "keywords": [],
-  "skills": "./skills"
+  "keywords": [
+    "mermaid",
+    "diagrams"
+  ],
+  "skills": "./skills",
+  "repository": "https://github.com/CJsGit-tech/codex-extensions",
+  "homepage": "https://github.com/CJsGit-tech/codex-extensions"
 }

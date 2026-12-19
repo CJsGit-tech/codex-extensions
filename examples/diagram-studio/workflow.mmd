@@ -1,0 +1,21 @@
+flowchart TD
+    Q["Paid order reaches dead letter queue"] --> H["Operations pauses automatic retries"]
+    H --> D{"Carrier record for this order?"}
+    D -->|Shipment exists| S["Record tracking number"]
+    D -->|Unknown| E["Escalate to carrier support"]
+    D -->|Confirmed absent| F["Fix dispatch error and check stock"]
+    F --> G{"Stock reserved?"}
+    G -->|No| B["Notify customer and hold order"]
+    G -->|Yes| R["Replay once with original dispatch key"]
+    R --> A{"Shipment confirmed?"}
+    A -->|Yes| S
+    A -->|No or timeout| E
+    S --> C["Notify customer and close case"]
+    classDef decision fill:#edf2f7,stroke:#475569,color:#0f172a
+    classDef action fill:#dbeafe,stroke:#1d4ed8,color:#172554
+    classDef hold fill:#fff1d6,stroke:#92400e,color:#78350f
+    classDef done fill:#dcfce7,stroke:#166534,color:#14532d
+    class D,G,A decision
+    class Q,H,F,R,S action
+    class E,B hold
+    class C done

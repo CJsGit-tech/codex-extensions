@@ -1,0 +1,117 @@
+# From checkout to shipment
+
+A shopper paid, but the store still says “pending.” Should they try again? These three views trace a fictional order across the storefront, payments and shipping teams.
+
+Choose **@Diagram Studio** and paste any prompt below. Use your own team names, statuses and retry rules. A plain-language description is enough. Ask for a proposed design if you want the assistant to fill gaps and label its assumptions.
+
+Direct Mermaid JPG exports · [Architecture](jpg/cloud.jpg) · [API sequence](jpg/api.jpg) · [Recovery workflow](jpg/workflow.jpg)
+
+[View the three ImageGen illustrations](imagegen/) for a training version of the same order.
+
+## 1. Where does checkout end and shipping begin?
+
+> Draw a cloud architecture for our support team. The storefront reaches the private Orders API through a public gateway. The API calls an external payment provider and stores orders with outgoing events in one database. A relay sends paid orders to a queue. A dispatch worker handles delivery. After the retry limit, the queue moves failed messages to a dead letter queue. Show which systems are outside our cloud.
+
+```mermaid
+architecture-beta
+    group edge(cloud)[Public edge]
+    group core(cloud)[Private services]
+    group asyncwork(cloud)[Fulfillment]
+    service shop(internet)[Storefront]
+    service gateway(server)[Gateway] in edge
+    service api(server)[Orders API] in core
+    service db(database)[Orders and outbox] in core
+    service relay(server)[Event relay] in core
+    service pay(internet)[Payment provider]
+    service queue(disk)[Paid orders] in asyncwork
+    service worker(server)[Dispatch worker] in asyncwork
+    service review(disk)[Dead letter queue] in asyncwork
+    shop:R --> L:gateway
+    gateway:R --> L:api
+    api:T --> B:pay
+    api:B --> T:db
+    db:L --> R:relay
+    relay:B --> T:queue
+    queue:R --> L:worker
+    queue:L --> R:review
+```
+
+[Edit this source](cloud.mmd)
+
+Follow the request from Storefront through Gateway. The API saves the payment result and a message for dispatch together. The relay forwards that message later. This lets the store record payment even while shipping is unavailable. Arrows show the main direction of work. The API sequence below expands the payment callback.
+
+## 2. Does a checkout retry cause a second charge?
+
+> Show the API sequence for order 42. The store submits POST /orders with a unique key K. A payment call times out, so the API returns 202 and a status URL. The store retries the same request. Reuse the pending order. Show a signed payment callback, duplicate delivery and an invalid signature. Queue shipping only once.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Storefront
+    participant A as Orders API
+    participant D as Orders DB
+    participant P as Payment provider
+    C->>A: POST /orders with key K
+    A->>D: Claim K and store pending order
+    D-->>A: Created order 42
+    A->>P: Charge order 42 with key K
+    Note over A,P: Reply times out. Charge status unknown.
+    A-->>C: 202 Accepted, location /orders/42
+    C->>A: Retry same POST with K
+    A->>D: Look up K for this customer
+    D-->>A: Existing order 42, pending
+    A-->>C: 202 Accepted, same location
+    P->>A: Payment webhook for order 42
+    A->>A: Verify signature and event ID
+    alt First valid success
+        A->>D: Commit paid state and dispatch event together
+        D-->>A: Committed
+        A-->>P: 200 OK
+    else Already processed
+        A-->>P: 200 OK without another dispatch
+    else Invalid signature
+        A-->>P: 401 Unauthorized
+    end
+```
+
+[Edit this source](api.mmd)
+
+A timeout leaves payment unresolved. The second request finds order 42 by its original key and never calls the provider again. A valid success updates the order and records one event in the same transaction. The example assumes the database enforces uniqueness for each customer and request key and deduplicates callbacks atomically.
+
+## 3. When can operations safely retry dispatch?
+
+> Give the operations team a recovery procedure for a paid order that exhausted automatic retries. Pause retries and look up the carrier record. Reuse an existing shipment, escalate an uncertain result, or fix the error if no shipment exists. Replay once with the original dispatch key only when stock is reserved. Show who needs a notification and when to close the case.
+
+```mermaid
+flowchart TD
+    Q["Paid order reaches dead letter queue"] --> H["Operations pauses automatic retries"]
+    H --> D{"Carrier record for this order?"}
+    D -->|Shipment exists| S["Record tracking number"]
+    D -->|Unknown| E["Escalate to carrier support"]
+    D -->|Confirmed absent| F["Fix dispatch error and check stock"]
+    F --> G{"Stock reserved?"}
+    G -->|No| B["Notify customer and hold order"]
+    G -->|Yes| R["Replay once with original dispatch key"]
+    R --> A{"Shipment confirmed?"}
+    A -->|Yes| S
+    A -->|No or timeout| E
+    S --> C["Notify customer and close case"]
+    classDef decision fill:#edf2f7,stroke:#475569,color:#0f172a
+    classDef action fill:#dbeafe,stroke:#1d4ed8,color:#172554
+    classDef hold fill:#fff1d6,stroke:#92400e,color:#78350f
+    classDef done fill:#dcfce7,stroke:#166534,color:#14532d
+    class D,G,A decision
+    class Q,H,F,R,S action
+    class E,B hold
+    class C done
+```
+
+[Edit this source](workflow.mmd)
+
+Blue marks work, gray marks decisions, amber marks unresolved cases and green marks closure. Only a confirmed absence and a stock reservation allow a replay. A missing reply goes to carrier support. This example assumes the carrier honors the dispatch key.
+
+## Adapt the example
+
+> Explain [process] to [audience] so they can decide [question]. It starts when [trigger]. [Owner] hands [item] to [next owner]. If [failure], follow [recovery rule]. Show what finishes the process and flag any missing details.
+
+Mermaid appears directly in the conversation on supported clients. For an illustrated briefing, explicitly ask “Use ImageGen to show the dispatch recovery procedure as a training poster in chat.” For both outputs, ask for both. The ImageGen illustration is generated separately.

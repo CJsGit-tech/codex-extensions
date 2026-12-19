@@ -28,6 +28,23 @@ class Catalog(unittest.TestCase):
                     self.assertTrue((package / "README.md").is_file())
                     self.assertIn(f"({kind}/{package.name}/)", (ROOT / "README.md").read_text())
 
+    def test_native_diagram_examples(self):
+        gallery = ROOT / "examples/diagram-studio"
+        sources = [(gallery / f"{name}.mmd").read_text()
+                   for name in ("cloud", "api", "workflow")]
+        self.assertEqual([src.splitlines()[0] for src in sources],
+                         ["architecture-beta", "sequenceDiagram", "flowchart TD"])
+        for folder in (gallery, ROOT / "plugins/diagram-studio"):
+            with self.subTest(folder=folder):
+                text = (folder / "README.md").read_text()
+                blocks = re.findall(r"^```mermaid\n(.*?)^```$", text, re.M | re.S)
+                self.assertEqual(blocks, sources)
+                self.assertNotIn("-mermaid.png", text)
+
+        for name in ("cloud", "api", "workflow"):
+            data = (gallery / "jpg" / (name + ".jpg")).read_bytes()
+            self.assertTrue(data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"))
+
     def test_clean_install(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
