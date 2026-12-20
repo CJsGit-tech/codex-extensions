@@ -34,7 +34,7 @@ class Panel(unittest.TestCase):
 
     def test_native_check_controls(self):
         doc = native.handle("resources/read", {"uri": native.URI}, None)["contents"][0]["text"]
-        self.assertIn("version:'0.7.0'", doc)
+        self.assertIn("version:'0.7.1'", doc)
         self.assertIn("Recheck", doc)
         self.assertIn("等待人工確認", doc)
         self.assertIn("scripts/confirm.py --help", doc)
@@ -113,6 +113,9 @@ global.parent={postMessage(msg) {
   await progressRequest('rerun',{method:'POST',body:JSON.stringify(args)});
   assert.deepEqual(calls[4].params.arguments,{view:'fixture'});
   assert.deepEqual(calls[5].params.arguments,{...args,view:'fixture'});
+  listener({source:parent,origin:'https://host.example',data:{jsonrpc:'2.0',id:90,method:'ui/resource-teardown'}});
+  assert.deepEqual(calls[6].params,{name:'panel_closed',arguments:{view:'fixture'}});
+  assert.equal(calls[7].id,90);
 })();
 """,
             ],

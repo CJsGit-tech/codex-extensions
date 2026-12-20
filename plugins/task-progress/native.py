@@ -3,7 +3,7 @@
 from pathlib import Path
 
 HTML = Path(__file__).with_name("panel.html").read_text(encoding="utf-8")
-URI = "ui://task-progress/thread-v7"
+URI = "ui://task-progress/thread-v8"
 RESOURCE = {
     "uri": URI,
     "name": "Task Progress",
@@ -40,13 +40,17 @@ def descriptor(name, description, fields=()):
 
 tools = [
     descriptor(
-        "show_progress", "Show this conversation’s embedded task checklist once. Pass showProgress from create, revise or panel. Reuse the existing view for updates."
+        "show_progress", "Open only when progress returns panelAction=open and showProgress. Never call for reuse."
     ),
     descriptor("panel_state", "Read the current chat checklist for the progress view."),
     descriptor(
         "panel_rerun", "Queue an automated rerun or an evidence recheck. Human checks require user confirmation.", FIELDS
     ),
 ]
+closed = descriptor("panel_closed", "Release this chat’s panel when the host tears down the app.")
+closed["inputSchema"]["required"] = ["view"]
+closed["annotations"]["readOnlyHint"] = False
+tools.append(closed)
 tools[0].update(
     title="Task Progress",
     _meta={
@@ -92,7 +96,12 @@ BRIDGE = """
       if(msg.params?.structuredContent?.plans && window.render) window.render(msg.params.structuredContent);
     }
     if(msg.method==='ui/notifications/host-context-changed') safeArea(msg.params);
-    if(msg.method==='ui/resource-teardown') { window.stopProgress?.(); post({id:msg.id,result:{}}); }
+    if(msg.method==='ui/resource-teardown') {
+      window.stopProgress?.();
+      if(view) post({id:++seq,method:'tools/call',params:{name:'panel_closed',arguments:{view}}});
+      post({id:msg.id,result:{}});
+      return;
+    }
     if(msg.method || !pending.has(msg.id)) return;
     if(event.origin && event.origin!=='null') origin=event.origin;
     pending.get(msg.id)(msg);
@@ -100,7 +109,7 @@ BRIDGE = """
   });
   async function connect() {
     const result=await request('ui/initialize',{
-      appInfo:{name:'Task Progress',version:'0.7.0'},
+      appInfo:{name:'Task Progress',version:'0.7.1'},
       protocolVersion:'2026-01-26',appCapabilities:{availableDisplayModes:['fullscreen','inline']}
     });
     post({method:'ui/notifications/initialized',params:{}});

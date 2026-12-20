@@ -1,12 +1,14 @@
-# Task Progress · 0.7.0
+# Task Progress · 0.7.1
 
 Track a multi-step task in the current chat’s embedded app. Each row shows its distinct check types. Expand it for evidence and reruns. Failed checks and pending human decisions open automatically. English and Traditional Chinese are supported.
 
 ## Live updates in Codex Desktop
 
-Version 0.7.0 embeds the checklist as an MCP App. Codex Desktop can show it in the right sidebar or inline. While visible, the app checks for updates every two seconds during work and every four seconds when idle. It uses the existing MCP connection, so it opens no localhost port.
+New tasks replace the active checklist in the same chat. Expand “Earlier in this chat” to see previous plans. A hidden panel is reused even when polling pauses. After a host teardown notification, the next task can open a fresh view. If the host closes a panel without notifying the plugin, ask “Reopen Task Progress” to recover it. Restarting the MCP server resets the in-memory view registry.
 
-In a macOS Desktop test after restart, the same sidebar updated from **2/3 steps complete** to **3/3 steps verified** without a reload. Earlier plans remained available in the chat.
+Version 0.7.1 embeds the checklist as an MCP App. Codex Desktop can show it in the right sidebar or inline. While visible, the app checks for updates every two seconds during work and every four seconds when idle. It uses the existing MCP connection, so it opens no localhost port.
+
+In a 0.7.0 macOS Desktop test after restart, the same sidebar updated from **2/3 steps complete** to **3/3 steps verified** without a reload. Earlier plans remained available in the chat.
 
 ## Install
 

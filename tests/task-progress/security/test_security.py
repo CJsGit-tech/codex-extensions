@@ -16,7 +16,7 @@ class Privacy(unittest.TestCase):
         self.addCleanup(stack.close)
         self.home = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         self.db = self.home / "plans.sqlite"
-        stack.enter_context(patch.multiple(server, BOUND=None, DATA=self.home, native_keys={}, native_chats={}))
+        stack.enter_context(patch.multiple(server, BOUND=None, DATA=self.home, native_keys={}, native_chats={}, shown_views=set()))
 
     def test_credentials_not_persisted_or_returned(self):
         secret = "fixture" + "Credential987"

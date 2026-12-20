@@ -23,6 +23,9 @@ BOUND = os.environ.get("CODEX_THREAD_ID")
 # view it belongs to on every read and rerun, including after a tab switch.
 native_keys = {}
 native_chats = {}
+# Same lifetime as native_keys. Hidden panels pause polling, so inactivity
+# alone must never cause a second panel to open.
+shown_views = set()
 
 
 def native_key(chat):
@@ -65,7 +68,7 @@ def compact(state, plan_id):
 
 TOOL = dict(
     name="progress",
-    description="""Track work in this chat. Call planning {title} before every task or follow-up. After create or revise call show_progress with showProgress once unless already visible. Use panel to recover a view. State reads never open a panel. cancel_planning clears abandoned drafts.
+    description="""Track work in this chat. Call planning {title} before every task or follow-up. Call show_progress only when panelAction is open. On reuse, update the existing app without calling show_progress or panel. Use panel only for an explicit reopen. State reads never open a panel. cancel_planning clears abandoned drafts.
 create {id,title,steps:[{id,title,checks?:[{id,title,kind,mode,expected,command?,safe?}]}]} 3-7 steps. Select checks per step only when useful. Prefer existing checks. Use exact test IDs for automated checks.
 unit, integration, e2e, regression require mode automated and command. visual, performance, security, review, validation, research use evidence or automated. manual requires human. Only mark automated checks safe if repeatable and isolated.
 step {plan,step,status,evidence?} requires all checks passed plus evidence. result {plan,step,check,run,revision,status,evidence,reference?} requires named output for automated or actual observation and separate reference for evidence. Human approval only through the user's terminal. Never confirm on their behalf.
@@ -105,7 +108,7 @@ def rpc(method, params):
         return dict(
             protocolVersion=params.get("protocolVersion", "2025-06-18"),
             capabilities={"resources": {}, "tools": {}},
-            serverInfo=dict(name="task-progress", version="0.7.0"),
+            serverInfo=dict(name="task-progress", version="0.7.1"),
         )
     if method == "ping":
         return {}
@@ -135,8 +138,13 @@ def rpc(method, params):
         if action == "panel":
             out = {"requests": out["requests"]}
         if action in ("create", "panel", "revise") and not background:
-            out["showProgress"] = {"view": native_key(chat)}
+            key = native_key(chat)
             out["display"] = "embedded"
+            if key in shown_views and action != "panel":
+                out["panelAction"] = "reuse"
+            else:
+                out["panelAction"] = "open"
+                out["showProgress"] = {"view": key}
         return {
             "content": [dict(type="text", text=json.dumps(out, ensure_ascii=False))]
         }
@@ -145,10 +153,23 @@ def rpc(method, params):
             raise ValueError("Session mismatch")
         return dispatch(thread, action, payload)
 
-    return native.handle(
+    if method == "tools/call" and params.get("name") == "panel_closed":
+        args = params.get("arguments", {})
+        key = native_keys.get(thread)
+        if not key or args != {"view": key}:
+            return native.error("Invalid progress view.")
+        shown_views.discard(key)
+        del native_chats[key], native_keys[thread]
+        return {"content": []}
+
+    result = native.handle(
         method, params, lambda action, payload: dispatch(thread, action, payload),
         scoped,
     )
+    if (method == "tools/call" and params.get("name") in ("show_progress", "panel_state")
+            and result and not result.get("isError")):
+        shown_views.add(native_key(thread))
+    return result
 
 
 def rpc_error(request_id, code, message):

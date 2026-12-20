@@ -320,6 +320,7 @@ function showActivity(planning,plan){
 }
 function render(data,offline=false){
   if(!Array.isArray(data.plans))throw Error('Invalid progress data');
+  const previous=currentData?.plans?.[0]?.id;
   currentData=data;
   if(!offline&&live.className!=='ready'){live.textContent=tr('Live');live.className='ready';document.querySelector('#warning').textContent=''}
   queue=data.requests||[];
@@ -345,6 +346,7 @@ function render(data,offline=false){
     history.addEventListener('toggle',populate);populate();content.append(history);
   }
   main.replaceChildren(content);last=snapshot;
+  if(current && current.id!==previous)document.documentElement.scrollTop=0;
   if(activeKey)[...main.querySelectorAll('[data-key]')].find(n=>n.dataset.key===activeKey)?.focus({preventScroll:true});
 }
 window.render=render;

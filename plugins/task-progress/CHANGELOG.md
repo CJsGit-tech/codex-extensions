@@ -1,5 +1,9 @@
 # Task Progress changelog
 
+## 0.7.1
+
+- Reuse the embedded panel across tasks in one chat. Keep prior plans in history and release the view on host teardown.
+
 ## 0.7.0
 
 - Display the live checklist in an embedded MCP App with sidebar and inline support.

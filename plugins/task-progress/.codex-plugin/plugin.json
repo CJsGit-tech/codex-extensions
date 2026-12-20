@@ -1,6 +1,6 @@
 {
   "name": "task-progress",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Track work and verified checks in the current conversation.",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",

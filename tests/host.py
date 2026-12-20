@@ -97,5 +97,16 @@ with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE,
                     data["plans"][0]["steps"][0]["status"] != status):
                 raise RuntimeError("Cross-session plan collision")
         print("PASS two_host_threads (foreign ID and view rejected, same plan ID isolated)")
+        track(18, "planning", title="Next task")
+        replacement = track(19, "create", id="next", title="Next task",
+                            steps=[dict(id=k, title=k) for k in ("Read","Write","Check")])
+        revision = track(20, "revise", plan="next", step="Read", title="Read inputs")
+        for update in (replacement, revision):
+            if update.get("panelAction") != "reuse" or "showProgress" in update:
+                raise RuntimeError("Repeated open request")
+        plans = invoke(21, "panel_state", **view)["structuredContent"]["plans"]
+        if [p["id"] for p in plans] != ["next", "qa"] or plans[0]["steps"][0]["title"] != "Read inputs":
+            raise RuntimeError("Original panel did not switch plans")
+        print("PASS same_view_replacement (one show, new plan, revision, preserved history)")
     finally:
         host.terminate()
