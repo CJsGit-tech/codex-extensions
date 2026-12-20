@@ -1,7 +1,7 @@
 {
   "name": "video-scripts",
   "description": "Develop a brief, script and storyboard in Educational or Cinematic mode. Direct available image, 3D and editing tools through a preview or finished video.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": {
     "name": "CJsGit-tech"
   },
@@ -24,8 +24,10 @@
       "Cinematic 模式, 把同一段素材剪成 15 秒無旁白懸疑短片."
     ],
     "developerName": "CJsGit-tech",
-    "logo": "./assets/icon.png",
-    "composerIcon": "./assets/icon.png",
-    "brandColor": "#087569"
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "brandColor": "#087569",
+    "logoDark": "./assets/icon-dark.svg",
+    "composerIconDark": "./assets/icon-dark.svg"
   }
 }

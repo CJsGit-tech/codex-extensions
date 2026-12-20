@@ -1,6 +1,6 @@
-# Video Scripts · 1.2.1
+# Video Scripts · 1.2.2
 
-<img src="assets/icon.png" width="96" alt="Video Scripts">
+<img src="assets/icon.svg" width="96" alt="Video Scripts">
 
 1.2.1 adds a clapperboard and pencil icon for the plugin catalog and composer. [Editable SVG](assets/icon.svg).
 

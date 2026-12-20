@@ -83,7 +83,13 @@ class Catalog(unittest.TestCase):
             meta = json.loads((portable / "plugin.json").read_text())
             self.assertEqual(meta["version"], native["version"])
             for ui in (native["interface"], meta["extensions"]["com.openai"]["interface"]):
-                self.assertEqual(ui["composerIcon"], "./assets/icon.png")
+                if name == "video-scripts":
+                    self.assertEqual(ui["composerIcon"], "./assets/icon.svg")
+                    self.assertEqual(ui["composerIconDark"], "./assets/icon-dark.svg")
+                    self.assertEqual(ui["logoDark"], ui["composerIconDark"])
+                    self.assertTrue((root / ui["logoDark"]).is_file())
+                else:
+                    self.assertEqual(ui["composerIcon"], "./assets/icon.png")
                 self.assertEqual(ui["logo"], ui["composerIcon"])
             self.assertEqual((root / "assets/icon.png").read_bytes()[:24], bytes.fromhex(
                 "89504e470d0a1a0a0000000d494844520000020000000200"))
