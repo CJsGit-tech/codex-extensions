@@ -1,10 +1,21 @@
-# Video Scripts · 1.0.0
+# Video Scripts · 1.1.0
 
 A local, skills-only Codex plugin for films, explainers and production handoffs. No service, hooks or credentials. From a fresh Codex profile, register the repository root with `codex plugin marketplace add /absolute/path/to/codex-extensions`, then run `codex plugin add video-scripts@codex-extensions`. Start a new chat and select Video Scripts.
 
 Try “用一雙筷子寫一場無台詞的重逢, 15 秒” or “用兩個方塊解釋佈局, 附旁白和分鏡, 直接完成”. See the [skill](skills/video-scripts/SKILL.md). Rendering requires a separate local renderer or video tool. The optional Python 3.10+ checker verifies structure and references, leaving creative decisions to the author.
 
 From the repository root run `python3 -B tests/test_video_scripts.py` and `python3 -B tests/check.py` for validation and isolated installation. No third-party footage or voices are bundled. Redistribution requires the author's permission.
+
+### 1.1.0 · Two ways to tell the same story
+
+| Mode | Example | Editing goal |
+| --- | --- | --- |
+| [Educational](skills/video-scripts/examples/wafer-educational.md) | 用一滴光阻解釋旋塗, 給第一次進晶圓廠的人看. | Follow the physical cause and its visible effect. |
+| [Cinematic](skills/video-scripts/examples/wafer-cinematic.md) | 同一組素材, 剪成電影感的《最後一滴》, 不要旁白. | Build anticipation with a withheld action and sound bridges. |
+
+Use either mode for a script, a short sample or a full video. When you omit the mode, the skill infers it from the audience and purpose. A cinematic lesson can use both. The [production workflow](skills/video-scripts/references/hybrid.md) covers ImageGen environment plates, Blender animation, Remotion editing, and fallback options. No renderer, media or paid service is included.
+
+From the skill directory compile a storyboard with `python3 -B scripts/build_timeline.py examples/wafer-educational.md --seconds 15 > timeline.json`. The [Remotion template](skills/video-scripts/templates/Storyboard.tsx) uses that JSON with your own clips. Add `--video cut.mp4` to check decoded frame count, average frame rate and track durations using ffprobe. This cannot verify scene content or perceptual sync.
 
 ### 1.0.0 · From storyboard to final cut
 
