@@ -11,10 +11,10 @@ import sys
 from check_storyboard import HEADER, read_fields, validate
 
 
-def build(text, fps, seconds):
+def build(text, fps, seconds, *, timing_only=False):
     if fps < 1:
         raise ValueError("fps 必須大於零")
-    _, errors, warnings = validate(text)
+    _, errors, warnings = validate(text, timing_only=timing_only)
     if errors:
         raise ValueError(" / ".join(errors))
     shots, start, total = [], 0, Decimal(0)
@@ -61,10 +61,11 @@ def main():
     parser.add_argument("file", type=Path)
     parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--seconds", help="精確目標秒數, 需對齊整幀")
+    parser.add_argument("--timing-only", action="store_true", help="可在畫面未定時編譯時間軸")
     parser.add_argument("--video", type=Path, help="用 ffprobe 核對固定幀率 MP4")
     args = parser.parse_args()
     try:
-        plan = build(args.file.read_text(encoding="utf-8"), args.fps, args.seconds)
+        plan = build(args.file.read_text(encoding="utf-8"), args.fps, args.seconds, timing_only=args.timing_only)
         if args.video:
             plan["media"] = probe(args.video, plan)
     except (ValueError, KeyError, ZeroDivisionError, OSError, subprocess.TimeoutExpired) as exc:
