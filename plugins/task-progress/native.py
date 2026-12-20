@@ -109,7 +109,7 @@ BRIDGE = """
   });
   async function connect() {
     const result=await request('ui/initialize',{
-      appInfo:{name:'Task Progress',version:'0.7.1'},
+      appInfo:{name:'Task Progress',version:'0.7.2'},
       protocolVersion:'2026-01-26',appCapabilities:{availableDisplayModes:['fullscreen','inline']}
     });
     post({method:'ui/notifications/initialized',params:{}});

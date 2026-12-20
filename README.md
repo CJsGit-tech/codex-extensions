@@ -5,8 +5,8 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | Extension | Try it | Requirements |
 | --- | --- | --- |
 | [Ambition](plugins/ambition/) · 0.1.1 | Turn “build a dashboard” into a prompt with a concrete decision and acceptance criteria. | Codex plugins |
-| [Diagram Studio](plugins/diagram-studio/) · 0.5.0 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
-| [Task Progress](plugins/task-progress/) · 0.7.1 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
+| [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
+| [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
 
 ## Install only what you need
 

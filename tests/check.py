@@ -59,6 +59,20 @@ class Catalog(unittest.TestCase):
         skill = Path("skills/ambition/SKILL.md")
         self.assertEqual((root / skill).read_bytes(), (ROOT / skill).read_bytes())
 
+    def test_plugin_icons(self):
+        for name in ("diagram-studio", "task-progress"):
+            root = ROOT / "plugins" / name
+            native = json.loads((root / ".codex-plugin/plugin.json").read_text())
+            portable = root if name == "diagram-studio" else ROOT / "portable" / name
+            meta = json.loads((portable / "plugin.json").read_text())
+            self.assertEqual(meta["version"], native["version"])
+            for ui in (native["interface"], meta["extensions"]["com.openai"]["interface"]):
+                self.assertEqual(ui["composerIcon"], "./assets/icon.png")
+                self.assertEqual(ui["logo"], ui["composerIcon"])
+            self.assertEqual((root / "assets/icon.png").read_bytes()[:24], bytes.fromhex(
+                "89504e470d0a1a0a0000000d494844520000020000000200"))
+            self.assertTrue((root / "assets/icon.svg").is_file())
+
     def test_clean_install(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)

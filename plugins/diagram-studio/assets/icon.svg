@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Diagram Studio</title>
+  <linearGradient id="ds-decision" x2="1" y2="1">
+    <stop stop-color="#bc83ff"/>
+    <stop offset="1" stop-color="#7940ec"/>
+  </linearGradient>
+  <path fill="none" stroke="#7667ef" stroke-width="6" d="M32 21v13M13 47v-7q0-6 6-6h26q6 0 6 6v7"/>
+  <rect fill="url(#ds-decision)" x="22" y="5" width="20" height="20" rx="4" transform="rotate(45 32 15)"/>
+  <rect fill="#9855f7" x="3" y="42" width="20" height="17" rx="5"/>
+  <rect fill="#428bff" x="41" y="42" width="20" height="17" rx="5"/>
+</svg>

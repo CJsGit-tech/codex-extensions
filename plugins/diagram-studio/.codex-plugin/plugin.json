@@ -13,10 +13,13 @@
       "Create an AWS-style system architecture diagram from this description.",
       "Map this feature workflow or timeline from the notes below."
     ],
-    "websiteURL": "https://github.com/CJsGit-tech/codex-extensions"
+    "websiteURL": "https://github.com/CJsGit-tech/codex-extensions",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#7940EC"
   },
   "name": "diagram-studio",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Explain cloud architecture, API sequences, procedures and timelines with native Mermaid in chat or ImageGen on request.",
   "author": {
     "name": "CJsGit-tech"

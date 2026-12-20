@@ -1,5 +1,9 @@
 # Task Progress changelog
 
+## 0.7.2
+
+- Use a teal progress ring and checkmark in the marketplace and @ menu.
+
 ## 0.7.1
 
 - Reuse the embedded panel across tasks in one chat. Keep prior plans in history and release the view on host teardown.

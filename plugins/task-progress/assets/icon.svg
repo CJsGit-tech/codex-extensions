@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Task Progress</title>
+  <linearGradient id="tp-ring" x2="0" y2="1">
+    <stop stop-color="#38dfb9"/>
+    <stop offset="1" stop-color="#008b89"/>
+  </linearGradient>
+  <g fill="none" stroke-linecap="round" stroke-width="8">
+    <path stroke="url(#tp-ring)" d="M40 9.37A24 24 0 1 0 55.64 36.17"/>
+    <path stroke="#0abb8d" stroke-linejoin="round" d="m21 30 10 10 24-25"/>
+  </g>
+</svg>

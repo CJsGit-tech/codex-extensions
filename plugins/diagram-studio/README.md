@@ -1,4 +1,4 @@
-# Diagram Studio · 0.5.0
+# Diagram Studio · 0.5.1
 
 Use a plugin-enabled host. Select @Diagram Studio and describe what you want to understand. Mermaid is the default chat format. ImageGen needs the host image tool. Keep secrets out of inputs.
 
@@ -122,6 +122,7 @@ Run each prompt. Expect a native Mermaid block matching the relationships shown 
 
 ## Changelog
 
+- 0.5.1 — Add a branching diagram icon for the marketplace and @ menu.
 - 0.5.0 — Export native Mermaid to high-resolution JPG without generative redrawing.
 
 - 0.4.0 — Native Mermaid in chat, explicit inline ImageGen and three checkout examples.

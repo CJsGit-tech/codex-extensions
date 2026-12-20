@@ -108,7 +108,7 @@ def rpc(method, params):
         return dict(
             protocolVersion=params.get("protocolVersion", "2025-06-18"),
             capabilities={"resources": {}, "tools": {}},
-            serverInfo=dict(name="task-progress", version="0.7.1"),
+            serverInfo=dict(name="task-progress", version="0.7.2"),
         )
     if method == "ping":
         return {}
