@@ -49,7 +49,8 @@ class Catalog(unittest.TestCase):
         # Distribution check only. Exercise the README scenarios in fresh contexts.
         for name, markers in {
             "ambition": ("breadth and depth", "illustrations", "subsequent clarifications"),
-            "video-scripts": ("廣度與難度", "畫面重心", "內容檢查與技術驗收"),
+            "video-scripts": ("廣度與難度", "畫面重心", "內容檢查與技術驗收",
+                              "簡短詢問並等待答覆", "不重複詢問", "不需等待"),
         }.items():
             package = ROOT / "plugins" / name
             skill = (package / "skills" / name / "SKILL.md").read_text()

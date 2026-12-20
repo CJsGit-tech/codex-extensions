@@ -1,4 +1,4 @@
-# Video Scripts · 1.3.0
+# Video Scripts · 1.4.0
 
 <img src="assets/icon.svg" width="96" alt="Video Scripts">
 
@@ -9,6 +9,10 @@ A local, skills-only Codex plugin for films, explainers and production handoffs.
 Try “用一雙筷子寫一場無台詞的重逢, 15 秒” or “用兩個方塊解釋佈局, 附旁白和分鏡, 直接完成”. See the [skill](skills/video-scripts/SKILL.md). Rendering requires a separate local renderer or video tool. The optional Python 3.10+ checker verifies structure and references, leaving creative decisions to the author.
 
 From the repository root run `python3 -B tests/test_video_scripts.py` and `python3 -B tests/check.py` for validation and isolated installation. No third-party footage or voices are bundled. Redistribution requires the author's permission.
+
+### 1.4.0 · Confirm the visual direction before production
+
+Try “Make a calm professional video about urban planning.” Expect a visual style question before production. Select an option by letter and expect that direction to carry through the shots. In fresh chats try “Use watercolor throughout”, “Choose the look yourself” and “Only write the narration”. None needs a style question. An unrelated earlier film does not establish consent for a new style.
 
 ### 1.3.0 · Keep the brief through the final cut
 
