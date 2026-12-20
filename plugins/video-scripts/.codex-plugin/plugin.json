@@ -1,0 +1,30 @@
+{
+  "name": "video-scripts",
+  "description": "Develop a story, design shots, trace technical claims and prepare a timed handoff for production.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CJsGit-tech"
+  },
+  "keywords": [
+    "video",
+    "storyboard",
+    "script"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Video Scripts",
+    "shortDescription": "Write film scripts and visual explainers",
+    "longDescription": "Develop a story, design shots, trace technical claims and prepare a timed handoff for production.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "把這篇文章寫成一分鐘的繁中知識短片分鏡."
+    ],
+    "developerName": "CJsGit-tech",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "brandColor": "#087569"
+  }
+}

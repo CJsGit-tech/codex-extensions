@@ -7,10 +7,11 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | [Ambition](plugins/ambition/) · 0.1.1 | Turn “build a dashboard” into a prompt with a concrete decision and acceptance criteria. | Codex plugins |
 | [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
 | [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
+| [Video Scripts](plugins/video-scripts/) · 0.1.0 | Turn a question into a film or explainer storyboard. | Codex plugins, optional Python 3.10+ |
 
 ## Install in Codex Desktop
 
-Add the public **Codex Extensions** marketplace once, then choose any or all three plugins. No manual clone is needed.
+Add the public **Codex Extensions** marketplace once, then choose the plugins you need. No manual clone is needed.
 
 1. On the computer running Desktop, open a terminal with Git and the Codex CLI installed. Run this once from any directory.
 
@@ -20,7 +21,7 @@ Add the public **Codex Extensions** marketplace once, then choose any or all thr
 
 2. Restart Desktop. Open **Plugins**, choose **Codex Extensions** in the source picker, then select **Install** for each plugin you want.
 3. For **Task Progress** on macOS, check that Python 3.10+ is available. Review the [hook](plugins/task-progress/hook.py) and [local MCP server](plugins/task-progress/server.py) before granting trust in **Settings → Hooks** for automatic tracking.
-4. Start a new chat, type `@`, and select **Ambition**, **Diagram Studio**, or **Task Progress**.
+4. Start a new chat, type `@`, and select **Ambition**, **Diagram Studio**, **Video Scripts**, or **Task Progress**.
 
 [Installation, example prompts, updates and troubleshooting](docs/installation/) · [Standalone Ambition skill](skills/ambition/) · [Contributing](CONTRIBUTING.md) · [Release guide](docs/publishing/)
 
