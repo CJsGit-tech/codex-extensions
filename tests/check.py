@@ -45,6 +45,21 @@ class Catalog(unittest.TestCase):
             data = (gallery / "jpg" / (name + ".jpg")).read_bytes()
             self.assertTrue(data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"))
 
+    def test_scope_guidance_is_packaged(self):
+        # Distribution check only. Exercise the README scenarios in fresh contexts.
+        for name, markers in {
+            "ambition": ("breadth and depth", "illustrations", "subsequent clarifications"),
+            "video-scripts": ("廣度與難度", "畫面重心", "內容檢查與技術驗收"),
+        }.items():
+            package = ROOT / "plugins" / name
+            skill = (package / "skills" / name / "SKILL.md").read_text()
+            version = json.loads((package / "plugin.json").read_text())["version"]
+            with self.subTest(plugin=name):
+                for marker in markers:
+                    self.assertIn(marker, skill)
+                self.assertIn(version, (package / "README.md").read_text().splitlines()[0])
+                self.assertIn(f"plugins/{name}/) · {version}", (ROOT / "README.md").read_text())
+
     def test_ambition_plugin(self):
         root = ROOT / "plugins/ambition"
         manifest = json.loads((root / "plugin.json").read_text())
