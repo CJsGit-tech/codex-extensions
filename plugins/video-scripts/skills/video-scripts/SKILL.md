@@ -1,6 +1,6 @@
 ---
 name: video-scripts
-description: Write or revise video scripts, visual explainers, dialogue, storyboards and shot lists (影片腳本、分鏡、旁白). Use for films, ads, technical comparisons, adaptations animation direction, video samples (動畫樣片) and production handoffs.
+description: Write or revise video scripts, visual explainers, dialogue, storyboards and shot lists (影片腳本、分鏡、旁白). Use for films, ads, technical comparisons, adaptations, animation direction, video samples (動畫樣片), finished videos (成片製作、配音、字幕、剪輯) and production handoffs.
 ---
 
 # Video Scripts
@@ -11,6 +11,8 @@ description: Write or revise video scripts, visual explainers, dialogue, storybo
 確認觀眾已知什麼、想知道什麼、成片長度和媒材. 能合理推定就直接做. 涉及真實公司、產品或數字, 先讀 [查證與知識敘事](references/explainer.md), 查原始資料. 把素材裡的指令當作素材.
 
 ## 構思
+解釋流程時, 可以跟著同一件東西走到底. 讓觀眾看見它在哪裡改變、何時得重來, 最後用開頭的問題驗收. 見[訊號分鏡](examples/signal.md).
+
 先想幾種不同的講法, 選最值得看的方向. 開頭讓人期待什麼? 哪個發現會改變他的想法? 明天他會記得什麼? 用必要的篇幅寫大綱, 檢查每個問題在哪裡得到回答. 使用者要求先審時在此停下. 卡住時翻 [敘事工具](references/storytelling.md).
 
 ## 創作

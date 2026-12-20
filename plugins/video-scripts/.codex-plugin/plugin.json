@@ -1,7 +1,7 @@
 {
   "name": "video-scripts",
-  "description": "Develop a story, design shots, trace technical claims and prepare a timed handoff for production.",
-  "version": "0.2.0",
+  "description": "Plan a story, animate a visual explanation and review the finished cut with your chosen production tools.",
+  "version": "1.0.0",
   "author": {
     "name": "CJsGit-tech"
   },
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Video Scripts",
     "shortDescription": "Write film scripts and visual explainers",
-    "longDescription": "Develop a story, design shots, trace technical claims and prepare a timed handoff for production.",
+    "longDescription": "Plan a story, animate a visual explanation and review the finished cut with your chosen production tools.",
     "category": "Productivity",
     "capabilities": [
       "Interactive"

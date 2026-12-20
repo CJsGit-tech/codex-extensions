@@ -30,6 +30,10 @@ class Storyboard(unittest.TestCase):
         self.assertIn("語速", out)
         self.assertIn("2 鏡", out)
 
+    def test_signal_example(self):
+        shot = CHECK.parents[1] / "examples/signal.md"
+        self.assertIn("3 鏡", self.run_check(shot.read_text(encoding="utf-8"), "--seconds", "15"))
+
     def test_structure(self):
         for text in ("", SHOT + SHOT, SHOT.replace("2.5", "0"),
                      SHOT.replace("2.5", "八"), SHOT.split("-")[0]):
