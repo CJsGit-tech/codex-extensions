@@ -31,6 +31,12 @@ class Storyboard(unittest.TestCase):
         self.assertIn("語速", out)
         self.assertIn("2 鏡", out)
 
+    def test_sound_first_keeps_source_checks(self):
+        cue = SHOT.replace("畫面", "聲音")
+        self.run_check(cue, code=1)
+        self.run_check(cue, "--timing-only")
+        self.run_check(cue + "- 來源：事實 F9", "--timing-only", facts="", code=1)
+
     def test_signal_example(self):
         shot = CHECK.parents[1] / "examples/signal.md"
         self.assertIn("3 鏡", self.run_check(shot.read_text(encoding="utf-8"), "--seconds", "15"))
@@ -63,6 +69,18 @@ class Production(unittest.TestCase):
                                  path, *args], capture_output=True, text=True)
         self.assertEqual(result.returncode, code, result.stderr)
         return result.stderr if code else json.loads(result.stdout)
+
+    def test_timing_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sound.md"
+            path.write_text(SHOT.replace("畫面", "聲音"), encoding="utf-8")
+            self.compile_plan(path, code=2)
+            plan = self.compile_plan(path, "--timing-only")
+            self.assertEqual(plan["durationInFrames"], 60)
+            self.assertEqual(plan["shots"][0]["notes"], {"聲音": "雨滴落在窗框上"})
+            self.compile_plan(path, "--timing-only", "--seconds", "3", code=2)
+            path.write_text(SHOT + SHOT, encoding="utf-8")
+            self.compile_plan(path, "--timing-only", code=2)
 
     def test_two_modes(self):
         examples = CHECK.parents[1] / "examples"

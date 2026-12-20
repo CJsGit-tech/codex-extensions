@@ -1,10 +1,23 @@
-# Video Scripts · 1.1.0
+# Video Scripts · 1.2.0
 
 A local, skills-only Codex plugin for films, explainers and production handoffs. No service, hooks or credentials. From a fresh Codex profile, register the repository root with `codex plugin marketplace add /absolute/path/to/codex-extensions`, then run `codex plugin add video-scripts@codex-extensions`. Start a new chat and select Video Scripts.
 
 Try “用一雙筷子寫一場無台詞的重逢, 15 秒” or “用兩個方塊解釋佈局, 附旁白和分鏡, 直接完成”. See the [skill](skills/video-scripts/SKILL.md). Rendering requires a separate local renderer or video tool. The optional Python 3.10+ checker verifies structure and references, leaving creative decisions to the author.
 
 From the repository root run `python3 -B tests/test_video_scripts.py` and `python3 -B tests/check.py` for validation and isolated installation. No third-party footage or voices are bundled. Redistribution requires the author's permission.
+
+### 1.2.0 · Flexible direction and sound-first drafts
+
+The skill reads the brief and chooses where to start. These parts can work together in any order. A surprising sound, a rough cut or a new fact can change the script.
+
+| Decision | Available support |
+| --- | --- |
+| What should the viewer experience? | [Direction](skills/video-scripts/SKILL.md), audience, existing footage, desired deliverable |
+| What carries the story? | Educational and cinematic approaches, evidence, performance, camera, art and sound |
+| How can we make this shot? | [Shot production](skills/video-scripts/references/hybrid.md), source footage, generated assets, 3D, practical work or graphics |
+| What needs a new cut? | Rewatch, revise the script or assets as needed, then [check the export](skills/video-scripts/references/production.md) |
+
+Freeform scripts and existing edits need no conversion. For a sound-first draft, use the timed headings with sound notes and pass `--timing-only` to either Python tool. The resulting cut list still needs visuals for the video template. Use a native editing timeline for overlapping tracks. Default delivery is one compressed 540p MP4 per film with no embedded playback progress.
 
 ### 1.1.0 · Two ways to tell the same story
 

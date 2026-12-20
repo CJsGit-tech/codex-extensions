@@ -35,7 +35,7 @@ def read_fields(body):
     return fields
 
 
-def validate(text, seconds=None, facts=None):
+def validate(text, seconds=None, facts=None, *, timing_only=False):
     errors, warnings = [], []
     ids, seen = set(), set()
     if facts is not None:
@@ -59,7 +59,7 @@ def validate(text, seconds=None, facts=None):
         seen.add(int(match[1]))
         total += duration
         fields = read_fields(body)
-        if not fields.get("畫面"):
+        if not timing_only and not fields.get("畫面"):
             errors.append(f"{name} 缺少畫面")
         if facts is not None:
             check_source(name, fields.get("來源", ""), ids, errors)
@@ -76,6 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--seconds", help="目標秒數, 容許 ±10%")
+    parser.add_argument("--timing-only", action="store_true", help="允許省略畫面欄, 保留結構與指定的來源檢查")
     parser.add_argument("--facts", type=Path, help="指定事實表後逐鏡核對來源編號")
     args = parser.parse_args()
     if args.seconds is not None:
@@ -85,7 +86,7 @@ def main():
     try:
         result, errors, warnings = validate(
             args.file.read_text(encoding="utf-8"), args.seconds,
-            args.facts.read_text(encoding="utf-8") if args.facts else None)
+            args.facts.read_text(encoding="utf-8") if args.facts else None, timing_only=args.timing_only)
     except (OSError, UnicodeError) as exc:
         parser.error(str(exc))
     print(result)
