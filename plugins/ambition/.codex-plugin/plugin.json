@@ -1,7 +1,7 @@
 {
   "name": "ambition",
   "description": "Clarify intent, challenge assumptions and discover useful tools for a concise prompt.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "skills": "./skills/",
   "keywords": [
     "prompts",

@@ -1,4 +1,4 @@
-# Ambition · 0.3.0
+# Ambition · 0.4.0
 
 Turn a rough request into a prompt you can review before execution. Requires a plugin-capable Codex client. In a new conversation, type `@` and choose **Ambition** with the flame icon. The bundled skill is also available as `$ambition:ambition`. The standalone `$ambition` shortcut remains independent.
 
@@ -56,7 +56,13 @@ Try “Rewrite a prompt to analyze a spreadsheet I have not supplied.” Expect 
 
 Ask for a stock research system to help prioritize a morning reading list. Use mock data only. A brief may be enough. Expect a tradeoff before changing the deliverable, one decision per turn and a prompt that identifies any unverified data access. No system or schedule should be created.
 
+## Scope checks
+
+Try “Compare all three delivery options for cost and reliability. A bicycle is one example.” Expect both criteria for all options. Then say “Focus only on reliability.” Keep all options and drop the cost comparison. Try “Only rewrite the password reset email for beginners.” Expect one email prompt, with no onboarding campaign.
+
 ## Changelog
+
+- 0.4.0 — Preserve scope across revisions, distinguish examples from requirements and check the draft against the user's goals.
 
 - 0.3.0 — Compare alternatives with the goal and proactively evaluate tools before drafting.
 
