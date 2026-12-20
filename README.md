@@ -8,27 +8,21 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
 | [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
 
-## Install only what you need
+## Install in Codex Desktop
 
-Clone once into a stable location. Review the files before installing, especially the Task Progress hook and local MCP server. Skip any extension you already have under another marketplace.
+Add the public **Codex Extensions** marketplace once, then choose any or all three plugins. No manual clone is needed.
 
-```sh
-git clone https://github.com/CJsGit-tech/codex-extensions.git
-cd codex-extensions
-```
+1. On the computer running Desktop, open a terminal with Git and the Codex CLI installed. Run this once from any directory.
 
-Register the collection once and run the install commands for the plugins you want.
+   ```sh
+   codex plugin marketplace add https://github.com/CJsGit-tech/codex-extensions.git
+   ```
 
-```sh
-codex plugin marketplace add "$PWD"
-codex plugin add ambition@codex-extensions
-codex plugin add diagram-studio@codex-extensions
-codex plugin add task-progress@codex-extensions
-```
+2. Restart Desktop. Open **Plugins**, choose **Codex Extensions** in the source picker, then select **Install** for each plugin you want.
+3. For **Task Progress** on macOS, check that Python 3.10+ is available. Review the [hook](plugins/task-progress/hook.py) and [local MCP server](plugins/task-progress/server.py) before granting trust in **Settings → Hooks** for automatic tracking.
+4. Start a new chat, type `@`, and select **Ambition**, **Diagram Studio**, or **Task Progress**.
 
-For prompt rewriting, type `@` and choose **Ambition** with the flame icon. The [standalone Ambition skill](skills/ambition/) remains available for those who prefer `$ambition`.
-
-Restart Codex and try a prompt in a fresh conversation. [Installation and verification](docs/installation/) · [Contributing](CONTRIBUTING.md) · [Release guide](docs/publishing/)
+[Installation, example prompts, updates and troubleshooting](docs/installation/) · [Standalone Ambition skill](skills/ambition/) · [Contributing](CONTRIBUTING.md) · [Release guide](docs/publishing/)
 
 ## From idea to evidence
 
