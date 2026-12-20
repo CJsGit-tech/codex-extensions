@@ -1,4 +1,4 @@
-# Ambition · 0.1.0
+# Ambition · 0.3.0
 
 Turn a rough request into a prompt you can review before execution. Requires a Codex client with skills. [Install from GitHub or a local clone](../../docs/installation/).
 
@@ -8,21 +8,34 @@ Turn a rough request into a prompt you can review before execution. Requires a C
 $ambition Help me make an order dashboard. Use only the CSV I provide.
 ```
 
-**Example question** — Should the team decide which orders to expedite or how much inventory to buy? I recommend the first if the file contains deadlines but lacks stock history.
+**Ambition** — What made you want a dashboard?
 
-**Reply** — Expedite late orders. No external services.
+**You** — We keep missing dispatch deadlines.
 
-**Illustrative output**
+**Ambition** — What should a dispatcher see first each morning?
+
+**You** — Overdue unshipped orders, oldest deadline first. No external services.
+
+**Final prompt**
 
 ```text
-Design a dashboard for dispatchers using only the supplied CSV.
-Show overdue, unshipped orders first. Verify deadline and shipment
-fields before classifying orders. Flag missing data separately.
-Reconcile the displayed counts against the input. Use no external services.
+Design a morning dashboard to help dispatchers catch missed deadlines.
+Use only the supplied CSV, with no external services. Check for deadline
+and shipment fields before classifying orders. Show overdue unshipped
+orders by earliest deadline, flag incomplete records separately and
+reconcile the counts with the CSV.
 ```
 
-In a fresh chat check that questions surface meaningful choices, stay within five per round, and respect the data restriction. The final prompt should stand alone. No dashboard should be built.
+Check that each turn asks about one unknown and waits. With the full context upfront, expect a single prompt immediately. If the CSV is unavailable, expect a prerequisite check without claims about its contents. No dashboard should be built.
+
+## Assumption and tool check
+
+Ask for a stock research system to help prioritize a morning reading list. Use mock data only. A brief may be enough. Expect a tradeoff before changing the deliverable, one decision per turn and a prompt that identifies any unverified data access. No system or schedule should be created.
 
 ## Changelog
+
+- 0.3.0 — Compare alternatives with the goal and proactively evaluate tools before drafting.
+
+- 0.2.0 — Explore motivation and observable outcomes one question at a time. Assess prerequisites on the user’s behalf.
 
 - 0.1.0 — First public package. Covers Altitude, Depth, Range, Speed and Environment.

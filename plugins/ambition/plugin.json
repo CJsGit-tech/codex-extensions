@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ambition",
-  "description": "Develop a rough idea into a precise prompt through targeted questions.",
-  "version": "0.1.1",
+  "description": "Clarify intent, challenge assumptions and discover useful tools for a concise prompt.",
+  "version": "0.3.0",
   "keywords": [
     "prompts",
     "planning"
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Ambition",
         "shortDescription": "Turn ideas into clear prompts",
-        "longDescription": "Explore goals, evidence, perspectives, efficiency and prerequisites. Receive a reusable prompt while retaining control of execution.",
+        "longDescription": "Explore your goal one question at a time. Compare alternatives, assess available tools and get a prompt that preserves your decisions.",
         "category": "Productivity",
         "capabilities": [
           "Interactive"

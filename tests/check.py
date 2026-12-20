@@ -59,6 +59,22 @@ class Catalog(unittest.TestCase):
         skill = Path("skills/ambition/SKILL.md")
         self.assertEqual((root / skill).read_bytes(), (ROOT / skill).read_bytes())
 
+    def test_ambition_prompt_contract(self):
+        root = ROOT / "plugins/ambition"
+        manifest = json.loads((root / "plugin.json").read_text())
+        ui = manifest["extensions"]["com.openai"]["interface"]
+        self.assertLessEqual(len(ui["shortDescription"]), 30)
+        for doc in [ROOT / "README.md", root / "README.md", ROOT / "skills/ambition/README.md"]:
+            self.assertIn("· " + manifest["version"], doc.read_text())
+        skill = (root / "skills/ambition/SKILL.md").read_text()
+        self.assertEqual(re.findall(r"^- [*][*](.+?)[*][*]", skill, re.M),
+                         ["Ambition", "Scope", "Depth", "Range & Speed", "Environment"])
+        for phrase in ("one brief question and wait", "ask before switching",
+                       "official sources and trusted registries", "free of private data",
+                       "one compact prompt", "Rewrite only"):
+            with self.subTest(requirement=phrase):
+                self.assertIn(phrase, skill)
+
     def test_plugin_icons(self):
         for name in ("diagram-studio", "task-progress"):
             root = ROOT / "plugins" / name
