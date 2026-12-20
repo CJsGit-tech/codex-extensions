@@ -1,4 +1,8 @@
-# Video Scripts · 1.2.0
+# Video Scripts · 1.2.1
+
+<img src="assets/icon.png" width="96" alt="Video Scripts">
+
+1.2.1 adds a clapperboard and pencil icon for the plugin catalog and composer. [Editable SVG](assets/icon.svg).
 
 A local, skills-only Codex plugin for films, explainers and production handoffs. No service, hooks or credentials. From a fresh Codex profile, register the repository root with `codex plugin marketplace add /absolute/path/to/codex-extensions`, then run `codex plugin add video-scripts@codex-extensions`. Start a new chat and select Video Scripts.
 

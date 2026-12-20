@@ -76,10 +76,10 @@ class Catalog(unittest.TestCase):
                 self.assertIn(phrase, skill)
 
     def test_plugin_icons(self):
-        for name in ("diagram-studio", "task-progress"):
+        for name in ("diagram-studio", "task-progress", "video-scripts"):
             root = ROOT / "plugins" / name
             native = json.loads((root / ".codex-plugin/plugin.json").read_text())
-            portable = root if name == "diagram-studio" else ROOT / "portable" / name
+            portable = ROOT / "portable" / name if name == "task-progress" else root
             meta = json.loads((portable / "plugin.json").read_text())
             self.assertEqual(meta["version"], native["version"])
             for ui in (native["interface"], meta["extensions"]["com.openai"]["interface"]):

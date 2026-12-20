@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Video Scripts — clapperboard and pencil</title>
+  <defs>
+    <linearGradient id="sea" x2=".7" y2="1">
+      <stop stop-color="#10b29a"/><stop offset=".56" stop-color="#087569"/><stop offset="1" stop-color="#003940"/>
+    </linearGradient>
+    <linearGradient id="ivory" x2=".35" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ffedc5"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffdb76"/><stop offset="1" stop-color="#ff9a36"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sea)"/>
+  <g id="slate">
+    <rect x="75" y="209" width="316" height="205" rx="34" fill="#003538" opacity=".42"/>
+    <rect x="75" y="198" width="316" height="205" rx="34" fill="url(#ivory)"/>
+    <path fill="#06675e" d="M150 253Q150 241 162 247L241 293Q253 300 241 307L162 353Q150 359 150 346Z"/>
+    <g transform="rotate(-14 82 185)">
+      <rect x="75" y="117" width="326" height="68" rx="16" fill="url(#ivory)"/>
+      <path fill="#063e40" d="M126 117h49l-41 68H85zM219 117h49l-41 68h-49zM312 117h49l-41 68h-49z"/>
+    </g>
+  </g>
+  <g id="pencil" transform="translate(255 416) rotate(-46)">
+    <path d="M0 0L68-37H262Q284-37 284-15V15Q284 37 262 37H68Z" stroke="#034e4a" stroke-width="34" stroke-linejoin="round" fill="#034e4a"/>
+    <path fill="#ffe8b6" d="M0 0L68-37V37Z"/>
+    <path fill="#073f40" d="M-1 0L31-17V17Z"/>
+    <path fill="url(#gold)" d="M68-37H211V37H68Z"/>
+    <path fill="#e87423" d="M68 13H211V37H68Z"/>
+    <path fill="#fff5d8" d="M211-37H231V37H211Z"/>
+    <path fill="#ff8768" d="M231-37H262Q284-37 284-15V15Q284 37 262 37H231Z"/>
+  </g>
+</svg>
