@@ -1,5 +1,6 @@
 """Exercise the shipped checker through its public command line."""
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
@@ -53,6 +54,41 @@ class Storyboard(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertIn("錯誤", self.run_check(SHOT + "- 來源：" + source,
                                                    facts=facts, code=1))
+
+
+
+class Production(unittest.TestCase):
+    def compile_plan(self, path, *args, code=0):
+        result = subprocess.run([sys.executable, "-B", CHECK.with_name("build_timeline.py"),
+                                 path, *args], capture_output=True, text=True)
+        self.assertEqual(result.returncode, code, result.stderr)
+        return result.stderr if code else json.loads(result.stdout)
+
+    def test_two_modes(self):
+        examples = CHECK.parents[1] / "examples"
+        for mode, cuts in (("educational", [0, 70, 123, 238]),
+                           ("cinematic", [0, 48, 120, 192, 288])):
+            plan = self.compile_plan(examples / f"wafer-{mode}.md", "--seconds", "15")
+            self.assertEqual(plan["durationInFrames"], 360)
+            shots = plan["shots"]
+            self.assertEqual([shot["from"] for shot in shots], cuts)
+            self.assertEqual(sum(s["durationInFrames"] for s in shots), 360)
+            self.assertTrue(all("畫面" in s["notes"] for s in shots))
+            self.assertTrue(all(("旁白" in s["notes"]) == (mode == "educational")
+                                for s in shots))
+
+    def test_round_boundaries_and_reject_bad_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "shots.md"
+            path.write_text("".join(SHOT.replace("2.5", "0.1").replace("01", str(i))
+                                    for i in range(10)), encoding="utf-8")
+            plan = self.compile_plan(path, "--seconds", "1")
+            self.assertEqual(sum(s["durationInFrames"] for s in plan["shots"]), 24)
+            self.compile_plan(path, "--seconds", "2", code=2)
+            self.compile_plan(path, "--fps", "0", code=2)
+            self.compile_plan(path, "--video", path.with_suffix(".mp4"), code=2)
+            path.write_text(SHOT.replace("2.5", "0.001"), encoding="utf-8")
+            self.compile_plan(path, code=2)
 
 
 if __name__ == "__main__":

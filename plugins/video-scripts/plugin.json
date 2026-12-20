@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "video-scripts",
-  "description": "Plan a story, animate a visual explanation and review the finished cut with your chosen production tools.",
-  "version": "1.0.0",
+  "description": "Develop a brief, script and storyboard in Educational or Cinematic mode. Direct available image, 3D and editing tools through a preview or finished video.",
+  "version": "1.1.0",
   "author": {
     "name": "CJsGit-tech"
   },
@@ -15,14 +15,15 @@
     "com.openai": {
       "interface": {
         "displayName": "Video Scripts",
-        "shortDescription": "Write film scripts and visual explainers",
-        "longDescription": "Plan a story, animate a visual explanation and review the finished cut with your chosen production tools.",
+        "shortDescription": "Make educational videos and cinematic edits",
+        "longDescription": "Develop a brief, script and storyboard in Educational or Cinematic mode. Direct available image, 3D and editing tools through a preview or finished video.",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
         ],
         "defaultPrompt": [
-          "把這篇文章寫成一分鐘的繁中知識短片分鏡."
+          "Educational 模式, 用一滴光阻解釋旋塗, 先給我 15 秒分鏡.",
+          "Cinematic 模式, 把同一段素材剪成 15 秒無旁白懸疑短片."
         ],
         "developerName": "CJsGit-tech",
         "logo": "./assets/icon.png",

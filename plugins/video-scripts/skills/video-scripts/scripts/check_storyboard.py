@@ -23,6 +23,18 @@ def check_source(name, source, ids, errors):
             errors.append(f"{name} 事實表找不到 {ref}")
 
 
+def read_fields(body):
+    fields = {}
+    for line in body.splitlines():
+        if line.startswith("#"):
+            break
+        field = FIELD.match(line)
+        if field:
+            key, value = field.groups()
+            fields[key] = (fields.get(key, "") + " " + value).strip()
+    return fields
+
+
 def validate(text, seconds=None, facts=None):
     errors, warnings = [], []
     ids, seen = set(), set()
@@ -46,14 +58,7 @@ def validate(text, seconds=None, facts=None):
             errors.append(f"{name} 重複編號")
         seen.add(int(match[1]))
         total += duration
-        fields = {}
-        for line in body.splitlines():
-            if line.startswith("#"):
-                break
-            field = FIELD.match(line)
-            if field:
-                key, value = field.groups()
-                fields[key] = (fields.get(key, "") + " " + value).strip()
+        fields = read_fields(body)
         if not fields.get("畫面"):
             errors.append(f"{name} 缺少畫面")
         if facts is not None:
