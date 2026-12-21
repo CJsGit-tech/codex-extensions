@@ -5,7 +5,7 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | Extension | Try it | Requirements |
 | --- | --- | --- |
 | [Ambition](plugins/ambition/) · 0.4.0 | Clarify your goal one question at a time, check assumptions and find suitable tools before drafting a prompt. | Codex plugins |
-| [DeepResearch](plugins/deep-research/) · 2.3.1 | Follow evidence, revise the outline and publish an illustrated PDF with citations. | Codex plugins, Python 3.10+, Chrome and Playwright for PDF |
+| [DeepResearch](plugins/deep-research/) · 2.4.0 | Trace evidence, map relationships and compare findings across research updates. | Codex plugins, Python 3.10+, Chrome and Playwright for PDF |
 | [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
 | [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
 | [Video Scripts](plugins/video-scripts/) · 1.4.0 | Plan educational videos or cinematic edits from brief to finished cut. | Codex plugins, optional Python 3.10+ |

@@ -4,6 +4,7 @@ import re,sys,subprocess,os,tempfile,math,argparse
 from html import escape as h
 from ledger import compile_run,read,public,need,local
 from knowledge import knowledge
+import relationships
 from figures import graphic
 from select_chart import select
 here=Path(__file__).resolve().parent
@@ -18,7 +19,7 @@ def check(d,run):
     for item in d.get('highlights',[]):
         need(type(item["page"]) is int and 1<=item["page"]<=len(d['pages']) and
              all(item[k].strip() for k in ('label','value','note')),"invalid highlight")
-    used=set()
+    used={ref for _, _, ref in relationships.selection(d,run)}
     pages=d["pages"]
     if "slides" in d:
         need(d["slides"],"empty slide selection")
@@ -70,6 +71,10 @@ def article(d,run):
         <figcaption>圖表 {i}. {caption}</figcaption></figure>{prose(p["body"])}
         <blockquote><b>{h(p["focus"])}</b>{h(p["take"])}</blockquote></section>'''
     body+=f'<section id="method"><h2>研究方法與限制</h2>{prose(d["method"])}</section>'
+    contents+='<a href="#method">研究方法與限制</a>'
+    if d.get("graph"):
+        contents+='<a href="#relations">關係圖譜</a>'
+        body+=relationships.render(d,run)
     body+=knowledge(d,run)
     refs=''
     for key,txt in d.get('exhibits',{}).items():
@@ -78,7 +83,7 @@ def article(d,run):
     for j,(short,t,url) in enumerate(src,1):
         ret=' '.join(f'<a href="#{sid}">↩ {z}</a>' for z,sid in enumerate(back[j],1))
         refs+=f'<li id="s{j}"><a rel="noreferrer" href="{h(url)}">{h(t)}</a><div>{ret}</div></li>'
-    contents+='<a href="#method">研究方法與限制</a><a href="#map">知識地圖</a><a href="#sources">引用文獻</a>'
+    contents+='<a href="#map">知識地圖</a><a href="#sources">引用文獻</a>'
     return f'''<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>:root{{--accent:{color}}}{(here/'paper.css').read_text()}{(here/'figures.css').read_text()}</style>
     <header><div><small>{h(d['edition'])}　 /　 {h(d['date'])}</small><h1>{title}</h1><p>{h(d['subtitle'])}</p>{highlights}</div></header>
     <div class="shell"><aside><nav><strong>研究目錄</strong>{contents}</nav></aside>

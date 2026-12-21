@@ -1,6 +1,7 @@
 """Build a new, review-bound evidence snapshot. Never run commands from notes."""
 from pathlib import Path
 from urllib.parse import urlsplit
+from relationships import validate as validate_relation
 from outline import load as load_outline
 import hashlib,json,sys,re
 def digest(data):
@@ -46,6 +47,7 @@ def compile_run(root,release=False):
                 need(src["title"].strip() and (public(src["url"]) or local(src["url"])),key+" bad source")
                 family=src.get("family") or urlsplit(src["url"]).hostname or src["url"]
                 families.setdefault(family,[]).append(key)
+            validate_relation(n)
             ver=digest([dict(plan,questions={q:qs[q]}),file.stem,n])
             rev=review.get(key,{})
             if rev.get("version")==digest([plan,file.stem,n]):

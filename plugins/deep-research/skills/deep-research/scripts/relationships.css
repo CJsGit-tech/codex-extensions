@@ -1,0 +1,41 @@
+#relations {font-size:15px;line-height:1.5}
+#relations .rel-tools:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#relations label {max-width:100%}
+#relations select {max-width:100%;font:inherit;padding:6px;color:inherit}
+.rel-tree {display:grid;grid-template-columns:21% minmax(0,1fr);align-items:center;margin:16px 0}
+.rel-tree>strong {background:#163649;color:white;padding:12px;text-align:center;border-radius:6px}
+.rel-tree ul {margin:0;padding:0;list-style:none}
+.rel-tree li {display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;padding:6px 0;position:relative}
+.rel-tree li::before {content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid #8098a4}
+.rel-tree li:first-child::before {top:50%}
+.rel-tree li:last-child::before {bottom:50%}
+.rel-link {text-align:center;position:relative;font-size:13px;padding:0 10px}
+.rel-link b,.rel-link span {display:block;padding:4px 0}
+.rel-link span {color:#526879;font-size:12px}
+.rel-link b {position:relative}
+.rel-link b::after {content:"";position:absolute;left:-10px;right:-10px;bottom:-1px;border-bottom:2px solid #8098a4}
+.rel-link b::before {content:"";position:absolute;right:-10px;bottom:-5px;z-index:1;border:5px solid transparent;border-left:7px solid #526879;border-right:0}
+.rel-tree :is([data-state=reported],[data-state=hypothesis],[data-state=conflict]) b::after {border-bottom-style:dashed}
+.rel-tree [data-state=conflict] .rel-link span {color:#a13831}
+.rel-target {background:#eaf3f2;padding:10px;border-left:3px solid var(--accent);font-size:13px}
+.rel-target strong {font-size:15px}
+.rel-target a {text-decoration:underline}
+.rel-tree [hidden],.rel-tree[hidden] {display:none}
+@media screen {
+  .rel-tree li:nth-child(1 of :not([hidden]))::before {top:50%}
+  .rel-tree li:nth-last-child(1 of :not([hidden]))::before {bottom:50%}
+}
+@media screen and (max-width:580px) {
+  .rel-tree {display:block}
+  .rel-tree>strong {display:block;border-bottom-left-radius:0}
+  .rel-tree li::before {top:0!important}
+}
+@media print {
+  #relations .rel-tools:not([hidden]) {display:none}
+  .rel-tree {break-inside:avoid;margin:10px 0}
+  .rel-tree[hidden],.rel-tree li[hidden] {display:grid}
+  .rel-tree li {break-inside:avoid}
+}
+@media print {
+  #relations>p {break-after:avoid}
+}

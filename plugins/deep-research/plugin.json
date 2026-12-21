@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "deep-research",
-  "version": "2.3.1",
-  "description": "依題目自主探索、查證與重組知識, 製作有來源的機構式 PDF 報告、互動地圖與可編輯簡報.",
+  "version": "2.4.0",
+  "description": "沿證據追查關係與變化, 製作含知識圖譜與來源的 PDF 報告、互動網頁與可編輯簡報.",
   "extensions": {
     "com.openai": {
       "interface": {

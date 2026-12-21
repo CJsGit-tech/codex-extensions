@@ -1,4 +1,4 @@
-# DeepResearch 2.3.1
+# DeepResearch 2.4.0
 
 <img src="assets/icon.png" alt="DeepResearch" width="96">
 
@@ -14,6 +14,12 @@ Add the [catalog](../../README.md) once. In Codex Desktop, select DeepResearch i
 
 Expect the report to distinguish the increase in returns from the drop in the rate from 4% to 3%. Check whether each return belongs to the same shipment month before inferring that quality improved.
 
+## Try a knowledge graph
+
+> 只用以下虛構資料製作 PDF 與互動 HTML。甲公司公告已供貨給星河。媒體推測乙公司也供貨給星河，乙公司尚未確認。請畫出雙方與星河的關係，附來源、查核日期和限制，指出最值得補查的證據。
+
+Expect two arrows into 星河, one confirmed and one reported. Select 星河 in the HTML to see both. Follow each source to the supplied excerpt. Neither arrow establishes a contract between 甲 and 乙. For a follow-up, supply a dated denial from 乙 and ask what changed. Keep the same note ID, recheck the evidence and compare snapshots.
+
 ## Requirements and data
 
 - Codex performs the research with tools available in your session. Default prose is Traditional Chinese. Ask for another language as needed. No hooks, MCP server or separate API key are bundled.
@@ -23,9 +29,11 @@ Expect the report to distinguish the increase in returns from the drop in the ra
 
 ## Verify
 
-From the repository root run `python3 -B tests/check.py` and `python3 -B tests/test_deep_research.py`. Add `--pdf` to the second command to render a sample in a temporary directory. The default renderer should produce only a PDF.
+From the repository root run `python3 -B tests/check.py` and `python3 -B tests/test_deep_research.py`. Add `--pdf` to the second command to verify PDF-only output, then render the graph in PDF and HTML and test offline navigation at mobile and desktop widths.
 
 ## Release and rights
+
+2.4.0 adds directed knowledge graphs with dated sources in PDF and offline HTML, entity selection, shared connections, follow-up leads and snapshot comparisons. Graphs are optional. Existing manuscripts and slide rendering are unchanged. The new code uses the Python standard library and existing renderer.
 
 2.3.1 adds light and dark SVG icons for the marketplace and composer, plus a 512 px PNG.
 
