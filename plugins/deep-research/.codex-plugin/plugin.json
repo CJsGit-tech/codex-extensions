@@ -1,0 +1,16 @@
+{
+  "name": "deep-research",
+  "version": "2.3.0",
+  "description": "依題目自主探索、查證與重組知識, 製作有來源的機構式 PDF 報告、互動地圖與可編輯簡報.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DeepResearch",
+    "shortDescription": "自主探索與系統化研究",
+    "category": "Productivity",
+    "brandColor": "#005C59",
+    "defaultPrompt": [
+      "深入研究這個主題, 用圖解、實例與反例說明",
+      "沿用這份研究, 只查會改變結論的新證據"
+    ]
+  }
+}

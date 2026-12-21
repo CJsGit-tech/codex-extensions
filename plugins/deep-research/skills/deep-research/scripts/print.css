@@ -1,0 +1,38 @@
+@page{size:A4;margin:17mm 16mm 19mm;@bottom-left{content:"RESEARCH";font:9pt Arial;color:#465c6c}@bottom-right{content:counter(page) "   /   " counter(pages);font:9pt Arial;color:#465c6c}}
+body{font:11pt/1.68 "Helvetica Neue","PingFang TC",sans-serif;background:white;color:#152f43}
+header{background:#102f43!important;border-top:5px solid var(--accent);padding:7mm}
+header div,.shell{width:100%;padding:0;display:block}
+header h1{font-size:28pt;color:white}header small,header p,header .highlights *{color:#e7faf7!important}
+header p,#abstract p{font-size:12pt}header .highlights{margin-top:12px;padding-top:10px}
+header .highlights strong{font-size:19pt}
+aside{display:block}aside nav{display:flex;flex-wrap:wrap;position:static;background:white;gap:3px 15px;padding:4mm 0;border-bottom:1px solid #a5b9c0;max-height:none;overflow:visible;white-space:normal}
+aside nav strong,aside a[href="#abstract"]{display:none}aside a{font-size:9pt;padding:0;gap:4px}
+h2{font-size:18pt;margin:4px 0 8px}h3,figure h3{font-size:12pt;line-height:1.5}
+section{padding:5mm 0 3mm}section>small,h2,h3,.sub,thead{break-after:avoid}
+.sub{font-size:11pt;margin-bottom:10px}p{margin:6px 0;widows:2;orphans:2}
+figure{margin:12px 0;padding:10px 0;break-inside:avoid}
+figure:has(tr:nth-child(n+15)){break-inside:auto}tr,blockquote,.entry,#sources li{break-inside:avoid}
+thead{display:table-header-group;font-weight:bold}td,th{font-size:10pt;padding:5px;overflow-wrap:anywhere}
+.dr-scroll{overflow:visible}figcaption,.basis{font-size:9pt}
+blockquote{font-size:10.5pt;margin:12px 0;padding:10px;background:#eef6f5}
+.paired{display:grid;grid-template-columns:54% 1fr;column-gap:6mm;break-inside:avoid}
+.paired>*{grid-column:1/-1;min-width:0}.paired figure{grid-column:1}.paired .prose{grid-column:2}
+.paired .dr-pie{grid-template-columns:1fr}.paired .dr-pie svg{width:130px;margin:auto}
+.columns{columns:2;column-gap:7mm}
+#map h3{margin:10px 0 4px}#map .entry{display:block;font-size:10pt;text-decoration:none}
+#sources li{padding:4px;font-size:9.5pt}#sources ol{padding-left:22px}
+section>small{display:block}
+section>small+h2{margin-top:2px}
+header .highlights{grid-template-columns:repeat(auto-fit,minmax(48mm,1fr))}
+#map:has(.trail)>.trail{break-inside:avoid}
+#map h3{font-size:10pt}#map .entry,#sources li{font-size:9pt;line-height:1.5}
+#map .entry small{font-size:8pt;display:inline}
+#map [data-group],.prose:has(blockquote){break-inside:avoid}
+#sources li{padding:3px}
+#sources:has(li:nth-child(6)) ol{columns:2;column-gap:10mm}
+#sources li{overflow-wrap:anywhere}
+.dr-scroll td,.dr-scroll th{min-width:0}
+h2 small{margin:0 0 4px}
+#sources ol{margin:5px 0}#sources li{padding:2px 0}#sources{padding-top:3mm}
+#map .trail{padding:1px 15px 10px;margin:10px 0;font-size:10pt}
+#map .trail p{font-size:10pt}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepResearch"
+  short_description: "沿證據探索問題, 按讀者需要組織機構式 PDF, 可另製互動地圖與簡報"
+  default_prompt: "請用 $deep-research 深入研究這個題目, 找出值得追問的線索並整理成容易理解的成果."

@@ -29,7 +29,7 @@ with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE,
         skills = call("skills/list", dict(scope, forceReload=True), 2)["data"]
         names = {x["name"] for row in skills for x in row["skills"]
                  if "codex-extensions" in Path(x["path"]).parts}
-        if names != {"ambition:ambition", "diagram-studio:diagram-studio", "task-progress:progress",
+        if names != {"ambition:ambition", "deep-research:deep-research", "diagram-studio:diagram-studio", "task-progress:progress",
                      "video-scripts:video-scripts"}:
             raise RuntimeError(names)
         hooks = call("hooks/list", scope, 3)["data"]
