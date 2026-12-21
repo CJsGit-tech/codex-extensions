@@ -21,6 +21,19 @@ set 用原 ID 改寫或新 ID 增補. 合併可從多個 from 新增一題, paus
 - `python3 -B scripts/ledger.py RUN collect` 建立 current.json 和版本快照. 從 open、missing、leads 找下一個能改變結論的問題.
 - RUN/review.json 以筆記 ID 為鍵, 值含 version、reviewer、reason、status (accept、qualify、exclude 或 recheck). 自查時用作者檔名去除副檔名作 reviewer 並設 self_check 為 true, 說明查核界線. 證據有限時在 finding 與 limit 寫清楚. `python3 -B scripts/ledger.py RUN release` 驗證版本及覆蓋範圍, 無法驗證事實或身分.
 
+## 關係圖譜與續研
+
+在一般筆記額外加一個 relation 物件, 每條關係一筆, 以筆記 id 當跨版本識別碼. 同一實體沿用相同名稱, 子公司、母公司與舊品牌分開標. 同一關係被否認或改判時保留 id, 不同交易用新 id. related 和 parent 依舊只表示筆記關聯.
+
+```json
+{"id":"sale-A","kind":"relationship","qid":"Q1","question":"誰向星河供貨？","why":"查核客戶重疊","finding":"甲公告本季向星河出貨","limit":"僅本季，未披露金額","queries":[],"sources":[{"title":"示範公告","url":"#local-demo"}],"relation":{"from":"甲","label":"供貨","to":"星河","state":"confirmed","as_of":"2026-06-01","source":"#local-demo"}}
+```
+
+- state 選 confirmed、historical、reported、hypothesis、conflict、expired. as_of 為實際查核日 YYYY-MM-DD. 成立期間、未知與可推翻條件寫入 limit, 它會隨圖公開. source 須完全符合該筆記的一個來源網址. 同一主張有多個來源時在正文列齊, 衝突說法也可分筆連結.
+- collect 後先審查相關筆記再執行 `python3 -B scripts/relationships.py RUN/current.json`. 僅讀 accept 或 qualify. edges 是有方向的關係, junctions 列出連到至少兩個不同實體的節點及筆記 ID, leads 提醒追查限制. 共用節點只提供線索. 檢查哪些路徑缺乏直接證據, 將值得追問的項目交給 outline.py.
+- `python3 -B scripts/relationships.py RUN/versions/OLD.json RUN/current.json` 比較相同研究範圍的兩版. added、changed、evidence_revised 與 no_longer_reviewed 分別表示新納入、關係欄位或審查狀態改變、筆記版本改變、已不在可用集合. 核對 before/after 和原文, 不自動推斷真偽或到期.
+- 在 paper.json 頂層加 `"graph":["sale-A"]`. 每筆都須列於 pages 的 evidence, 且關係來源已列入稿件 sources. 此例另需 `"exhibits":{"demo":"甲公告本季向星河出貨"}`. 未選取的關係不畫入圖譜, 正文引用的筆記仍會出現在知識地圖. 依主題排序並精選可讀的分支. 省略 graph 保持原輸出. 圖譜支援 PDF 與 HTML, 投影片另外選材.
+
 ## 產出
 
 `python3 -B scripts/publish.py RUN RUN/paper.json OUT/檔名` 預設只生成機構式 PDF. 可指定 --html-only 或 --pptx-only, 或用 --formats pdf pptx 等組合. PDF 使用 Codex runtime 的 Node、Playwright 與本機 Chrome (DR_CHROME 可指定執行檔). 不會另存網頁.
