@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>DeepResearch — inspecting a chart</title>
+  <defs>
+    <linearGradient id="ocean" x2=".65" y2="1">
+      <stop stop-color="#16b8ac"/><stop offset=".6" stop-color="#075065"/><stop offset="1" stop-color="#041927"/>
+    </linearGradient>
+    <linearGradient id="page" x2=".4" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#d9f2f4"/>
+    </linearGradient>
+    <linearGradient id="lens" x2=".4" y2="1">
+      <stop stop-color="#11344e"/><stop offset="1" stop-color="#007b79"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".35" y2="1">
+      <stop stop-color="#ffed9b"/><stop offset="1" stop-color="#ffbf55"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="500" height="500" rx="106" stroke="#60dec8" stroke-width="12" fill="url(#ocean)"/>
+  <g id="report">
+    <rect x="78" y="94" width="254" height="318" rx="29" fill="#51d5c3" transform="rotate(-8 205 253)"/>
+    <path d="M131 65H297L373 141V362Q373 391 344 391H131Q102 391 102 362V94Q102 65 131 65Z" fill="url(#page)"/>
+    <path d="M297 65V120Q297 141 318 141H373Z" fill="#85cec9"/>
+    <path d="M149 125H238M149 177H177" stroke="#0a5d6a" stroke-width="23" stroke-linecap="round"/>
+  </g>
+  <g id="magnifier">
+    <path d="M361 344L433 416" stroke="#062d42" stroke-width="71" stroke-linecap="round"/>
+    <path d="M361 344L433 416" stroke="url(#brass)" stroke-width="50" stroke-linecap="round"/>
+    <circle cx="289" cy="270" r="132" fill="#093b50"/>
+    <circle cx="289" cy="270" r="108" stroke="url(#brass)" stroke-width="29" fill="url(#lens)"/>
+    <g fill="#72f5d8">
+      <rect x="227" y="270" width="32" height="53" rx="7"/>
+      <rect x="273" y="241" width="32" height="82" rx="7"/>
+      <rect x="319" y="212" width="32" height="111" rx="7" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

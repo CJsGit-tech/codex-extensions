@@ -1,4 +1,6 @@
-# DeepResearch 2.3.0
+# DeepResearch 2.3.1
+
+<img src="assets/icon.png" alt="DeepResearch" width="96">
 
 DeepResearch turns a question into a cited research report. Codex proposes an initial outline, follows evidence that might change the answer and records why it revised the questions. The report can use a different reading order.
 
@@ -24,5 +26,7 @@ Expect the report to distinguish the increase in returns from the drop in the ra
 From the repository root run `python3 -B tests/check.py` and `python3 -B tests/test_deep_research.py`. Add `--pdf` to the second command to render a sample in a temporary directory. The default renderer should produce only a PDF.
 
 ## Release and rights
+
+2.3.1 adds light and dark SVG icons for the marketplace and composer, plus a 512 px PNG.
 
 2.3.0 is the first catalog release. It includes revision history, evidence review, adaptive print layout and optional HTML and slides. Source is in [the bundled skill](skills/deep-research/SKILL.md). The research approach draws on [Co-STORM](https://arxiv.org/abs/2408.15232). No upstream framework is bundled. No separate redistribution license is granted here.

@@ -1,14 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "deep-research",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "依題目自主探索、查證與重組知識, 製作有來源的機構式 PDF 報告、互動地圖與可編輯簡報.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "DeepResearch",
         "shortDescription": "自主探索與系統化研究",
-        "category": "Productivity"
+        "category": "Productivity",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "logoDark": "./assets/icon-dark.svg",
+        "composerIconDark": "./assets/icon-dark.svg",
+        "brandColor": "#005C59"
       }
     }
   }
