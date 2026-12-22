@@ -29,6 +29,18 @@
       }
     },
     {
+      "name": "design-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/design-studio"
+      },
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      }
+    },
+    {
       "name": "diagram-studio",
       "source": {
         "source": "local",

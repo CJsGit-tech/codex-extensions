@@ -1,0 +1,11 @@
+{
+  "name":"design-studio",
+  "version":"0.6.1",
+  "description":"Explore inspiration and art direction, prototype freely, and design, review or refine products.",
+  "skills":"./skills/",
+  "interface":{"displayName":"Design Studio","shortDescription":"Explore ideas, prototype and shape product experiences","category":"Productivity",
+    "brandColor":"#F75655",
+    "composerIcon":"./assets/design-studio.svg",
+    "logo":"./assets/design-studio.svg",
+    "defaultPrompt":["Explore creative directions for my product and show me what feels most promising."]}
+}
