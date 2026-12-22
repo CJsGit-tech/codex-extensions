@@ -14,7 +14,7 @@ The CLI downloads a managed snapshot of this public GitHub repository. You can r
 
 1. Restart the desktop app and open the **Plugins** directory.
 2. Select **Codex Extensions** in the marketplace source picker. This independent catalog is separate from the default directory.
-3. Open **Ambition**, **Diagram Studio**, **Video Scripts** or **Task Progress** and select **Install**. Repeat for each plugin you want.
+3. Open **Ambition**, **Design Studio**, **Diagram Studio**, **Video Scripts** or **Task Progress** and select **Install**. Repeat for each plugin you want.
 4. For Task Progress, follow the hook setup below. Start a fresh chat after installation.
 
 See [OpenAI’s marketplace guide](https://developers.openai.com/codex/plugins/build) for supported sources and client differences.
@@ -25,6 +25,7 @@ After registering the source, run only the lines for the plugins you want. Skip 
 
 ```sh
 codex plugin add ambition@codex-extensions
+codex plugin add design-studio@codex-extensions
 codex plugin add diagram-studio@codex-extensions
 codex plugin add video-scripts@codex-extensions
 codex plugin add task-progress@codex-extensions
@@ -42,6 +43,7 @@ In a new chat, type `@` and select the plugin before sending a prompt.
 | --- | --- | --- |
 | Ambition | Improve my prompt for building a sales dashboard. | Clarifying questions or a revised prompt. |
 | Diagram Studio | Show an API timeout and retry as a Mermaid sequence diagram. | A sequence diagram in chat. |
+| Design Studio | 請為海邊小屋 App 做完整四份設計提案. | Only 01 Creative Directions until you select a style. |
 | Video Scripts | 用 15 秒解釋訊號放大, 只要分鏡. | A timed storyboard showing the input and output. |
 | Task Progress | Track three steps: review the README, check its links and summarize findings. | An embedded plan with progress updates. |
 

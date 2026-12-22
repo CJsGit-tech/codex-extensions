@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Design Studio — Folded D</title>
+<defs>
+ <linearGradient id="ink" x2=".85" y2="1"><stop stop-color="#312c50"/><stop offset="1" stop-color="#131329"/></linearGradient>
+ <linearGradient id="arc" x1=".45" x2=".82" y2="1"><stop stop-color="#ffbf68"/><stop offset=".42" stop-color="#ff804d"/><stop offset="1" stop-color="#f43864"/></linearGradient>
+ <linearGradient id="fold" x2=".8" y2="1"><stop stop-color="#9a193b"/><stop offset="1" stop-color="#ff5465"/></linearGradient>
+ <linearGradient id="paper" x1=".15" x2=".65" y2="1"><stop stop-color="#fff8dc"/><stop offset="1" stop-color="#ffcf9d"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#ink)"/>
+<g id="ribbon">
+ <path fill="url(#arc)" d="M106 90h158a166 166 0 0 1 0 332H106l96-96h62a70 70 0 0 0 0-140h-64Z"/>
+ <path fill="url(#fold)" d="M106 422l96-96h62l-96 96Z"/>
+ <path fill="url(#paper)" d="M106 90l96 96v140l-96 96Z"/>
+ <path fill="#fff9e3" d="M106 90h158c60 0 110 30 140 77-33-44-81-71-140-71H112Z" opacity=".5"/>
+</g>
+</svg>
