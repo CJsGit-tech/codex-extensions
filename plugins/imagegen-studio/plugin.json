@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "imagegen-studio",
+  "version": "0.1.0",
+  "description": "Create distinct image concepts, refine a design from references and prepare aligned modeling views with built-in image generation.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ImageGen Studio",
+        "shortDescription": "Create and refine images",
+        "category": "Productivity",
+        "brandColor": "#5241C9",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "Design three ocean survey robots with distinct silhouettes.",
+          "Create a Blender turnaround from my reference and show the equipment separately."
+        ]
+      }
+    }
+  }
+}
