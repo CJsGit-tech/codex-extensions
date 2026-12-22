@@ -53,6 +53,18 @@
       "category": "Productivity"
     },
     {
+      "name": "imagegen-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/imagegen-studio"
+      },
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      }
+    },
+    {
       "name": "task-progress",
       "source": {
         "source": "local",

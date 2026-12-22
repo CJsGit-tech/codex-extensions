@@ -91,6 +91,21 @@ class Catalog(unittest.TestCase):
             with self.subTest(requirement=phrase):
                 self.assertIn(phrase, skill)
 
+    def test_imagegen_studio(self):
+        root = ROOT / "plugins/imagegen-studio"
+        meta = json.loads((root / "plugin.json").read_text())
+        native = json.loads((root / ".codex-plugin/plugin.json").read_text())
+        for key in ("name", "version", "description"):
+            self.assertEqual(meta[key], native[key])
+        self.assertEqual(native["interface"], meta["extensions"]["com.openai"]["interface"])
+        for key in ("logo", "composerIcon"):
+            self.assertTrue((root / native["interface"][key]).is_file())
+        skill = (root / native["skills"] / "imagegen-studio/SKILL.md").read_text()
+        for rule in ("**Creative**", "**Reference**", "**Precision**",
+                     "Never switch to a paid API", "Respect exact call limits"):
+            self.assertIn(rule, skill)
+        self.assertIn("plugins/imagegen-studio/) · " + meta["version"], (ROOT / "README.md").read_text())
+
     def test_plugin_icons(self):
         for name in ("deep-research", "diagram-studio", "task-progress", "video-scripts"):
             root = ROOT / "plugins" / name
