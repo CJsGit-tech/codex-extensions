@@ -1,7 +1,12 @@
-# Creative practice
+# Research the design
 
-Follow curiosity. Start from the desired feeling, a behavior, a question or an unexpected observation. Work from a blank canvas or existing context. Choose any relevant source or medium. When helpful and permitted, seek real references across disciplines. Credit meaningful influences and explain what you observed.
+Use public search terms for the product, task and visual style. Compare contrasting approaches for a new direction or investigate one interaction for a small change.
 
-Try as many or as few studies as useful. Explore a single variable freely, even within the same layout. Use independent perspectives when helpful. Let promising discoveries redirect the work.
+- **Composition.** Visit comparable product sites. Trace the primary action. What creates hierarchy at a glance? Compare proportion, negative space, type and imagery across widths.
+- **Components.** Inspect a working example or its source. Try [Radix Themes](https://www.radix-ui.com/themes/docs/components/select) or [Uiverse](https://uiverse.io/). Study how dimensions, spacing, surface contrast and motion distinguish states. Identify what to adapt or discard.
 
-Judge expressive potential and clarity before optimizing cost. Respect hard constraints throughout. Keep experiments disposable. Only move an idea into the product within the user's authorization.
+Return links and specific observations. Separate what you tested from what you inferred. If browsing is blocked or declined, disclose the gap and study available references. Request a reference if none are available.
+
+## Sketch in context
+
+Try different focal points with realistic content. Can the subject double as the control? Compare a few choices directly when space allows. For a menu, sketch its open state alongside the trigger. Keep essential comparisons and consequences visible as details unfold.

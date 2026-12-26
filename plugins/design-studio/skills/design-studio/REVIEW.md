@@ -1,7 +1,16 @@
 # Review and verification
 
-For standalone Review or Verify, use existing evidence and non-mutating inspection only. No installs, submissions, product edits or sync. Reply in chat unless a report is requested.
+Review and Verify use non-mutating inspection only. Report observations and gaps. A finding grants no permission to edit.
 
-For builds, inspect actual renders at relevant sizes. Exercise main paths, recovery, keyboard and motion as applicable. Compare with the intended feeling and useful references. Seek independent critique when helpful. Revisit the weakest choice and retest affected behavior.
+## Look at two scales
 
-Report important observations, impact, evidence, recommended changes and gaps. Distinguish automated checks, visual judgment and user research.
+- **Whole page.** Zoom out and imagine the frames and shadows removed. Is the focal point still clear? Adjust proportion, spacing and alignment before adding dividers. Compare wide and narrow layouts for hierarchy, cropping and contrast.
+- **Components.** At actual size, compare neighboring controls across resting, hover, focus, selected and disabled states as applicable. Align visible shapes, balance icon strokes against type and keep hit areas generous. Watch for jumps, cramped padding and inconsistent corners.
+- **Dropdowns.** Compare trigger and menu edges, row spacing, the longest value and the selection indicator. Check placement near the viewport edge, keyboard dismissal and touch.
+- **Affordance.** Can people tell decoration from controls? Remove redundant captions and decorative arrows. Name icon controls. Make tooltips available on hover and focus, with a touch equivalent and keyboard dismissal.
+
+## Exercise the design
+
+Compare samples with applied results under like conditions. Trace a selection through preview, cancellation and completion. Check recovery, keyboard access, motion and [chart accuracy](VISUALIZATION.md#verify-the-answer).
+
+For blind critique, share the brief and renders only. Withhold the skill, rationale and expected answer. Distinguish visual evidence from untested behavior. Retest authorized changes.
