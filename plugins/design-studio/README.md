@@ -1,4 +1,4 @@
-# Design Studio · 0.6.1
+# Design Studio · 0.7.0
 
 Explore art direction, prototype, review and refine digital experiences. Start with a blank canvas or existing work. Use Codex with plugin support. Optional local discovery and document updates require Python 3.9+ with the standard library. No hooks, MCP server or credentials are bundled.
 
@@ -12,13 +12,15 @@ codex plugin add design-studio@codex-extensions
 
 Start a new chat and select **Design Studio** with @. To uninstall, run `codex plugin remove design-studio@codex-extensions`.
 
-## Try a design review
+## Try a design proposal
 
-> 為海邊的寵物 App 做完整四份設計提案.
+> 為海邊的寵物 App 做完整四份設計提案。
+
+Design Studio asks GPT-6.3 Astra at high reasoning effort to research real sites and components first. It relates the findings to your brief before sketching wireframes or making previews. The host handles browsing and delegation. The optional local inspector below only reads project files.
 
 Expect **01 Creative Directions** only, normally three visual proposals with trade-offs and a recommendation. Try “我喜歡 C” to express interest, or ask to preview a blend. The agent should wait for a clear choice. Reply “就用 C” to continue with **02 User Flow**, **03 Experience Storyboard** and **04 Design System**. Building the app requires separate authorization.
 
-Try “找一些海岸生活的靈感” for exploration alone. Review and Verify are read-only. For approved product edits the agent can update affected design documentation and decision history. Keep experimental drafts separate.
+For a focused review, try “檢查篩選選單展開前後的對齊、留白和選取狀態，先不要修改。” For BI, try “比較各店營收排名和成長貢獻，應該怎麼選圖？” Review and Verify are read-only. For approved product edits the agent can update affected design documentation and decision history. Keep experimental drafts separate.
 
 ## Verify from the repository root
 
@@ -31,4 +33,4 @@ Expect passing tests, Explore as the suggested stage and only 01 before approval
 
 ## Release and terms
 
-0.6.1 is the first catalog release of the author's Design Studio plugin. It requires explicit style selection before developing the remaining documents. [Source and instructions](skills/design-studio/SKILL.md) · [Tests](../../tests/design-studio/test_signoff.py). No separate redistribution license is included.
+0.7.0 adds research before wireframes, visual review at page and component scales, and [BI chart selection](skills/design-studio/VISUALIZATION.md). The style approval step stays in place. [Source and instructions](skills/design-studio/SKILL.md) · [Tests](../../tests/design-studio/test_signoff.py). No separate redistribution license is included.
