@@ -5,6 +5,8 @@ Use public search terms for the product, task and visual style. Compare contrast
 - **Composition.** Visit comparable product sites. Trace the primary action. What creates hierarchy at a glance? Compare proportion, negative space, type and imagery across widths.
 - **Components.** Inspect a working example or its source. Try [Radix Themes](https://www.radix-ui.com/themes/docs/components/select) or [Uiverse](https://uiverse.io/). Study how dimensions, spacing, surface contrast and motion distinguish states. Identify what to adapt or discard.
 
+Trace one key action through feedback and recovery. Compare what moves, what stays anchored and which behavior suits the brief.
+
 Return links and specific observations. Separate what you tested from what you inferred. If browsing is blocked or declined, disclose the gap and study available references. Request a reference if none are available.
 
 ## Sketch in context

@@ -1,6 +1,6 @@
 {
   "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name":"design-studio",
-  "version":"0.7.0",
-  "description":"Research visual directions, prototype interfaces, refine components and choose charts for BI dashboards."
+  "version":"0.8.0",
+  "description":"Research visual directions, prototype interfaces, design interactions and motion and choose charts for BI dashboards."
 }

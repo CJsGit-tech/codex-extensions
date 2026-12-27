@@ -1,4 +1,4 @@
-# Design Studio · 0.7.0
+# Design Studio · 0.8.0
 
 Explore art direction, prototype, review and refine digital experiences. Start with a blank canvas or existing work. Use Codex with plugin support. Optional local discovery and document updates require Python 3.9+ with the standard library. No hooks, MCP server or credentials are bundled.
 
@@ -32,5 +32,7 @@ python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect 
 Expect passing tests, Explore as the suggested stage and only 01 before approval. The helper reads the selected directory and reports local paths. Use non-sensitive briefs. The sync writer requires an explicit plan and --apply to write. Review plans and targets first. Stage suggestions are heuristic. Style approval is an agent instruction, with no file lock or background service.
 
 ## Release and terms
+
+0.8.0 considers [interaction patterns](skills/design-studio/INTERACTION.md) and [motion](skills/design-studio/MOTION.md) for key actions even when the brief omits them. Try “Design a watchlist for my phone.” Look for a clear result, a recovery path and transitions that suit the task.
 
 0.7.0 adds research before wireframes, visual review at page and component scales, and [BI chart selection](skills/design-studio/VISUALIZATION.md). The style approval step stays in place. [Source and instructions](skills/design-studio/SKILL.md) · [Tests](../../tests/design-studio/test_signoff.py). No separate redistribution license is included.
