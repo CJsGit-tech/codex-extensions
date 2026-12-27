@@ -13,4 +13,6 @@ Review and Verify use non-mutating inspection only. Report observations and gaps
 
 Compare samples with applied results under like conditions. Trace a selection through preview, cancellation and completion. Check recovery, keyboard access, motion and [chart accuracy](VISUALIZATION.md#verify-the-answer).
 
+Exercise a key action twice quickly, then interrupt it. Check for duplicate effects, stale feedback, focus loss and jumps. Try failure and retry. With reduced motion, verify the same outcome remains obvious. A still image cannot verify timing or responsiveness.
+
 For blind critique, share the brief and renders only. Withhold the skill, rationale and expected answer. Distinguish visual evidence from untested behavior. Retest authorized changes.

@@ -41,6 +41,10 @@ Illustrative store revenue in thousands, complete months.
 - D grew fastest at 100% from just 5. Growth from zero is undefined.
 - Two endpoints support a slope chart. Finer history is needed to locate the start of C’s decline.
 
+## Changing data
+
+Keep selection and scales stable where meaningful. Animate only comparable marks with matching identities. Replace unrelated series directly. Never imply intermediate observations. For rapid updates, keep values readable and avoid repeated flashes.
+
 ## Verify the answer
 
 1. Order by the decision. Can readers spot the largest shortfall or compare one column across groups? Keep a shared scale for absolute comparisons. Offer a focused view if subtle differences vanish.

@@ -1,7 +1,7 @@
 {
   "name":"design-studio",
-  "version":"0.7.0",
-  "description":"Research visual directions, prototype interfaces, refine components and choose charts for BI dashboards.",
+  "version":"0.8.0",
+  "description":"Research visual directions, prototype interfaces, design interactions and motion and choose charts for BI dashboards.",
   "skills":"./skills/",
   "interface":{"displayName":"Design Studio","shortDescription":"Explore ideas, prototype and shape product experiences","category":"Productivity",
     "brandColor":"#F75655",

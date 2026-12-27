@@ -1,6 +1,6 @@
 ---
 name: design-studio
-description: Research visual directions, wireframe and prototype interfaces, refine components, review UX, choose charts for BI dashboards and sync implemented design changes.
+description: Research visual directions, wireframe and prototype interfaces, refine components, interactions and motion, review UX, choose charts for BI dashboards and sync implemented design changes.
 ---
 
 # Design Studio
@@ -11,7 +11,11 @@ For design work, start with the user's task, context, tastes and dislikes. Ask o
 
 1. **Research first.** Launch a research subagent (`model: gpt-6.3-astra`, `reasoning_effort: high`). Give it the brief, constraints and approval stage. Have it [study live sites and components](CREATIVE.md) online. For BI, [compare reports by question and data structure](VISUALIZATION.md). Wait for findings. If unavailable, disclose the limitation and research directly.
 2. **Synthesize.** Connect the findings to the brief. Borrow useful principles. Rethink weak references.
-3. **Wireframe.** Sketch hierarchy and the key interaction before styling. Scale exploration to the task.
+3. **Wireframe.** Sketch hierarchy and key actions before styling.
+
+## Design behavior by default
+
+For each key action, even when unasked, choose an [interaction pattern](INTERACTION.md) by context, frequency, risk and reversibility. Trace trigger, pending, result and recovery. Make feedback clear. Consider a [micro-interaction or transition](MOTION.md) for clarity, continuity or delight. Prefer an instant change when it works better. Show these choices in the design without reciting a checklist.
 
 ## Visual judgment
 

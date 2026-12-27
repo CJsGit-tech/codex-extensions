@@ -6,7 +6,7 @@ A collection of independent skills and plugins for Codex. Start with a rough ide
 | --- | --- | --- |
 | [Ambition](plugins/ambition/) · 0.4.0 | Clarify your goal one question at a time, check assumptions and find suitable tools before drafting a prompt. | Codex plugins |
 | [DeepResearch](plugins/deep-research/) · 2.4.0 | Trace evidence, map relationships and compare findings across research updates. | Codex plugins, Python 3.10+, Chrome and Playwright for PDF |
-| [Design Studio](plugins/design-studio/) · 0.7.0 | Research visual directions, refine interface components and choose charts for BI dashboards. | Codex plugins, optional Python 3.9+ |
+| [Design Studio](plugins/design-studio/) · 0.8.0 | Research visual directions, design interactions and motion and choose charts for BI dashboards. | Codex plugins, optional Python 3.9+ |
 | [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
 | [ImageGen Studio](plugins/imagegen-studio/) · 0.1.0 | Explore original silhouettes, refine references and prepare Blender turnarounds. | Codex plugins and built-in image generation |
 | [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
