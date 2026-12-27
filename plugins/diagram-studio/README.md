@@ -4,7 +4,9 @@ Use a plugin-enabled host. Select @Diagram Studio and describe what you want to 
 
 [Add the marketplace](../../docs/installation/), then run `codex plugin add diagram-studio@codex-extensions`. Start a new chat.
 
-[View the execution flow](../../docs/workflows.md#diagram-studio) · [Plugin catalog](../../README.md)
+[Try three prompts](../../examples/diagram-studio/runs.md) · [View the execution flow](../../docs/workflows.md#diagram-studio) · [Plugin catalog](../../README.md)
+
+[![Three starter prompts for Diagram Studio](../../examples/diagram-studio/prompts.png)](../../examples/diagram-studio/runs.md)
 
 ## From checkout to shipment
 

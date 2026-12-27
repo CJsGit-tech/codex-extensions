@@ -2,7 +2,9 @@
 
 Track a multi-step task in the current chat’s embedded app. Each row shows its distinct check types. Expand it for evidence and reruns. Failed checks and pending human decisions open automatically. English and Traditional Chinese are supported.
 
-[View the execution flow](../../docs/workflows.md#task-progress) · [Plugin catalog](../../README.md)
+[Try three prompts](../../examples/task-progress/runs.md) · [View the execution flow](../../docs/workflows.md#task-progress) · [Plugin catalog](../../README.md)
+
+[![Three starter prompts for Task Progress](../../examples/task-progress/prompts.png)](../../examples/task-progress/runs.md)
 
 ## Live updates in Codex Desktop
 

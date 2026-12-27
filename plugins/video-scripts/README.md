@@ -4,7 +4,9 @@
 
 Plan an educational video or cinematic scene, write a script or direct a cut. The plugin includes a skill and an optional checker. Rendering requires a separate local renderer or video tool.
 
-[View the execution flow](../../docs/workflows.md#video-scripts) · [Plugin catalog](../../README.md)
+[Try three prompts](../../examples/video-scripts/runs.md) · [View the execution flow](../../docs/workflows.md#video-scripts) · [Plugin catalog](../../README.md)
+
+[![Three starter prompts for Video Scripts](../../examples/video-scripts/prompts.png)](../../examples/video-scripts/runs.md)
 
 ## Install
 

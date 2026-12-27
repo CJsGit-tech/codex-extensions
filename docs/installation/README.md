@@ -14,7 +14,7 @@ The CLI downloads a managed snapshot of this public GitHub repository. You can r
 
 1. Restart the desktop app and open the **Plugins** directory.
 2. Select **Codex Extensions** in the marketplace source picker. This independent catalog is separate from the default directory.
-3. Open **Ambition**, **Design Studio**, **Diagram Studio**, **ImageGen Studio**, **Video Scripts** or **Task Progress** and select **Install**. Repeat for each plugin you want.
+3. Open **Ambition**, **DeepResearch**, **Design Studio**, **Diagram Studio**, **ImageGen Studio**, **Video Scripts** or **Task Progress** and select **Install**. Repeat for each plugin you want.
 4. For Task Progress, follow the hook setup below. Start a fresh chat after installation.
 
 See [OpenAI’s marketplace guide](https://developers.openai.com/codex/plugins/build) for supported sources and client differences.
@@ -25,6 +25,7 @@ After registering the source, run only the lines for the plugins you want. Skip 
 
 ```sh
 codex plugin add ambition@codex-extensions
+codex plugin add deep-research@codex-extensions
 codex plugin add design-studio@codex-extensions
 codex plugin add imagegen-studio@codex-extensions
 codex plugin add diagram-studio@codex-extensions
@@ -40,16 +41,15 @@ Use macOS with Python 3.10 or later on PATH. Check with `python3 --version`. Rev
 
 In a new chat, type `@` and select the plugin before sending a prompt.
 
-| Plugin | Example prompt | What to look for |
-| --- | --- | --- |
-| Ambition | Improve my prompt for building a sales dashboard. | Clarifying questions or a revised prompt. |
-| Diagram Studio | Show an API timeout and retry as a Mermaid sequence diagram. | A sequence diagram in chat. |
-| ImageGen Studio | 只給我三種海洋探測機設計提示詞, 造型要不同. | Three distinct silhouettes and no render. |
-| Design Studio | 請為海邊小屋 App 做完整四份設計提案. | Only 01 Creative Directions until you select a style. |
-| Video Scripts | 用 15 秒解釋訊號放大, 只要分鏡. | A timed storyboard showing the input and output. |
-| Task Progress | Track three steps: review the README, check its links and summarize findings. | An embedded plan with progress updates. |
+[Choose a starter prompt](../../examples/) and compare the result with the recorded run. For example, select **Ambition** and paste the text below.
 
-To check automatic tracking, repeat the Task Progress example in another fresh chat without an `@` mention. Depending on the client, the panel can appear inline or in the sidebar.
+```text
+Help me write a prompt for a dashboard.
+```
+
+Look for a question about what the dashboard should help you decide. The wording can vary.
+
+To check automatic tracking, repeat a [Task Progress example](../../examples/task-progress/runs.md) in another fresh chat without an `@` mention. Depending on the client, the panel can appear inline or in the sidebar.
 
 ## Update or troubleshoot
 

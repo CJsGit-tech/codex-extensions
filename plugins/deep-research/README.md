@@ -4,7 +4,9 @@
 
 DeepResearch turns a question into a cited research report. Codex proposes an initial outline, follows evidence that might change the answer and records why it revised the questions. The report can use a different reading order.
 
-[View the execution flow](../../docs/workflows.md#deepresearch) · [Plugin catalog](../../README.md)
+[Try three prompts](../../examples/deep-research/runs.md) · [View the execution flow](../../docs/workflows.md#deepresearch) · [Plugin catalog](../../README.md)
+
+[![Three starter prompts for DeepResearch](../../examples/deep-research/prompts.png)](../../examples/deep-research/runs.md)
 
 ## Install and remove
 
