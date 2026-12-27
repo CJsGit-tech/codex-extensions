@@ -1,5 +1,7 @@
 # Ambition in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How Ambition works](../../docs/workflows.md#ambition) · [Plugin guide](../../plugins/ambition/)
 
 In a new chat, type `@`, select **Ambition** and paste one request. These are independent examples.

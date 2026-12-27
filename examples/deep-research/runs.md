@@ -1,5 +1,7 @@
 # DeepResearch in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How DeepResearch works](../../docs/workflows.md#deepresearch) · [Plugin guide](../../plugins/deep-research/)
 
 Type `@`, choose **DeepResearch** and paste one request. These short English runs use only the fictional data in each prompt. Each follow-up shows how the evidence changed the initial question.

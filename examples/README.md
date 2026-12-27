@@ -1,5 +1,7 @@
 # Try a plugin
 
+[繁體中文](README.zh-TW.md)
+
 [Install the marketplace](../docs/installation/) · [Compare workflows](../docs/workflows.md) · [Plugin catalog](../README.md)
 
 Open a preview below to see three requests with their stages and results. In a fresh Codex chat, type `@`, select the plugin and paste the request from the code block. The arrows in the previews are illustrations. Send the request in Codex.

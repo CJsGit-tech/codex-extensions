@@ -1,5 +1,7 @@
 # Design Studio · 0.8.0
 
+[繁體中文](README.zh-TW.md)
+
 Explore art direction, prototype, review and refine digital experiences. Start with a blank canvas or existing work. Use Codex with plugin support. Optional local discovery and document updates require Python 3.9+ with the standard library. No hooks, MCP server or credentials are bundled.
 
 [Try three prompts](../../examples/design-studio/runs.md) · [View the execution flow](../../docs/workflows.md#design-studio) · [Plugin catalog](../../README.md)

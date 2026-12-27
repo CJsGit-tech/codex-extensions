@@ -1,5 +1,7 @@
 # ImageGen prompts for Order Systems
 
+[繁體中文](prompts.zh-TW.md)
+
 The three illustrations use the built-in image_gen tool with an opaque background. Each block is a separate request.
 
 ## cloud

@@ -1,0 +1,125 @@
+# 從結帳到出貨
+
+[English](README.md)
+
+顧客已經付款，商店卻仍顯示「處理中」。這時該再試一次嗎？以下三張圖從不同角度追蹤同一筆虛構訂單，帶你看懂商店前台、金流和出貨團隊如何合作。
+
+選取 **@Diagram Studio**，貼上下方任一段提示詞。用日常用語描述即可，團隊名稱、狀態和重試規則都可以換成自己的。如果希望助理補足缺漏並標示假設，請明確要求它提出設計方案。
+
+從英文 Mermaid 原始碼直接匯出的 JPG 圖檔 · [系統架構](jpg/cloud.jpg) · [API 循序圖](jpg/api.jpg) · [出貨復原流程](jpg/workflow.jpg)
+
+同一筆訂單也有[三張 ImageGen 教學插圖](imagegen/README.zh-TW.md)，可供培訓使用。
+
+## 1. 結帳在哪裡結束？出貨從哪裡開始？
+
+> 為客服團隊畫一張雲端架構圖。商店前台透過公開閘道存取私有的訂單 API。API 呼叫外部金流服務，並把訂單和待發送事件存進同一個資料庫。事件轉送服務將已付款訂單送進佇列，再由出貨服務負責配送。超過重試上限後，佇列會把失敗訊息移到死信佇列。請標明哪些系統位於我們的雲端環境之外。
+
+為了讓不同版本的 Mermaid 都能顯示中文標籤，這張圖以分組流程圖呈現架構。英文原始碼使用 `architecture-beta`。
+
+```mermaid
+flowchart LR
+    shop["商店前台（外部）"]:::outside
+    subgraph edge["公開入口"]
+        gateway["閘道"]:::service
+    end
+    subgraph core["私有服務"]
+        api["訂單 API"]:::service
+        db[("訂單與待發送事件")]:::data
+        relay["事件轉送服務"]:::service
+    end
+    pay["金流服務商（外部）"]:::outside
+    subgraph fulfillment["訂單履行"]
+        queue["已付款訂單佇列"]:::event
+        worker["出貨服務"]:::service
+        review["死信佇列"]:::event
+    end
+    shop --> gateway --> api
+    api --> pay
+    api --> db --> relay --> queue
+    queue --> worker
+    queue -->|超過重試上限| review
+    classDef outside fill:#f1eafe,stroke:#7041a1,color:#381e58
+    classDef service fill:#e6f6ec,stroke:#246342,color:#123b28
+    classDef data fill:#fff1d6,stroke:#92400e,color:#78350f
+    classDef event fill:#cffafe,stroke:#0e7490,color:#164e63
+```
+
+[編輯英文架構圖原始碼](cloud.mmd)
+
+紫色代表外部系統，綠色代表服務，琥珀色代表資料庫，青色代表佇列。從商店前台沿箭頭追蹤請求，經過閘道後，訂單 API 一次存下付款結果與出貨訊息，稍後再由事件轉送服務送出訊息。即使出貨服務暫時無法使用，商店仍能記錄付款。箭頭表示主要處理方向，下方循序圖會展開付款回呼的細節。
+
+## 2. 重新送出結帳請求會重複扣款嗎？
+
+> 畫出訂單 42 的 API 循序圖。商店用唯一的請求鍵 K 送出 POST /orders。付款呼叫逾時，API 回傳 202 和狀態查詢網址。商店重送相同請求時，請沿用處理中的訂單。畫出附簽章的付款回呼、重複送達和簽章無效三種情況。出貨訊息只能排入佇列一次。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 商店前台
+    participant A as 訂單 API
+    participant D as 訂單資料庫
+    participant P as 金流服務商
+    C->>A: 用請求鍵 K 送出 POST /orders
+    A->>D: 登記 K 並儲存處理中的訂單
+    D-->>A: 已建立訂單 42
+    A->>P: 用 K 為訂單 42 扣款
+    Note over A,P: 等待回覆逾時，扣款狀態未知。
+    A-->>C: 202 Accepted，查詢位置 /orders/42
+    C->>A: 用 K 重送同一筆 POST
+    A->>D: 查詢這位顧客的請求鍵 K
+    D-->>A: 訂單 42 已存在，仍在處理中
+    A-->>C: 202 Accepted，沿用原查詢位置
+    P->>A: 訂單 42 的付款 webhook
+    A->>A: 驗證簽章與事件 ID
+    alt 首次收到有效的付款成功通知
+        A->>D: 在同一筆交易中寫入已付款狀態和出貨事件
+        D-->>A: 交易已提交
+        A-->>P: 200 OK
+    else 事件已處理
+        A-->>P: 200 OK，不重複出貨
+    else 簽章無效
+        A-->>P: 401 Unauthorized
+    end
+```
+
+[編輯英文循序圖原始碼](api.mmd)
+
+逾時代表付款結果尚未確定。第二次請求會用原來的鍵找到訂單 42，不再呼叫金流服務。收到有效的成功通知後，系統會在同一筆交易中更新訂單並寫入一筆出貨事件。這裡假設資料庫會確保顧客與請求鍵的組合唯一，也能以原子操作排除重複回呼。
+
+## 3. 營運團隊何時能安全地重試出貨？
+
+> 請為營運團隊整理已付款訂單用完自動重試次數後的處理流程。先暫停重試，查詢物流商紀錄。已有貨件就沿用，結果不明就轉交物流商客服，確認沒有貨件才修正錯誤。只有已保留庫存時，才能用原出貨鍵重送一次。標出該通知誰，以及何時能結案。
+
+```mermaid
+flowchart TD
+    Q["已付款訂單的訊息進入死信佇列"] --> H["營運團隊暫停自動重試"]
+    H --> D{"物流商有這筆訂單的貨件紀錄嗎？"}
+    D -->|已有貨件| S["記錄物流追蹤碼"]
+    D -->|結果不明| E["轉交物流商客服"]
+    D -->|確認無貨件| F["修正出貨錯誤並檢查庫存"]
+    F --> G{"已保留庫存嗎？"}
+    G -->|否| B["通知顧客並暫緩處理訂單"]
+    G -->|是| R["用原出貨鍵重送一次"]
+    R --> A{"已確認出貨嗎？"}
+    A -->|是| S
+    A -->|否或逾時| E
+    S --> C["通知顧客並結案"]
+    classDef decision fill:#edf2f7,stroke:#475569,color:#0f172a
+    classDef action fill:#dbeafe,stroke:#1d4ed8,color:#172554
+    classDef hold fill:#fff1d6,stroke:#92400e,color:#78350f
+    classDef done fill:#dcfce7,stroke:#166534,color:#14532d
+    class D,G,A decision
+    class Q,H,F,R,S action
+    class E,B hold
+    class C done
+```
+
+[編輯英文流程圖原始碼](workflow.mmd)
+
+藍色代表操作，灰色代表判斷，琥珀色代表尚待處理，綠色代表結案。只有確認無貨件且已保留庫存，才能重送。未收到回覆時應轉交物流商客服。這裡假設物流商會依出貨鍵避免重複出貨。
+
+## 改成自己的情境
+
+> 向［讀者］說明［流程］，幫他們判斷［問題］。流程從［觸發條件］開始。［負責人］把［項目］交給［下一位負責人］。若發生［異常］，請依［復原規則］處理。請標明流程如何結束，並指出缺少的資訊。
+
+支援 Mermaid 的用戶端會直接在對話中顯示圖表。需要教學插圖時，請明確說「用 ImageGen 把出貨復原流程畫成訓練海報，直接顯示在對話裡」。若兩種格式都需要，請一併提出，ImageGen 插圖會另外生成。

@@ -1,5 +1,7 @@
 # Ambition · 0.4.0
 
+[繁體中文](README.zh-TW.md)
+
 Turn a rough request into a prompt you can review before execution. Requires a Codex client with skills. [Install from GitHub or a local clone](../../docs/installation/).
 
 ## Demo and acceptance test

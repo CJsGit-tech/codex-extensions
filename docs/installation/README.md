@@ -1,5 +1,7 @@
 # Install Codex Extensions
 
+[繁體中文](README.zh-TW.md)
+
 ## Add the marketplace once
 
 Use a signed-in desktop app with plugin support, Git and the Codex CLI on the same computer. Run the command below in a terminal using the same user and Codex home as Desktop. If **Codex Extensions** already appears in your plugin sources, skip this step.
@@ -12,7 +14,7 @@ The CLI downloads a managed snapshot of this public GitHub repository. You can r
 
 ## Install in Desktop
 
-1. Restart the desktop app and open the **Plugins** directory.
+1. Fully quit the Codex desktop app (⌘Q on macOS), reopen it and go to **Plugins**. You don’t need to restart your computer.
 2. Select **Codex Extensions** in the marketplace source picker. This independent catalog is separate from the default directory.
 3. Open **Ambition**, **DeepResearch**, **Design Studio**, **Diagram Studio**, **ImageGen Studio**, **Video Scripts** or **Task Progress** and select **Install**. Repeat for each plugin you want.
 4. For Task Progress, follow the hook setup below. Start a fresh chat after installation.
@@ -35,7 +37,7 @@ codex plugin add task-progress@codex-extensions
 
 ## Enable automatic tracking for Task Progress
 
-Use macOS with Python 3.10 or later on PATH. Check with `python3 --version`. Review the [hook configuration](../../plugins/task-progress/hooks/hooks.json), [hook code](../../plugins/task-progress/hook.py) and [MCP server](../../plugins/task-progress/server.py). They run locally as your user. If you trust the code, open **Settings → Hooks**, select **Task Progress** and grant trust. Restart Desktop.
+Use macOS with Python 3.10 or later on PATH. Check with `python3 --version`. Review the [hook configuration](../../plugins/task-progress/hooks/hooks.json), [hook code](../../plugins/task-progress/hook.py) and [MCP server](../../plugins/task-progress/server.py). They run locally as your user. If you trust the code, open **Settings → Hooks**, select **Task Progress** and grant trust. Quit and reopen the Codex desktop app.
 
 ## Verify the installation
 
@@ -54,7 +56,7 @@ To check automatic tracking, repeat a [Task Progress example](../../examples/tas
 ## Update or troubleshoot
 
 - **Missing source** — Run `codex plugin marketplace list`. Look for `codex-extensions`. Check that the CLI and Desktop share the same Codex home and that your workspace allows custom sources.
-- **Missing plugin** — Run `codex plugin list`, confirm the plugin is installed and enabled, then restart Desktop and try `@` in a new chat. Avoid enabling duplicates from different sources.
+- **Missing plugin** — Run `codex plugin list`, confirm the plugin is installed and enabled, then quit and reopen the Codex desktop app and try `@` in a new chat. Avoid enabling duplicates from different sources.
 - **GitHub updates** — Run `codex plugin marketplace upgrade codex-extensions`, then repeat the install commands above for the plugins you use. Review any changed Task Progress hook before renewing trust.
 - **Existing local checkout** — If you registered a directory instead of the GitHub URL, keep it in place. Run `git pull --ff-only` in that checkout before reinstalling. Avoid registering the same marketplace name twice.
 

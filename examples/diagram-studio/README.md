@@ -1,5 +1,7 @@
 # From checkout to shipment
 
+[繁體中文](README.zh-TW.md)
+
 A shopper paid, but the store still says “pending.” Should they try again? These three views trace a fictional order across the storefront, payments and shipping teams.
 
 Choose **@Diagram Studio** and paste any prompt below. Use your own team names, statuses and retry rules. A plain-language description is enough. Ask for a proposed design if you want the assistant to fill gaps and label its assumptions.

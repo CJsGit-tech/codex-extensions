@@ -1,5 +1,7 @@
 # Video Scripts in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How Video Scripts works](../../docs/workflows.md#video-scripts) · [Plugin guide](../../plugins/video-scripts/)
 
 Type `@` in a new chat, select **Video Scripts** and paste one request. The first two examples end with a written script. The third asks for a video and pauses for a choice.

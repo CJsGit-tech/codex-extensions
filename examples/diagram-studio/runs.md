@@ -1,5 +1,7 @@
 # Diagram Studio in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How Diagram Studio works](../../docs/workflows.md#diagram-studio) · [Plugin guide](../../plugins/diagram-studio/)
 
 Select **@Diagram Studio** in a new chat. Paste one request below. Each result is editable Mermaid. You can change a rule in the chat and ask for a revised diagram.

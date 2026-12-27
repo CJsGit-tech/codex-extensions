@@ -1,5 +1,7 @@
 # DeepResearch 2.4.0
 
+[繁體中文](README.zh-TW.md)
+
 <img src="assets/icon.png" alt="DeepResearch" width="96">
 
 DeepResearch turns a question into a cited research report. Codex proposes an initial outline, follows evidence that might change the answer and records why it revised the questions. The report can use a different reading order.

@@ -1,5 +1,7 @@
 # Codex Extensions
 
+[繁體中文](README.zh-TW.md)
+
 Choose a plugin for the result you need. Each runs independently in Codex. Follow the workflow links to see what happens after your prompt, when Codex waits for input and what you get back.
 
 [Install in Codex Desktop](#install-in-codex-desktop) · [Try 21 prompts](examples/) · [Compare all seven workflows](docs/workflows.md)
@@ -32,7 +34,7 @@ Add the public **Codex Extensions** marketplace once, then choose the plugins yo
    codex plugin marketplace add https://github.com/CJsGit-tech/codex-extensions.git
    ```
 
-2. Restart Desktop. Open **Plugins**, choose **Codex Extensions** in the source picker, then select **Install** for each plugin you want.
+2. Quit and reopen the Codex desktop app. You don’t need to restart your computer. Open **Plugins**, choose **Codex Extensions** in the source picker, then select **Install** for each plugin you want.
 3. For **Task Progress** on macOS, check that Python 3.10+ is available. Review the [hook](plugins/task-progress/hook.py) and [local MCP server](plugins/task-progress/server.py) before granting trust in **Settings → Hooks** for automatic tracking.
 4. Start a new chat, type `@`, and select **Ambition**, **DeepResearch**, **Design Studio**, **Diagram Studio**, **ImageGen Studio**, **Video Scripts**, or **Task Progress**.
 

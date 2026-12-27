@@ -1,5 +1,7 @@
 # Task Progress · 0.7.2
 
+[繁體中文](README.zh-TW.md)
+
 Track a multi-step task in the current chat’s embedded app. Each row shows its distinct check types. Expand it for evidence and reruns. Failed checks and pending human decisions open automatically. English and Traditional Chinese are supported.
 
 [Try three prompts](../../examples/task-progress/runs.md) · [View the execution flow](../../docs/workflows.md#task-progress) · [Plugin catalog](../../README.md)
@@ -23,7 +25,7 @@ codex plugin marketplace add "$PWD"
 codex plugin add task-progress@codex-extensions
 ```
 
-Keep the checkout available. Avoid registering another marketplace with the same name or enabling two copies of Task Progress. Review the hook in Settings before granting trust and again after updates. Restart Codex and start a new chat.
+Keep the checkout available. Avoid registering another marketplace with the same name or enabling two copies of Task Progress. Review the hook in Settings before granting trust and again after updates. Quit and reopen the Codex desktop app and start a new chat.
 
 ## Upgrade from 0.6.0
 
@@ -34,7 +36,7 @@ git pull --ff-only
 codex plugin add task-progress@codex-extensions
 ```
 
-Restart Codex Desktop to stop the old HTTP listener and load the embedded app. Close any old browser tracker tab. Check hook trust in Settings if you use automatic tracking.
+Quit and reopen the Codex desktop app to stop the old HTTP listener and load the embedded app. Close any old browser tracker tab. Check hook trust in Settings if you use automatic tracking.
 
 ## Invoke
 

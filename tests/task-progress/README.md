@@ -1,5 +1,7 @@
 # Task Progress tests
 
+[繁體中文](README.zh-TW.md)
+
 From the repository root, run `python3 -B tests/task-progress/run.py` with Python 3.10+, Node.js 22.19+. Tests use disposable profiles and fixtures. They need no Codex credentials, working account or external network.
 
 - Unit tests cover state transitions, evidence, rerun queues, revisions, expiry and offline selection examples.

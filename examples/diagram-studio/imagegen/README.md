@@ -1,5 +1,7 @@
 # Order Systems · ImageGen illustrations
 
+[繁體中文](README.zh-TW.md)
+
 [Native Mermaid diagrams](../README.md) · [Exact generation prompts](prompts.md)
 
 Use these illustrated summaries for onboarding or a team briefing. To create a similar illustration, select @Diagram Studio, describe your system and explicitly request ImageGen in chat.

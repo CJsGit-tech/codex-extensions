@@ -1,5 +1,7 @@
 # Plugin workflows
 
+[繁體中文](workflows.zh-TW.md)
+
 [Plugin catalog](../README.md) · [Installation and troubleshooting](installation/)
 
 Each diagram follows one request. Read from the top and follow the labeled branches. A loop means Codex revisits an earlier step. You can use any plugin on its own.

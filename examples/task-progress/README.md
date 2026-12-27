@@ -1,5 +1,7 @@
 # Task Progress · Three checkout tests
 
+[繁體中文](README.zh-TW.md)
+
 Run from the repository root with Python 3.10+.
 
 ```sh

@@ -1,5 +1,7 @@
 # Task Progress in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How Task Progress works](../../docs/workflows.md#task-progress) · [Plugin guide](../../plugins/task-progress/)
 
 Open this repository in Codex, select **@Task Progress** and paste one request. Each example uses the [checkout tests](test_examples.py) with Python 3.10+ and a temporary profile. The results below summarize actual MCP server responses. The tests exercise the panel data without opening Codex Desktop or changing a real order.

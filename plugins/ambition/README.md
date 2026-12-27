@@ -1,5 +1,7 @@
 # Ambition · 0.4.0
 
+[繁體中文](README.zh-TW.md)
+
 Turn a rough request into a prompt you can review before execution. Requires a plugin-capable Codex client. In a new conversation, type `@` and choose **Ambition** with the flame icon. The bundled skill is also available as `$ambition:ambition`. The standalone `$ambition` shortcut remains independent.
 
 [Try three prompts](../../examples/ambition/runs.md) · [View the execution flow](../../docs/workflows.md#ambition) · [Plugin catalog](../../README.md)
@@ -22,7 +24,7 @@ codex plugin marketplace upgrade codex-extensions
 codex plugin add ambition@codex-extensions
 ```
 
-Restart Desktop and open a fresh chat. If you tried a preview, leave only the **Codex Extensions** copy enabled. This independent [GitHub marketplace](https://github.com/CJsGit-tech/codex-extensions/tree/main/docs/installation) is public. Each installation is local to its Codex home.
+Quit and reopen the Codex desktop app and open a fresh chat. If you tried a preview, leave only the **Codex Extensions** copy enabled. This independent [GitHub marketplace](https://github.com/CJsGit-tech/codex-extensions/tree/main/docs/installation) is public. Each installation is local to its Codex home.
 
 ## Demo and acceptance test
 

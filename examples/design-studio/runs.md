@@ -1,5 +1,7 @@
 # Design Studio in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How Design Studio works](../../docs/workflows.md#design-studio) · [Plugin guide](../../plugins/design-studio/)
 
 Select **@Design Studio** in a new chat and paste one request below. These examples use the [Design Studio skill](../../plugins/design-studio/skills/design-studio/SKILL.md). The session reached its agent limit, so the same agent researched the references and wrote the responses.

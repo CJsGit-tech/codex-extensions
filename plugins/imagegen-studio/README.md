@@ -1,5 +1,7 @@
 # ImageGen Studio · 0.1.0
 
+[繁體中文](README.zh-TW.md)
+
 Use the built-in image tool to explore visual directions, edit a reference or create a modeling sheet. This independent skill works alongside the system imagegen skill.
 
 [Try three prompts](../../examples/imagegen-studio/runs.md) · [View the execution flow](../../docs/workflows.md#imagegen-studio) · [Plugin catalog](../../README.md)

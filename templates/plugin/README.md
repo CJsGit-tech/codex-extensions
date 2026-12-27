@@ -1,5 +1,7 @@
 # New plugin
 
+[繁體中文](README.zh-TW.md)
+
 Copy this outline into the extension README. Use a stable lowercase directory name.
 
 - Name, version and purpose

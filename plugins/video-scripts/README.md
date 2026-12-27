@@ -1,5 +1,7 @@
 # Video Scripts · 1.4.0
 
+[繁體中文](README.zh-TW.md)
+
 <img src="assets/icon.svg" width="96" alt="Video Scripts">
 
 Plan an educational video or cinematic scene, write a script or direct a cut. The plugin includes a skill and an optional checker. Rendering requires a separate local renderer or video tool.

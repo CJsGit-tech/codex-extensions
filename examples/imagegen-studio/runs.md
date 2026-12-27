@@ -1,5 +1,7 @@
 # ImageGen Studio in practice
 
+[繁體中文](runs.zh-TW.md)
+
 [All examples](../README.md) · [How ImageGen Studio works](../../docs/workflows.md#imagegen-studio) · [Plugin guide](../../plugins/imagegen-studio/)
 
 In a new chat, type `@`, select **ImageGen Studio** and paste one of these requests. Only the first uses image generation.

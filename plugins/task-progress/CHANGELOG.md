@@ -1,5 +1,7 @@
 # Task Progress changelog
 
+[繁體中文](CHANGELOG.zh-TW.md)
+
 ## 0.7.2
 
 - Use a teal progress ring and checkmark in the marketplace and @ menu.
