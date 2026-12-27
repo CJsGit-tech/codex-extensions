@@ -1,16 +1,20 @@
 # Codex Extensions
 
-A collection of independent skills and plugins for Codex. Start with a rough idea, draw the workflow, or follow the checks as Codex works.
+Choose a plugin for the result you need. Each runs independently in Codex. Follow the workflow links to see what happens after your prompt, when Codex waits for input and what you get back.
 
-| Extension | Try it | Requirements |
-| --- | --- | --- |
-| [Ambition](plugins/ambition/) · 0.4.0 | Clarify your goal one question at a time, check assumptions and find suitable tools before drafting a prompt. | Codex plugins |
-| [DeepResearch](plugins/deep-research/) · 2.4.0 | Trace evidence, map relationships and compare findings across research updates. | Codex plugins, Python 3.10+, Chrome and Playwright for PDF |
-| [Design Studio](plugins/design-studio/) · 0.8.0 | Research visual directions, design interactions and motion and choose charts for BI dashboards. | Codex plugins, optional Python 3.9+ |
-| [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins |
-| [ImageGen Studio](plugins/imagegen-studio/) · 0.1.0 | Explore original silhouettes, refine references and prepare Blender turnarounds. | Codex plugins and built-in image generation |
-| [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ |
-| [Video Scripts](plugins/video-scripts/) · 1.4.0 | Plan educational videos or cinematic edits from brief to finished cut. | Codex plugins, optional Python 3.10+ |
+[Install in Codex Desktop](#install-in-codex-desktop) · [Compare all seven workflows](docs/workflows.md)
+
+## Choose a plugin
+
+| Extension | What you can do | Requirements | Workflow |
+| --- | --- | --- | --- |
+| [Ambition](plugins/ambition/) · 0.4.0 | Clarify your goal one question at a time, check assumptions and find suitable tools before drafting a prompt. | Codex plugins | [Stages](docs/workflows.md#ambition) |
+| [DeepResearch](plugins/deep-research/) · 2.4.0 | Trace evidence, map relationships and compare findings across research updates. | Codex plugins, Python 3.10+, Chrome and Playwright for PDF | [Stages](docs/workflows.md#deepresearch) |
+| [Design Studio](plugins/design-studio/) · 0.8.0 | Research visual directions, design interactions and motion and choose charts for BI dashboards. | Codex plugins, optional Python 3.9+ | [Stages](docs/workflows.md#design-studio) |
+| [Diagram Studio](plugins/diagram-studio/) · 0.5.1 | Draw native Mermaid diagrams and export high-resolution JPGs. [See examples](examples/diagram-studio/). | Codex plugins | [Stages](docs/workflows.md#diagram-studio) |
+| [ImageGen Studio](plugins/imagegen-studio/) · 0.1.0 | Explore original silhouettes, refine references and prepare Blender turnarounds. | Codex plugins and built-in image generation | [Stages](docs/workflows.md#imagegen-studio) |
+| [Task Progress](plugins/task-progress/) · 0.7.2 | Follow live checks in the Codex sidebar without a localhost server. [Try three examples](examples/task-progress/). | macOS, Codex Desktop, Python 3.10+ | [Stages](docs/workflows.md#task-progress) |
+| [Video Scripts](plugins/video-scripts/) · 1.4.0 | Plan educational videos or cinematic edits from brief to finished cut. | Codex plugins, optional Python 3.10+ | [Stages](docs/workflows.md#video-scripts) |
 
 ## Install in Codex Desktop
 
@@ -28,10 +32,6 @@ Add the public **Codex Extensions** marketplace once, then choose the plugins yo
 
 [Installation, example prompts, updates and troubleshooting](docs/installation/) · [Standalone Ambition skill](skills/ambition/) · [Contributing](CONTRIBUTING.md) · [Release guide](docs/publishing/)
 
-## From idea to evidence
-
-| Ambition · sample exchange | Diagram Studio · sample flow | Task Progress · [panel preview](examples/task-progress/compact.png) |
-| --- | --- | --- |
-| **You** — Build a dashboard. <br> **Codex** — Which decision should it support? <br> **You** — Choose late orders to expedite. | Checkout → Payment timeout → Retry with the same key | ✓ Read requirements <br> ✓ Build view <br> ✗ Check overdue orders |
+## Licensing
 
 Task Progress includes its [MIT license](plugins/task-progress/LICENSE). License terms are per extension. This is an independent collection.

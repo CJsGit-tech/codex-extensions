@@ -2,6 +2,8 @@
 
 Turn a rough request into a prompt you can review before execution. Requires a plugin-capable Codex client. In a new conversation, type `@` and choose **Ambition** with the flame icon. The bundled skill is also available as `$ambition:ambition`. The standalone `$ambition` shortcut remains independent.
 
+[View the execution flow](../../docs/workflows.md#ambition) · [Plugin catalog](../../README.md)
+
 ## Install or update
 
 On each Mac, use the same local user and Codex home as Desktop. For a first install, run the following commands.

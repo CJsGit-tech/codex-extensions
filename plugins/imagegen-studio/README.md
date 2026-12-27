@@ -2,6 +2,8 @@
 
 Use the built-in image tool to explore visual directions, edit a reference or create a modeling sheet. This independent skill works alongside the system imagegen skill.
 
+[View the execution flow](../../docs/workflows.md#imagegen-studio) · [Plugin catalog](../../README.md)
+
 ## Install
 
 [Register the marketplace](../../docs/installation/) and run `codex plugin add imagegen-studio@codex-extensions`. Select **ImageGen Studio** with @ in a fresh chat. Remove with `codex plugin remove imagegen-studio@codex-extensions`.

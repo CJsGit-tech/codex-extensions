@@ -4,6 +4,8 @@
 
 DeepResearch turns a question into a cited research report. Codex proposes an initial outline, follows evidence that might change the answer and records why it revised the questions. The report can use a different reading order.
 
+[View the execution flow](../../docs/workflows.md#deepresearch) · [Plugin catalog](../../README.md)
+
 ## Install and remove
 
 Add the [catalog](../../README.md) once. In Codex Desktop, select DeepResearch in Codex Extensions, or run `codex plugin add deep-research@codex-extensions`. Start a new chat and select DeepResearch. The plugin includes its own skill. Remove it with `codex plugin remove deep-research@codex-extensions`.

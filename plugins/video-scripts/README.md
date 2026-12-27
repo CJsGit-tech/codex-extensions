@@ -2,13 +2,21 @@
 
 <img src="assets/icon.svg" width="96" alt="Video Scripts">
 
-1.2.1 adds a clapperboard and pencil icon for the plugin catalog and composer. [Editable SVG](assets/icon.svg).
+Plan an educational video or cinematic scene, write a script or direct a cut. The plugin includes a skill and an optional checker. Rendering requires a separate local renderer or video tool.
 
-A local, skills-only Codex plugin for films, explainers and production handoffs. No service, hooks or credentials. From a fresh Codex profile, register the repository root with `codex plugin marketplace add /absolute/path/to/codex-extensions`, then run `codex plugin add video-scripts@codex-extensions`. Start a new chat and select Video Scripts.
+[View the execution flow](../../docs/workflows.md#video-scripts) · [Plugin catalog](../../README.md)
 
-Try “用一雙筷子寫一場無台詞的重逢, 15 秒” or “用兩個方塊解釋佈局, 附旁白和分鏡, 直接完成”. See the [skill](skills/video-scripts/SKILL.md). Rendering requires a separate local renderer or video tool. The optional Python 3.10+ checker verifies structure and references, leaving creative decisions to the author.
+## Install
+
+[Add the marketplace](../../docs/installation/), then run `codex plugin add video-scripts@codex-extensions`. Start a new chat and select **Video Scripts** with `@`.
+
+## Try it
+
+Try “用一雙筷子寫一場無台詞的重逢, 15 秒” or “用兩個方塊解釋佈局, 附旁白和分鏡, 直接完成”. See the [skill](skills/video-scripts/SKILL.md). The optional Python 3.10+ checker verifies structure and references, leaving creative decisions to the author.
 
 From the repository root run `python3 -B tests/test_video_scripts.py` and `python3 -B tests/check.py` for validation and isolated installation. No third-party footage or voices are bundled. Redistribution requires the author's permission.
+
+## Release notes
 
 ### 1.4.0 · Confirm the visual direction before production
 

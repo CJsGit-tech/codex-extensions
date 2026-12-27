@@ -2,7 +2,9 @@
 
 Use a plugin-enabled host. Select @Diagram Studio and describe what you want to understand. Mermaid is the default chat format. ImageGen needs the host image tool. Keep secrets out of inputs.
 
-Register the local checkout, then run `codex plugin add diagram-studio@codex-extensions`. Start a new chat.
+[Add the marketplace](../../docs/installation/), then run `codex plugin add diagram-studio@codex-extensions`. Start a new chat.
+
+[View the execution flow](../../docs/workflows.md#diagram-studio) · [Plugin catalog](../../README.md)
 
 ## From checkout to shipment
 
