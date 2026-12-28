@@ -17,7 +17,7 @@
 為了讓不同版本的 Mermaid 都能顯示中文標籤，這張圖以分組流程圖呈現架構。英文原始碼使用 `architecture-beta`。
 
 ```mermaid
-flowchart LR
+flowchart TD
     shop["商店前台（外部）"]:::outside
     subgraph edge["公開入口"]
         gateway["閘道"]:::service
