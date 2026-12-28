@@ -14,25 +14,19 @@
 
 > 為客服團隊畫一張雲端架構圖。商店前台透過公開閘道存取私有的訂單 API。API 呼叫外部金流服務，並把訂單和待發送事件存進同一個資料庫。事件轉送服務將已付款訂單送進佇列，再由出貨服務負責配送。超過重試上限後，佇列會把失敗訊息移到死信佇列。請標明哪些系統位於我們的雲端環境之外。
 
-為了讓不同版本的 Mermaid 都能顯示中文標籤，這張圖以分組流程圖呈現架構。英文原始碼使用 `architecture-beta`。
+為了讓不同版本的 Mermaid 都能顯示中文標籤，這張圖以直向流程圖呈現架構。英文原始碼使用 `architecture-beta`。
 
 ```mermaid
 flowchart TD
     shop["商店前台（外部）"]:::outside
-    subgraph edge["公開入口"]
-        gateway["閘道"]:::service
-    end
-    subgraph core["私有服務"]
-        api["訂單 API"]:::service
-        db[("訂單與待發送事件")]:::data
-        relay["事件轉送服務"]:::service
-    end
-    pay["金流服務商（外部）"]:::outside
-    subgraph fulfillment["訂單履行"]
-        queue["已付款訂單佇列"]:::event
-        worker["出貨服務"]:::service
-        review["死信佇列"]:::event
-    end
+    gateway["公開閘道"]:::service
+    api["私有訂單 API"]:::service
+    db[("訂單與<br/>待發送事件")]:::data
+    relay["事件轉送服務"]:::service
+    pay["金流服務商<br/>（外部）"]:::outside
+    queue["已付款訂單佇列"]:::event
+    worker["出貨服務"]:::service
+    review["死信佇列"]:::event
     shop --> gateway --> api
     api --> pay
     api --> db --> relay --> queue
