@@ -18,6 +18,8 @@ Keep one UTF-8 Markdown file per project. Reuse its existing narrative or defaul
 
 Avoid generic adjectives and lists of widgets. Do not require the user to fill out a template. Read the file back, check page coverage and return a Markdown link to the file. If writing fails, preserve the draft in chat and disclose the missing file.
 
+Describe a relevant alignment intention within the existing visual or layout paragraph. For a text-only draft, report **視覺對齊待驗** alongside the file link. Keep the [render check](REVIEW.md#optical-alignment) out of the three paragraphs.
+
 ## Keep frames and prose together
 
 1. Assign permanent IDs like P01 and P02. Keep IDs through renames and reordering. Give materially different layouts their own IDs. Keep a stable anchor such as `<a id="p01"></a>` above `## P01 · 首頁`.

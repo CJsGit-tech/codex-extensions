@@ -1,4 +1,4 @@
-# Design Studio · 0.9.0
+# Design Studio · 0.9.1
 
 [繁體中文](README.zh-TW.md)
 
@@ -34,6 +34,10 @@ This request produces only [00 Design Narrative](skills/design-studio/NARRATIVE.
 
 For a focused review, try “檢查篩選選單展開前後的對齊、留白和選取狀態，先不要修改。” For BI, try “比較各店營收排名和成長貢獻，應該怎麼選圖？” Review and Verify are read-only. For approved product edits the agent can update affected design documentation and decision history. Keep experimental drafts separate.
 
+## Optical alignment before completion
+
+Before signing off visual work, [inspect current renders](skills/design-studio/REVIEW.md#optical-alignment) and report the scope, observation and result (Passed, Needs correction or Pending). Only Passed permits visual sign-off. A narrative can be delivered with alignment pending. `inspect` lists the requirement. The agent judges the renders.
+
 ## Verify from the repository root
 
 ```sh
@@ -44,6 +48,8 @@ python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect 
 Expect passing tests and Explore as the suggested stage. The helper reads the selected directory and reports local paths. Use non-sensitive briefs. The sync writer requires an explicit plan and --apply to write. Review plans and targets first. Stage suggestions are heuristic. The agent follows the approval steps without a file lock or background service.
 
 ## Release and terms
+
+0.9.1 requires optical alignment checks on current renders before visual sign-off. Try “Review these buttons at actual size and flag any misalignment.”
 
 0.9.0 adds `@Design Studio narrative` and makes the Markdown narrative the first deliverable for screen design.
 

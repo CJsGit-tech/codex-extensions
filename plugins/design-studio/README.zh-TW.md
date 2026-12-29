@@ -1,4 +1,4 @@
-# Design Studio · 0.9.0
+# Design Studio · 0.9.1
 
 [English](README.md)
 
@@ -34,6 +34,10 @@ codex plugin add design-studio@codex-extensions
 
 想聚焦審查某個元件，可以說「檢查篩選選單展開前後的對齊、留白和選取狀態，先不要修改。」商業智慧（BI）分析可問「比較各店營收排名和成長貢獻，應該怎麼選圖？」審查（Review）與驗證（Verify）只讀取資料。產品修改經核准後，代理可更新相關設計文件與決策紀錄。實驗草稿請分開存放。
 
+## 完成前的視覺對齊檢查
+
+宣告畫面完成前，必須[檢查最新畫面](skills/design-studio/REVIEW.md#optical-alignment)，說明檢查範圍、觀察結果及「通過、待修、待驗」狀態。只有通過才能宣告視覺設計完成。純文字初稿可先交付，視覺對齊留待有畫面時驗證。`inspect` 只列出檢查要求，實際判讀由代理執行。
+
 ## 從儲存庫根目錄驗證
 
 ```sh
@@ -45,6 +49,7 @@ python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect 
 
 ## 版本與條款
 
+- 0.9.1 — 宣告視覺設計完成前，必須檢查最新畫面的視覺對齊。可以說「請用原尺寸檢查這兩個按鈕，指出偏移的位置。」
 - 0.9.0 — 新增 `@Design Studio narrative`，頁面設計一律先交付 Markdown 敘事初稿。
 - 0.8.0 — 即使需求未提及，也會為關鍵操作考量[互動模式](skills/design-studio/INTERACTION.md)與[動態效果](skills/design-studio/MOTION.md)。可以說「幫我設計手機上的自選清單。」檢查操作結果是否清楚、失敗時能否恢復，以及轉場是否適合任務。
 - 0.7.0 — 繪製線框圖前先研究，從整頁與元件兩個層級檢視視覺效果，並加入 [BI 圖表選擇](skills/design-studio/VISUALIZATION.md)。保留風格核准步驟。[原始碼與說明](skills/design-studio/SKILL.md) · [測試](../../tests/design-studio/test_signoff.py)。未另附再散布授權。

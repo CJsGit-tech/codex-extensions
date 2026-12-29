@@ -159,6 +159,8 @@ def discover(root, brief):
     return dict(narrative=dict(path=narrative_path, standalone=mode == 'Narrative',
                 required_for='screen_design_or_wireframe', before='wireframe',
                 stop_for='end' if mode == 'Narrative' else 'concept_confirmation'),
+                optical_alignment=dict(required_before='visual_completion',
+                evidence='current_renders', initial_status='pending'),
                 style_signoff=dict(scope="package_or_new_visual_direction",
                 before_approval=["01"], stop_for="explicit_user_style_choice",
                 after_approval_if_requested=["02", "03", "04"]),

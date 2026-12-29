@@ -4,6 +4,18 @@ Review and Verify use non-mutating inspection only. Report observations and gaps
 
 For screens, match each frame to its 00 page ID. Check both links, reading order, visual emphasis and interaction against the text. Report missing pages or drift without writing files.
 
+## Optical alignment
+
+Before signing off a wireframe, preview, prototype or UI change, inspect the latest render of each affected screen at the sizes and states in scope. Check shared edges and column guides across the page, then compare visible glyphs, baselines, icon weight and surrounding whitespace at actual size. Equal box coordinates alone cannot establish visual balance. Preserve hit areas when correcting a glyph.
+
+Report **視覺對齊** in the handoff with the page or component, the view inspected and a concrete observation. Group identical results. Use the most restrictive outstanding result for completion.
+
+- **通過 / Passed** — The current renders show balanced alignment across the requested scope.
+- **待修 / Needs correction** — Identify the visible offset. When edits are authorized, fix it, render again and recheck affected states. In read-only review, report it and stop.
+- **待驗 / Pending** — Identify missing renders, sizes or states. Never infer a pass from prose, code, an earlier revision or style approval.
+
+Only Passed permits a visual completion claim. A text draft or review can be delivered independently. Do not draw new screens to clear a pending check in narrative-only mode.
+
 ## Look at two scales
 
 - **Whole page.** Zoom out and imagine the frames and shadows removed. Is the focal point still clear? Adjust proportion, spacing and alignment before adding dividers. Compare wide and narrow layouts for hierarchy, cropping and contrast.
