@@ -87,7 +87,11 @@ An explicit choice unlocks documents 02–04. A change in style reopens 01. Buil
 flowchart TD
     A["Supply notes or an existing diagram"]:::user --> B{"Requested output?"}:::choice
     B -->|Default| C["Choose a diagram type and check relationships"]
-    C --> D(["Editable Mermaid in chat"])
+    C --> D(["Mermaid preview in chat"])
+    D -->|Edit flowchart| I["Choose a workflow in the sidebar"]
+    I --> L["Open its own canvas"]
+    L --> J["Edit nodes, edges and legend"]
+    J --> K(["Export PNG with legend"])
     B -->|JPG or PNG| E["Render the original or newly written Mermaid"]
     E --> F["Reopen and check labels, arrows and edges"]
     F --> G(["Verified image file"])

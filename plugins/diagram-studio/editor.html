@@ -1,0 +1,2089 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Diagram Studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          13px -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: #242434;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: white;
+      }
+      header,
+      nav,
+      footer,
+      #props,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      header {
+        padding: 14px 14px 9px;
+      }
+      header div {
+        flex: 1;
+        min-width: 0;
+      }
+      #title {
+        width: 100%;
+        font-size: 15px;
+        font-weight: 650;
+        padding: 2px;
+        border: 0;
+        text-overflow: ellipsis;
+      }
+      small {
+        display: block;
+        color: #696b7a;
+        padding: 3px 2px;
+        font-size: 11px;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid #dddfe7;
+        border-radius: 8px;
+        padding: 7px;
+        min-width: 0;
+      }
+      button {
+        cursor: pointer;
+        white-space: nowrap;
+        font-weight: 550;
+        border-color: transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 32px;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        color: #6734d4;
+        background: #f1ebff;
+      }
+      button:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+      #png {
+        background: #6933d4;
+        color: white;
+        padding: 8px 11px;
+      }
+      nav,
+      footer {
+        padding: 6px 10px;
+        border-bottom: 1px solid #e6e6ef;
+        flex-wrap: wrap;
+        gap: 2px;
+      }
+      .sep {
+        border-left: 1px solid #dddfe7;
+        height: 18px;
+        margin: 0 4px;
+      }
+      main {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: radial-gradient(#dcdde8 0.85px, transparent 1px) 0 0/18px
+          18px #f9fafc;
+      }
+      #canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
+      }
+      [data-node] {
+        cursor: move;
+      }
+      [data-edge] {
+        cursor: pointer;
+      }
+      #props {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(96%, 390px);
+        padding: 8px;
+        background: white;
+        box-shadow: 0 4px 20px #23234219;
+        border: 1px solid #dddfe7;
+        border-radius: 13px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      textarea {
+        flex: 1;
+        resize: vertical;
+        padding: 6px;
+        line-height: 1.35;
+      }
+      #props[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      #colors {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      #colors button {
+        border: 1px solid;
+        border-radius: 50%;
+        min-height: 20px;
+        width: 20px;
+        padding: 0;
+      }
+      #colors button[aria-pressed="true"] {
+        outline: 2px solid #38384b;
+        outline-offset: 1px;
+      }
+      #remove {
+        color: #bc3047;
+      }
+      footer {
+        border-top: 1px solid #e6e6ef;
+        border-bottom: 0;
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+      #hint {
+        flex: 1;
+        color: #666879;
+        margin-left: 4px;
+        min-width: 80px;
+      }
+      #zoom {
+        font-variant-numeric: tabular-nums;
+        width: 42px;
+        text-align: center;
+      }
+      :focus-visible {
+        outline: 2px solid #8252e1;
+      }
+      @media (max-width: 360px) {
+        nav,
+        footer {
+          padding: 4px;
+        }
+        button {
+          padding: 5px;
+        }
+        #colors {
+          gap: 3px;
+        }
+      }
+
+      body.waiting > :not(#launch) {
+        display: none !important;
+      }
+      body.waiting {
+        height: 44px;
+      }
+      #launch {
+        align-self: flex-start;
+        color: #6432c2;
+        background: #f0eaff;
+        margin: 4px;
+      }
+      #legendBar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        padding: 4px 10px;
+        max-height: 17vh;
+        overflow: auto;
+        border-bottom: 1px solid #eee;
+      }
+      #legendBar:empty {
+        display: none;
+      }
+      #legendBar button,
+      #legendList button {
+        font-size: 12px;
+        min-height: 27px;
+        padding: 4px 6px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+      .swatch {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 17px;
+        height: 13px;
+        border: 1.5px solid;
+        border-radius: 3px;
+        margin: 0 3px;
+      }
+      .swatch.pill {
+        border-radius: 20px;
+        width: 21px;
+      }
+      .swatch.diamond {
+        width: 12px;
+        height: 12px;
+        transform: rotate(45deg);
+        border-radius: 1px;
+      }
+      dialog {
+        border: 1px solid #dddfe7;
+        border-radius: 16px;
+        width: min(94%, 380px);
+        padding: 16px;
+        color: inherit;
+        box-shadow: 0 12px 60px #16122d29;
+      }
+      dialog::backdrop {
+        background: #17122e33;
+      }
+      dialog .line {
+        flex-wrap: wrap;
+        margin: 6px 0;
+      }
+      #legendName {
+        width: 100%;
+        margin: 6px 0;
+      }
+      #legendList {
+        max-height: 30vh;
+        overflow: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #legendList button {
+        border-color: #dddfe7;
+      }
+      #legendSave {
+        background: #6933d4;
+        color: white;
+      }
+      #legendDelete,
+      #legendError {
+        color: #ad2443;
+      }
+      #legendError:empty {
+        display: none;
+      }
+
+      body.picking > :not(#picker):not(#launch) {
+        display: none !important;
+      }
+
+      #picker {
+        padding: 18px clamp(12px, 4vw, 24px) 28px;
+        overflow: auto;
+        height: 100%;
+        background: #f8f9fc;
+        color: #202032;
+      }
+      #picker > * {
+        max-width: 1150px;
+        margin-inline: auto;
+      }
+      #picker h1 {
+        flex: 1;
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+      }
+      #returnCanvas {
+        background: transparent;
+        color: #6734d4;
+        font-size: 12px;
+      }
+      #pickerStatus:empty {
+        display: none;
+      }
+      #pickerControls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      #pickerControls .line {
+        gap: 2px;
+        background: #ebecf2;
+        padding: 3px;
+        border-radius: 10px;
+        flex: 1;
+      }
+      #currentBatch,
+      #allWorkflows {
+        font-size: 12px;
+        color: #62657a;
+        flex: 1;
+        min-height: 29px;
+        padding: 4px 9px;
+        background: none;
+      }
+      #pickerControls [aria-pressed="true"] {
+        background: white;
+        box-shadow: 0 1px 3px #25294717;
+        color: #5f32c1;
+      }
+      .searchBox {
+        flex: 1 1 136px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 9px;
+        background: white;
+        border-radius: 9px;
+        border: 1px solid #e0e1eb;
+        color: #74778b;
+      }
+      .searchBox:focus-within {
+        outline: 2px solid #8b6adb;
+      }
+      #workflowSearch {
+        width: 100%;
+        padding: 7px 0;
+        border: 0;
+        outline: none;
+        background: none;
+        font-size: 12px;
+      }
+      #workflowList h2 {
+        font-weight: 600;
+        color: #626578;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        margin: 18px 1px 10px;
+      }
+      .cardGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+        gap: 14px;
+      }
+      .workflowCard {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 0;
+        border-radius: 15px;
+        border: 1px solid #e0e2eb;
+        background: white;
+        box-shadow:
+          0 2px 5px #22244706,
+          0 1px 2px #22244705;
+        overflow: hidden;
+        white-space: normal;
+        text-align: left;
+        gap: 0;
+        transition:
+          box-shadow 0.15s,
+          border-color 0.15s;
+      }
+      .workflowCard:hover,
+      .workflowCard:focus-visible {
+        border-color: #9d7aea;
+        background: white;
+        box-shadow: 0 3px 12px #5d39bb1a;
+      }
+      .workflowCard[aria-current="true"] {
+        border-color: #8963de;
+      }
+      .cardHeading {
+        padding: 12px 15px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 46px;
+      }
+      .cardHeading strong {
+        flex: 1;
+        font-size: 15px;
+        line-height: 1.4;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+      }
+      .cardHeading small {
+        font-size: 11px;
+        color: #6b36ca;
+      }
+      .cardHeading svg {
+        color: #9093a7;
+      }
+      .workflowCard:hover .cardHeading svg {
+        color: #6633ce;
+      }
+      .preview {
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        place-items: center;
+        height: clamp(138px, 20vh, 206px);
+        background: radial-gradient(#dcdfea 0.8px, transparent 1px) 0 0 / 14px
+          14px #fafbfe;
+        border-top: 1px solid #edeef5;
+        font-size: 12px;
+        color: #6e7187;
+        pointer-events: none;
+        padding: 14px;
+      }
+      .preview > svg {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        display: block;
+      }
+      @media (max-width: 389px) {
+        #pickerControls .line,
+        .searchBox {
+          flex-basis: 100%;
+        }
+      }
+      @media (min-width: 650px) {
+        .preview {
+          height: 200px;
+        }
+      }
+      #workflows {
+        color: #633aba;
+        font-size: 12px;
+      }
+      #pickerStatus {
+        color: #66667c;
+        font-size: 12px;
+      }
+
+      #groupDialog h2 {
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      #groupName {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      #groupSave {
+        color: white;
+        background: #6933d4;
+      }
+      #groupDialog small {
+        margin: 4px 0 12px;
+      }
+      #canvas.grouping,
+      #canvas.grouping * {
+        cursor: crosshair !important;
+      }
+      [data-group] {
+        cursor: move;
+      }
+      [data-resize] {
+        cursor: nwse-resize;
+      }
+      @media (max-width: 460px) {
+        nav {
+          padding-inline: 5px;
+          gap: 1px;
+        }
+        nav button {
+          padding: 5px 6px;
+        }
+        nav .sep {
+          display: none;
+        }
+      }
+      @media (max-width: 365px) {
+        nav button {
+          padding: 4px;
+        }
+        #group svg {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="picker" aria-label="選擇工作流程">
+      <div class="line">
+        <h1>工作流程</h1>
+        <button id="returnCanvas" hidden>返回畫布</button>
+      </div>
+      <div id="pickerControls">
+        <div class="line">
+          <button id="currentBatch" aria-pressed="true">本次回答</button
+          ><button id="allWorkflows" aria-pressed="false">本對話全部</button>
+        </div>
+        <label class="searchBox">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="8.5" cy="8.5" r="6" />
+            <path d="M13 13l5 5" />
+          </svg>
+          <input
+            id="workflowSearch"
+            type="search"
+            placeholder="搜尋流程或文件"
+            aria-label="搜尋流程或文件"
+          />
+        </label>
+      </div>
+      <p id="pickerStatus" role="status">正在讀取工作流程…</p>
+      <div id="workflowList"></div>
+      <button id="reloadList" hidden>重新讀取</button>
+    </section>
+    <header>
+      <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true">
+        <path
+          d="M7 8v14h14V8H7"
+          fill="none"
+          stroke="#7644df"
+          stroke-width="2"
+        />
+        <rect x="1" y="1" width="12" height="12" rx="4" fill="#7644df" />
+        <circle cx="21" cy="22" r="6" fill="#a987ff" />
+        <circle cx="21" cy="8" r="4" fill="#7644df" />
+      </svg>
+      <div>
+        <input id="title" aria-label="圖名" /><small id="status" role="status"
+          >載入中…</small
+        >
+      </div>
+      <button id="workflows">切換流程</button
+      ><button id="retry" hidden>重新連線</button
+      ><button id="png">匯出 PNG</button>
+    </header>
+    <nav aria-label="編輯工具">
+      <button id="add">節點</button
+      ><button id="link" aria-pressed="false">連線</button><i class="sep"></i>
+      <button id="group" aria-pressed="false" title="拖曳畫出背景群組">
+        群組</button
+      ><button id="legendEdit">圖例</button
+      ><button id="dup" title="複製一份 ⌘D" aria-label="複製一份"></button
+      ><button id="remove" title="刪除" aria-label="刪除"></button>
+      <i style="flex: 1"></i
+      ><button id="undo" title="復原 ⌘Z" aria-label="復原"></button
+      ><button id="redo" title="重做 ⇧⌘Z" aria-label="重做"></button>
+    </nav>
+    <div id="legendBar" aria-label="圖例"></div>
+    <dialog id="legendDialog" aria-label="編輯圖例">
+      <div class="line">
+        <strong style="flex: 1; font-size: 16px">圖例分類</strong
+        ><button id="legendDone">完成</button>
+      </div>
+      <div id="legendList"></div>
+      <div class="line"><button id="legendNew">＋ 新增分類</button></div>
+      <small id="legendHelp"></small>
+      <input
+        id="legendName"
+        aria-label="分類名稱"
+        placeholder="分類名稱"
+        maxlength="48"
+      />
+      <div class="line">
+        <i class="swatch" id="sample"></i
+        ><select id="legendColor" aria-label="分類顏色"></select
+        ><select id="legendShape" aria-label="分類形狀"></select>
+      </div>
+      <p id="legendError" role="alert"></p>
+      <div class="line">
+        <button id="legendDelete">刪除分類</button><i style="flex: 1"></i
+        ><button id="legendSave">儲存分類</button>
+      </div>
+    </dialog>
+
+    <dialog id="groupDialog" aria-labelledby="groupHeading">
+      <form id="groupForm">
+        <h2 id="groupHeading">背景群組</h2>
+        <input
+          id="groupName"
+          required
+          maxlength="60"
+          placeholder="群組名稱"
+          aria-label="群組名稱"
+          autocomplete="off"
+        />
+        <small>群組標記放在背景，框內的節點可單獨移動。</small>
+        <div class="line">
+          <select id="groupColor" aria-label="群組顏色"></select
+          ><i style="flex: 1"></i
+          ><button type="button" id="groupCancel">取消</button
+          ><button id="groupSave" type="submit">儲存</button>
+        </div>
+      </form>
+    </dialog>
+    <main>
+      <svg id="canvas" tabindex="0" aria-label="流程圖畫布">
+        <defs>
+          <marker
+            id="arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0L10 5L0 10Z" fill="#62687c" />
+          </marker>
+        </defs>
+        <g id="world"></g>
+      </svg>
+      <section id="props" hidden>
+        <div class="line">
+          <textarea
+            id="label"
+            rows="2"
+            aria-label="文字"
+            placeholder="連線文字"
+          ></textarea
+          ><button id="done">完成</button>
+        </div>
+        <select aria-label="套用圖例分類" id="category"></select>
+        <div class="line" id="styleRow">
+          <select id="shape" aria-label="形狀">
+            <option value="rect">矩形</option>
+            <option value="pill">膠囊</option>
+            <option value="diamond">菱形</option>
+          </select>
+          <div id="colors"></div>
+        </div>
+        <button id="reverse">反轉方向</button>
+      </section>
+    </main>
+    <footer>
+      <button id="editGroup" hidden>編輯群組</button
+      ><span id="hint">雙擊改字 · 拖曳空白處平移</span
+      ><button id="minus" aria-label="縮小">−</button><span id="zoom"></span
+      ><button id="plus" aria-label="放大">＋</button
+      ><button id="fit">全圖</button>
+    </footer>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        canvas = $("canvas"),
+        world = $("world"),
+        host = window.diagramHost;
+      const palette = {
+        blue: ["#e5efff", "#3469b9", "藍"],
+        green: ["#def6eb", "#218064", "綠"],
+        amber: ["#fff1d4", "#ad6915", "黃"],
+        violet: ["#eee7ff", "#7952be", "紫"],
+        cyan: ["#dcf6fa", "#14768b", "青"],
+        gray: ["#f0f1f6", "#636980", "灰"],
+        red: ["#ffe6e9", "#ba4353", "紅"],
+      };
+      const icons = {
+        add: "M9 3V15M3 9H15",
+        link: "M3 15L15 3M6 3H15V12",
+        group:
+          "M2 6V2H6 M12 2H16V6 M16 12V16H12 M6 16H2V12 M8 2H10 M8 16H10 M2 8V10 M16 8V10",
+        dup: "M6 6H16V16H6ZM12 3H2V12",
+        remove: "M2 5H16M7 2H11M4 5L5 16H13L14 5M8 8V13M10 8V13",
+        undo: "M7 3L2 8L7 13M2 8H11Q16 8 16 15",
+        redo: "M11 3L16 8L11 13M16 8H7Q2 8 2 15",
+        png: "M9 2V12M5 8L9 12L13 8M2 13V16H16V13",
+      };
+      for (const [id, path] of Object.entries(icons))
+        $(id).insertAdjacentHTML(
+          "afterbegin",
+          '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+            path +
+            '"/></svg>',
+        );
+      let graph,
+        revision,
+        dirty = false,
+        saving = false,
+        conflict = false,
+        drag = null,
+        linking = false,
+        selection = new Set(),
+        edge = null,
+        clipboard,
+        historyBack = [],
+        historyNext = [],
+        scale = 1,
+        tx = 0,
+        ty = 0,
+        autoFit = true;
+      const uid = () => crypto.randomUUID(),
+        clone = structuredClone;
+      const selected = () => graph.nodes.filter((n) => selection.has(n.id));
+      const current = () =>
+        edge
+          ? graph.edges.find((e) => e.id === edge)
+          : selection.size === 1
+            ? selected()[0]
+            : null;
+      const statusText = (s) => ($("status").textContent = s);
+
+      const picker = $("picker");
+      document.body.classList.add("picking");
+      let active = null,
+        sourceBatch = "",
+        items = [],
+        showAll = false,
+        epoch = 0,
+        switching = false;
+      const histories = new Map();
+      const picking = () => !picker.hidden;
+
+      const previewTasks = new WeakMap();
+      let previewId = 0;
+      const previews = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target;
+            previews.unobserve(el);
+            if (el.isConnected) loadPreview(el, previewTasks.get(el));
+          }
+        },
+        { root: picker, rootMargin: "180px" },
+      );
+      function observePreview(el, item) {
+        previewTasks.set(el, item);
+        previews.observe(el);
+      }
+      async function loadPreview(el, item) {
+        try {
+          // A search can rebuild the same cards during a read. Cache only for this picker visit.
+          item.preview ??= host.read(item.view);
+          const { graph: model } = await item.preview;
+          if (!el.isConnected || !picking()) return;
+          if (!model.nodes.length && !model.groups?.length) {
+            el.textContent = "空白畫布";
+            return;
+          }
+          el.replaceChildren();
+          const art = svg(el, "svg", {
+            preserveAspectRatio: "xMidYMid meet",
+            focusable: "false",
+          });
+          const arrow = $("arrow").cloneNode(true);
+          arrow.id = "preview-arrow-" + ++previewId;
+          svg(art, "defs", {}).append(arrow);
+          const root = svg(art, "g", {});
+          draw(root, true, model, arrow.id);
+          const b = root.getBBox();
+          const w = Math.max(270, b.width + 14),
+            h = Math.max(122, b.height + 14);
+          art.setAttribute(
+            "viewBox",
+            [b.x + (b.width - w) / 2, b.y + (b.height - h) / 2, w, h].join(" "),
+          );
+        } catch {
+          delete item.preview;
+          el.textContent = "預覽無法載入，點選開啟畫布";
+        }
+      }
+      function workflowCard(t) {
+        const card = document.createElement("button");
+        card.className = "workflowCard";
+        card.type = "button";
+        const heading = document.createElement("span"),
+          title = document.createElement("strong");
+        heading.className = "cardHeading";
+        title.textContent = t.title.trim() || t.id;
+        heading.append(title);
+        if (active?.id === t.id) {
+          card.setAttribute("aria-current", "true");
+          const badge = document.createElement("small");
+          badge.textContent = "目前畫布";
+          heading.append(badge);
+        }
+        const icon = svg(heading, "svg", {
+          "aria-hidden": "true",
+          width: 16,
+          height: 16,
+          viewBox: "0 0 20 20",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": 1.7,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+        });
+        svg(icon, "path", { d: "M3 8V3h5 M12 3h5v5 M17 12v5h-5 M8 17H3v-5" });
+        const preview = document.createElement("span");
+        preview.className = "preview";
+        preview.setAttribute("aria-hidden", "true");
+        preview.textContent = t.nodes ? "載入預覽…" : "空白畫布";
+        card.append(heading, preview);
+        card.onclick = () => chooseWorkflow(t);
+        observePreview(preview, t);
+        return card;
+      }
+      function listChoices() {
+        previews.disconnect();
+        const query = $("workflowSearch").value.toLocaleLowerCase().trim();
+        const batch = items.filter((t) => t.batch === sourceBatch);
+        const pool = showAll ? items : batch;
+        $("currentBatch").textContent = "本次回答 (" + batch.length + ")";
+        $("allWorkflows").textContent = "本對話全部 (" + items.length + ")";
+        $("currentBatch").setAttribute("aria-pressed", !showAll);
+        $("allWorkflows").setAttribute("aria-pressed", showAll);
+        const list = $("workflowList");
+        list.replaceChildren();
+        const groups = new Map();
+        for (const t of pool) {
+          if (
+            ![t.title, t.document, t.id].some((text) =>
+              text.toLocaleLowerCase().includes(query),
+            )
+          )
+            continue;
+          const key = JSON.stringify([t.batch, t.document]);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(t);
+        }
+        const batches = [...new Set(items.map((t) => t.batch))];
+        const rows = [...groups.values()];
+        if (showAll)
+          rows.sort(
+            (a, b) => batches.indexOf(b[0].batch) - batches.indexOf(a[0].batch),
+          );
+        for (const entries of rows) {
+          const first = entries[0],
+            heading = document.createElement("h2");
+          heading.textContent =
+            [
+              first.document,
+              showAll
+                ? first.batch === sourceBatch
+                  ? "本次回答"
+                  : "第 " + (batches.indexOf(first.batch) + 1) + " 組"
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" · ") || "選擇畫布";
+          const grid = document.createElement("div");
+          grid.className = "cardGrid";
+          list.append(heading, grid);
+          for (const t of entries) grid.append(workflowCard(t));
+        }
+        $("pickerStatus").textContent = groups.size
+          ? ""
+          : items.length
+            ? "找不到符合的流程。"
+            : "請在這個對話中使用 Diagram Studio 建立流程。";
+      }
+      function showCanvas() {
+        previews.disconnect();
+        $("workflowList").replaceChildren();
+        items = [];
+        picker.hidden = true;
+        document.body.classList.remove("picking");
+        render();
+        if (autoFit) fit();
+        canvas.focus();
+      }
+      async function openPicker() {
+        if (switching || drag || groupDialog.open) return;
+        switching = true;
+        epoch++;
+        if (active)
+          document
+            .querySelectorAll("header,nav,main,footer,#legendBar")
+            .forEach((el) => (el.inert = true));
+        try {
+          while (saving)
+            await new Promise((resolve) => setTimeout(resolve, 25));
+          if (dirty || conflict) {
+            statusText("請先處理未儲存的變更");
+            return;
+          }
+          picker.hidden = false;
+          document.body.classList.add("picking");
+          $("returnCanvas").hidden = !active;
+          $("reloadList").hidden = true;
+          $("workflowSearch").value = "";
+          $("workflowList").replaceChildren();
+          $("pickerStatus").textContent = "讀取中…";
+          const data = await host.list();
+          items = data.items;
+          sourceBatch = items.find((t) => t.id === data.source)?.batch || "";
+          listChoices();
+        } catch {
+          $("pickerStatus").textContent =
+            "無法取得清單，請重試或從對話重新開啟。";
+          $("reloadList").hidden = false;
+        } finally {
+          switching = false;
+          document
+            .querySelectorAll("header,nav,main,footer,#legendBar")
+            .forEach((el) => (el.inert = false));
+        }
+      }
+      async function chooseWorkflow(t) {
+        if (switching) return;
+        switching = true;
+        epoch++;
+        try {
+          const r = await host.read(t.view);
+          if (active)
+            histories.set(active.id, {
+              revision,
+              historyBack,
+              historyNext,
+              scale,
+              tx,
+              ty,
+              autoFit,
+            });
+          const old = histories.get(t.id),
+            restore = old?.revision === r.revision;
+          graph = r.graph;
+          revision = r.revision;
+          active = t;
+          historyBack = restore ? old.historyBack : [];
+          historyNext = restore ? old.historyNext : [];
+          autoFit = restore ? old.autoFit : true;
+          if (restore) {
+            scale = old.scale;
+            tx = old.tx;
+            ty = old.ty;
+          }
+          reset();
+          lastClick = {};
+          $("title").value = graph.title;
+          $("retry").hidden = true;
+          statusText("已儲存在本機");
+          showCanvas();
+        } catch {
+          $("pickerStatus").textContent = "無法載入畫布，請重新讀取。";
+          $("reloadList").hidden = false;
+        } finally {
+          switching = false;
+        }
+      }
+      $("workflows").onclick = () => {
+        showAll = false;
+        openPicker();
+      };
+      $("returnCanvas").onclick = () => {
+        if (!switching) showCanvas();
+      };
+      $("reloadList").onclick = openPicker;
+      window.addEventListener("diagram-batch", () => {
+        if (!switching && !drag && !legendDialog.open && !$("groupDialog").open)
+          $("workflows").click();
+      });
+      $("workflowSearch").oninput = listChoices;
+      $("currentBatch").onclick = () => {
+        showAll = false;
+        listChoices();
+      };
+      $("allWorkflows").onclick = () => {
+        showAll = true;
+        listChoices();
+      };
+      function checkpoint() {
+        historyBack.push(clone(graph));
+        if (historyBack.length > 80) historyBack.shift();
+        historyNext = [];
+      }
+      function change(fn) {
+        checkpoint();
+        fn();
+        commit();
+      }
+      function commit() {
+        dirty = true;
+        render();
+        save();
+      }
+      async function save() {
+        if (saving || !dirty || conflict) return;
+        saving = true;
+        dirty = false;
+        statusText("儲存中…");
+        try {
+          const r = await host.save(active.view, clone(graph), revision);
+          revision = r.revision;
+          saving = false;
+          statusText("已儲存在本機");
+          $("retry").hidden = true;
+          if (dirty) return save();
+        } catch (e) {
+          saving = false;
+          dirty = true;
+          conflict = e.code === "conflict";
+          statusText(conflict ? "版本衝突 · 請先匯出" : "尚未儲存");
+          $("retry").hidden = false;
+          $("retry").textContent = conflict ? "重載" : "重試";
+        }
+      }
+      $("retry").onclick = () => {
+        if (conflict) {
+          if (confirm("捨棄未儲存的編輯，載入最新版本？")) location.reload();
+        } else if (graph) save();
+        else read();
+      };
+      const busy = () =>
+        $("groupDialog").open ||
+        grouping ||
+        picking() ||
+        switching ||
+        !active ||
+        $("legendDialog").open ||
+        dirty ||
+        saving ||
+        drag ||
+        document.activeElement.matches("textarea,input,select");
+      async function read() {
+        if (
+          busy() ||
+          document.hidden ||
+          (graph && document.body.classList.contains("waiting"))
+        )
+          return;
+        try {
+          const requestEpoch = epoch;
+          const r = await host.read(active.view);
+          if (requestEpoch !== epoch) return;
+          if (busy() || r.revision <= revision) return;
+          graph = r.graph;
+          revision = r.revision;
+          historyBack = [];
+          historyNext = [];
+          reset();
+          $("title").value = graph.title;
+          $("retry").hidden = true;
+          statusText("已儲存在本機");
+          fit();
+        } catch (e) {
+          if (picking() || switching) return;
+          statusText("連線中斷");
+          $("retry").hidden = false;
+        }
+      }
+      window.onbeforeunload = (e) => {
+        if (dirty || saving) {
+          e.preventDefault();
+          e.returnValue = true;
+        }
+      };
+      function reset() {
+        lastClick = {};
+        grouping = false;
+        selectedGroup = null;
+        selection.clear();
+        edge = null;
+        linking = false;
+      }
+      function rewind(from, to) {
+        if (!from.length) return;
+        to.push(graph);
+        graph = from.pop();
+        $("title").value = graph.title;
+        reset();
+        commit();
+      }
+      $("undo").onclick = () => rewind(historyBack, historyNext);
+      $("redo").onclick = () => rewind(historyNext, historyBack);
+      function svg(parent, name, attrs) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        parent.append(el);
+        return el;
+      }
+      const measure = document.createElement("canvas").getContext("2d");
+      measure.font = "600 14px sans-serif";
+      function linesOf(label, max) {
+        const lines = [];
+        for (const paragraph of label.split("\n")) {
+          let line = "";
+          for (const c of paragraph) {
+            if (measure.measureText(line + c).width > max) {
+              lines.push(line);
+              line = "";
+            }
+            line += c;
+          }
+          lines.push(line);
+        }
+        return lines;
+      }
+      function geometry(n) {
+        const diamond = n.shape === "diamond",
+          lines = linesOf(n.label, diamond ? 118 : 156);
+        return {
+          ...n,
+          lines,
+          w: diamond ? 190 : 176,
+          h: diamond
+            ? Math.max(90, lines.length * 42 + 22)
+            : Math.max(60, lines.length * 19 + 18),
+        };
+      }
+      function caption(parent, x, y, lines, isEdge = false) {
+        lines.forEach((line, i) => {
+          const el = svg(parent, "text", {
+            x,
+            y: y + (i - (lines.length - 1) / 2) * 19 + 5,
+            "text-anchor": "middle",
+            fill: "#202840",
+            "font-family": "Arial, sans-serif",
+            "font-size": isEdge ? 13 : 14,
+            "font-weight": isEdge ? 500 : 600,
+            ...(isEdge
+              ? { stroke: "white", "stroke-width": 5, "paint-order": "stroke" }
+              : {}),
+          });
+          el.textContent = line;
+        });
+      }
+      function port(a, b) {
+        const dx = b.x - a.x,
+          dy = b.y - a.y,
+          x = (Math.abs(dx) * 2) / a.w,
+          y = (Math.abs(dy) * 2) / a.h;
+        const t =
+          1 / Math.max(0.0001, a.shape === "diamond" ? x + y : Math.max(x, y));
+        return [a.x + dx * t, a.y + dy * t];
+      }
+
+      let grouping = false,
+        selectedGroup = null,
+        groupDraft = null;
+      const groupDialog = $("groupDialog");
+      for (const [color, [, , name]] of Object.entries(palette))
+        $("groupColor").add(new Option(name + "色", color));
+      $("group").onclick = () => {
+        if (drag) return;
+        const enable = !grouping;
+        reset();
+        grouping = enable;
+        render();
+        canvas.focus();
+      };
+      function nameGroup(group) {
+        groupDraft = { ...group };
+        $("groupName").value = groupDraft.label;
+        $("groupColor").value = groupDraft.color;
+        groupDialog.showModal();
+        $("groupName").focus();
+        $("groupName").select();
+      }
+      $("editGroup").onclick = () =>
+        nameGroup(graph.groups.find((g) => g.id === selectedGroup));
+      $("groupName").oninput = (e) => e.target.setCustomValidity("");
+      $("groupCancel").onclick = () => groupDialog.close();
+      groupDialog.onclose = () => {
+        groupDraft = null;
+        $("groupName").setCustomValidity("");
+        render();
+        canvas.focus();
+      };
+      $("groupForm").onsubmit = (e) => {
+        e.preventDefault();
+        const input = $("groupName");
+        if (!input.value.trim()) {
+          input.setCustomValidity("請輸入群組名稱");
+          input.reportValidity();
+          return;
+        }
+        const next = {
+          ...groupDraft,
+          label: input.value.trim(),
+          color: $("groupColor").value,
+        };
+        change(() => {
+          graph.groups ??= [];
+          const index = graph.groups.findIndex((g) => g.id === next.id);
+          if (index === -1) graph.groups.push(next);
+          else graph.groups[index] = next;
+          selectedGroup = next.id;
+        });
+        groupDialog.close();
+      };
+      function drawGroup(root, group, clean, mini) {
+        const { x, y, width, height, color, label, id } = group;
+        const [fill, stroke] = palette[color];
+        const marked = !clean && id === selectedGroup;
+        const g = svg(root, "g", {
+          [mini ? "data-preview-group" : "data-group"]: id,
+        });
+        const attrs = { x, y, width, height, rx: 12 };
+        svg(g, "rect", {
+          ...attrs,
+          fill,
+          "fill-opacity": 0.43,
+          stroke,
+          "stroke-width": marked ? 2.4 : 1.5,
+          "stroke-dasharray": marked ? "none" : "7 4",
+          "pointer-events": "none",
+        });
+        if (!clean)
+          svg(g, "rect", {
+            ...attrs,
+            fill: "none",
+            stroke: "transparent",
+            "stroke-width": 12 / scale,
+            "pointer-events": "stroke",
+          });
+        if (label) {
+          const lines = linesOf(label, Math.max(60, width - 14));
+          const top = y - 20 * lines.length - 4;
+          svg(g, "rect", {
+            x,
+            y: top - 3,
+            width,
+            height: y - top + 3,
+            fill: "transparent",
+          });
+          lines.forEach(
+            (line, i) =>
+              (svg(g, "text", {
+                x: x + 3,
+                y: top + 14 + i * 20,
+                fill: stroke,
+                "font-family": "Arial, sans-serif",
+                "font-weight": 650,
+                "font-size": 14,
+              }).textContent = line),
+          );
+        }
+        if (marked) {
+          const d = 12 / scale;
+          svg(g, "rect", {
+            x: x + width - d / 2,
+            y: y + height - d / 2,
+            width: d,
+            height: d,
+            rx: 2,
+            fill: "white",
+            stroke,
+            "stroke-width": 2 / scale,
+            "data-resize": id,
+          });
+        }
+        return g;
+      }
+      function startGroupDrag(e, g) {
+        const box = canvas.getBoundingClientRect();
+        const x = (e.clientX - box.left - tx) / scale,
+          y = (e.clientY - box.top - ty) / scale;
+        const id = g?.dataset.group;
+        const twice =
+          id && lastClick.group === id && Date.now() - lastClick.time < 370;
+        const target = graph.groups?.find((t) => t.id === id);
+        const resize = e.target.hasAttribute("data-resize");
+        reset();
+        lastClick = { group: id, time: Date.now() };
+        selectedGroup = id || null;
+        grouping = !id;
+        render();
+        if (twice && !resize) {
+          lastClick = {};
+          nameGroup(target);
+          return;
+        }
+        drag = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          kind: !id ? "create" : resize ? "resize" : "move",
+          initial: target
+            ? { ...target }
+            : {
+                id: uid(),
+                x,
+                y,
+                width: 80,
+                height: 56,
+                label: "",
+                color: "violet",
+              },
+        };
+        canvas.setPointerCapture(e.pointerId);
+      }
+      function moveGroup(dx, dy) {
+        const a = drag.initial,
+          draft = { ...a };
+        if (drag.kind === "create") {
+          draft.width = Math.max(80, Math.abs(dx));
+          draft.height = Math.max(56, Math.abs(dy));
+          if (dx < 0) draft.x -= draft.width;
+          if (dy < 0) draft.y -= draft.height;
+        } else if (drag.kind === "resize") {
+          draft.width = Math.max(80, a.width + dx);
+          draft.height = Math.max(56, a.height + dy);
+        } else {
+          draft.x += dx;
+          draft.y += dy;
+        }
+        drag.draft = draft;
+        draw(world);
+      }
+      function finishGroup(e) {
+        const { kind, draft } = drag;
+        drag = null;
+        if (!draft || e.type === "pointercancel") {
+          render();
+          return;
+        }
+        grouping = false;
+        if (kind === "create") {
+          nameGroup(draft);
+          return;
+        }
+        change(() =>
+          Object.assign(
+            graph.groups.find((g) => g.id === draft.id),
+            draft,
+          ),
+        );
+      }
+      function draw(root, clean = false, model = graph, marker = "arrow") {
+        const mini = marker !== "arrow";
+        root.replaceChildren();
+        const draft = !clean && drag?.draft;
+        for (const g of model.groups || [])
+          drawGroup(root, draft?.id === g.id ? draft : g, clean, mini);
+        if (draft && drag.kind === "create")
+          drawGroup(root, draft, false, false);
+        const nodes = new Map(model.nodes.map((n) => [n.id, geometry(n)]));
+        for (const e of model.edges) {
+          const a = nodes.get(e.from),
+            b = nodes.get(e.to),
+            start = port(a, b),
+            end = port(b, a);
+          const g = svg(root, "g", {
+            [mini ? "data-preview-edge" : "data-edge"]: e.id,
+          });
+          const d = "M" + start + "L" + end,
+            active = !clean && edge === e.id;
+          if (!clean)
+            svg(g, "path", { d, stroke: "transparent", "stroke-width": 16 });
+          svg(g, "path", {
+            d,
+            stroke: active ? "#7439ed" : "#62687c",
+            "stroke-width": active ? 3 : 1.7,
+            "marker-end": "url(#" + marker + ")",
+          });
+          if (e.label)
+            caption(
+              g,
+              (start[0] + end[0]) / 2,
+              (start[1] + end[1]) / 2,
+              linesOf(e.label, 160),
+              true,
+            );
+        }
+        for (const n of nodes.values()) {
+          const [fill, stroke] = palette[n.color],
+            active = !clean && selection.has(n.id);
+          const g = svg(root, "g", {
+            [mini ? "data-preview-node" : "data-node"]: n.id,
+            transform: "translate(" + n.x + " " + n.y + ")",
+          });
+          const w = n.w / 2,
+            h = n.h / 2;
+          if (active)
+            svg(g, "rect", {
+              x: -w - 4,
+              y: -h - 4,
+              width: n.w + 8,
+              height: n.h + 8,
+              rx: 13,
+              stroke: "#7439ed",
+              "stroke-width": 2,
+              fill: "none",
+            });
+          const attrs = { fill, stroke, "stroke-width": 1.45 };
+          if (n.shape === "diamond")
+            svg(g, "polygon", {
+              points: [0, -h, w, 0, 0, h, -w, 0].join(" "),
+              ...attrs,
+            });
+          else
+            svg(g, "rect", {
+              x: -w,
+              y: -h,
+              width: n.w,
+              height: n.h,
+              rx: n.shape === "pill" ? h : 10,
+              ...attrs,
+            });
+          caption(g, 0, 0, n.lines);
+        }
+      }
+      function transform() {
+        world.setAttribute(
+          "transform",
+          "translate(" + tx + " " + ty + ") scale(" + scale + ")",
+        );
+        $("zoom").textContent = Math.round(scale * 100) + "%";
+      }
+      function fit() {
+        if (!graph || picking()) return;
+        autoFit = true;
+        render();
+        const b = world.getBBox(),
+          w = canvas.clientWidth,
+          h = canvas.clientHeight;
+        scale = Math.min(
+          1.35,
+          (w - 32) / (b.width || 1),
+          (h - 32) / (b.height || 1),
+        );
+        scale = Math.max(0.01, scale);
+        tx = w / 2 - (b.x + b.width / 2) * scale;
+        ty = h / 2 - (b.y + b.height / 2) * scale;
+        transform();
+      }
+      function zoom(
+        f,
+        x = canvas.clientWidth / 2,
+        y = canvas.clientHeight / 2,
+      ) {
+        autoFit = false;
+        const next = Math.min(4, Math.max(0.01, scale * f));
+        tx = x - ((x - tx) * next) / scale;
+        ty = y - ((y - ty) * next) / scale;
+        scale = next;
+        transform();
+      }
+      $("plus").onclick = () => zoom(1.2);
+      $("minus").onclick = () => zoom(1 / 1.2);
+      $("fit").onclick = () => {
+        reset();
+        fit();
+      };
+      new ResizeObserver(() => {
+        if (autoFit) fit();
+      }).observe(canvas);
+      canvas.onwheel = (e) => {
+        e.preventDefault();
+        const box = canvas.getBoundingClientRect();
+        if (drag) return;
+        if (e.ctrlKey || e.metaKey)
+          zoom(
+            Math.exp(-e.deltaY * 0.012),
+            e.clientX - box.left,
+            e.clientY - box.top,
+          );
+        else {
+          autoFit = false;
+          tx -= e.deltaX;
+          ty -= e.deltaY;
+          transform();
+        }
+      };
+      for (const [key, [fill, stroke, name]] of Object.entries(palette)) {
+        const b = document.createElement("button");
+        b.title = name;
+        b.setAttribute("aria-label", name);
+        b.dataset.color = key;
+        b.style.background = fill;
+        b.style.borderColor = stroke;
+        b.onclick = () =>
+          change(() => selected().forEach((n) => (n.color = key)));
+        $("colors").append(b);
+      }
+
+      const legendDialog = $("legendDialog");
+      const matches = (a, b) => a.color === b.color && a.shape === b.shape;
+      const setStyle = (n, item) => {
+        n.color = item.color;
+        n.shape = item.shape;
+      };
+      let legendIndex = -1;
+      for (const [key, [, , label]] of Object.entries(palette))
+        $("legendColor").add(new Option(label, key));
+      $("legendShape").innerHTML = $("shape").innerHTML;
+      function swatch(el, item) {
+        el.className = "swatch " + item.shape;
+        el.style.background = palette[item.color][0];
+        el.style.borderColor = palette[item.color][1];
+      }
+      function renderLegend() {
+        const bar = $("legendBar");
+        bar.replaceChildren();
+        for (const item of graph.legend || []) {
+          const b = document.createElement("button"),
+            mark = document.createElement("i");
+          swatch(mark, item);
+          b.append(mark, item.label);
+          b.title = "選取同類節點";
+          b.onclick = () => {
+            reset();
+            selection = new Set(
+              graph.nodes.filter((n) => matches(n, item)).map((n) => n.id),
+            );
+            render();
+          };
+          bar.append(b);
+        }
+        const list = $("category");
+        list.hidden = !selection.size || !graph.legend?.length;
+        list.replaceChildren(new Option("套用圖例分類", ""));
+        for (const [i, item] of (graph.legend || []).entries()) {
+          list.add(new Option(item.label, String(i)));
+          if (selection.size && selected().every((n) => matches(n, item)))
+            list.value = String(i);
+        }
+      }
+      $("category").onchange = (e) => {
+        const item = graph.legend[e.target.value];
+        if (item) change(() => selected().forEach((n) => setStyle(n, item)));
+      };
+      function draft() {
+        return {
+          label: $("legendName").value.trim(),
+          shape: $("legendShape").value,
+          color: $("legendColor").value,
+        };
+      }
+      $("legendShape").onchange = $("legendColor").onchange = () =>
+        swatch($("sample"), draft());
+      function editLegend(index) {
+        const items = graph.legend || [];
+        legendIndex = index;
+        const list = $("legendList");
+        list.replaceChildren();
+        items.forEach((item, i) => {
+          const b = document.createElement("button"),
+            mark = document.createElement("i");
+          swatch(mark, item);
+          b.append(mark, item.label);
+          b.setAttribute("aria-pressed", index === i);
+          b.onclick = () => editLegend(i);
+          list.append(b);
+        });
+        const styles = Object.keys(palette).flatMap((color) =>
+          ["rect", "pill", "diamond"].map((shape) => ({ color, shape })),
+        );
+        const item =
+          items[index] ||
+          [...selected(), ...graph.nodes, ...styles].find(
+            (n) => !items.some((t) => matches(n, t)),
+          ) ||
+          styles[0];
+        $("legendName").value = items[index]?.label || "";
+        $("legendColor").value = item.color;
+        $("legendShape").value = item.shape;
+        swatch($("sample"), item);
+        $("legendDelete").hidden = index < 0;
+        $("legendError").textContent = "";
+        $("legendHelp").textContent =
+          index >= 0
+            ? "修改會同步至所有同色且同形狀的節點。"
+            : "同色且同形狀的節點會歸為一類。" +
+              (selection.size
+                ? "也會套用至選取的 " + selection.size + " 個節點。"
+                : "");
+      }
+      $("legendEdit").onclick = () => {
+        if (!graph) return;
+        const first = selected()[0];
+        editLegend(
+          first
+            ? (graph.legend || []).findIndex((t) => matches(t, first))
+            : graph.legend?.length
+              ? 0
+              : -1,
+        );
+        legendDialog.showModal();
+      };
+      $("legendNew").onclick = () => {
+        editLegend(-1);
+        $("legendName").focus();
+      };
+      $("legendDone").onclick = () => legendDialog.close();
+      $("legendSave").onclick = () => {
+        const item = draft();
+        if (!item.label) {
+          $("legendError").textContent = "請填寫分類名稱";
+          return;
+        }
+        if (
+          graph.legend?.some((t, i) => i !== legendIndex && matches(t, item))
+        ) {
+          $("legendError").textContent =
+            "這個顏色和形狀已經有分類，請更換其中一項。";
+          return;
+        }
+        change(() => {
+          graph.legend ??= [];
+          if (legendIndex < 0) {
+            selected().forEach((n) => setStyle(n, item));
+            legendIndex = graph.legend.push(item) - 1;
+          } else {
+            graph.nodes
+              .filter((n) => matches(n, graph.legend[legendIndex]))
+              .forEach((n) => setStyle(n, item));
+            graph.legend[legendIndex] = item;
+          }
+        });
+        editLegend(legendIndex);
+      };
+      $("legendDelete").onclick = () => {
+        change(() => graph.legend.splice(legendIndex, 1));
+        editLegend(-1);
+      };
+      function printLegend(root, box) {
+        if (!graph.legend?.length) return 0;
+        const x = box.x,
+          y = box.y + box.height + 24;
+        svg(root, "line", {
+          x1: x,
+          x2: x + box.width,
+          y1: y,
+          y2: y,
+          stroke: "#d1d5de",
+        });
+        let offset = 24;
+        for (const item of graph.legend) {
+          const cy = y + offset,
+            cx = x + 12,
+            lines = linesOf(item.label, box.width - 42);
+          const attrs = {
+            fill: palette[item.color][0],
+            stroke: palette[item.color][1],
+            "stroke-width": 1.5,
+          };
+          if (item.shape === "diamond")
+            svg(root, "polygon", {
+              points: [cx, cy - 9, cx + 9, cy, cx, cy + 9, cx - 9, cy].join(
+                " ",
+              ),
+              ...attrs,
+            });
+          else
+            svg(root, "rect", {
+              x,
+              y: cy - 7,
+              width: 24,
+              height: 14,
+              rx: item.shape === "pill" ? 7 : 2,
+              ...attrs,
+            });
+          lines.forEach(
+            (line, i) =>
+              (svg(root, "text", {
+                x: x + 36,
+                y: cy + 5 + i * 19,
+                fill: "#202840",
+                "font-size": 14,
+                "font-family": "Arial,sans-serif",
+              }).textContent = line),
+          );
+          offset += lines.length * 19 + 9;
+        }
+        return offset + 16;
+      }
+      window.addEventListener("diagram-open", () => requestAnimationFrame(fit));
+      function render() {
+        if (graph) renderLegend();
+
+        if (!graph) return;
+        draw(world);
+        transform();
+        const obj = current();
+        $("props").hidden = linking || (!obj && !selection.size);
+        const anchors = edge
+          ? graph.nodes.filter((n) => n.id === obj?.from || n.id === obj?.to)
+          : selected();
+        const nearBottom = anchors.some(
+          (n) => n.y * scale + ty > canvas.clientHeight / 2,
+        );
+        $("props").style.top = nearBottom ? "8px" : "auto";
+        $("props").style.bottom = nearBottom ? "auto" : "8px";
+        $("styleRow").hidden = !!edge;
+        $("reverse").hidden = !edge;
+        $("label").hidden = !obj;
+        if (obj && document.activeElement !== $("label"))
+          $("label").value = obj.label;
+        if (selection.size) {
+          $("shape").value = selected()[0].shape;
+          for (const b of $("colors").children)
+            b.setAttribute(
+              "aria-pressed",
+              selected().every((n) => n.color === b.dataset.color),
+            );
+        }
+        $("link").setAttribute("aria-pressed", linking);
+        $("undo").disabled = !historyBack.length;
+        $("redo").disabled = !historyNext.length;
+        $("dup").disabled = !selection.size;
+        $("remove").disabled = !selection.size && !edge && !selectedGroup;
+        $("editGroup").hidden = !selectedGroup;
+        $("group").setAttribute("aria-pressed", grouping);
+        canvas.classList.toggle("grouping", grouping);
+        $("hint").textContent = grouping
+          ? "拖曳拉框 · Esc 取消"
+          : selectedGroup
+            ? "拖曳框線移動，右下角縮放"
+            : linking
+              ? selection.size
+                ? "點選終點"
+                : "點選起點"
+              : selection.size
+                ? "Shift 多選 · ⌘C / ⌘V"
+                : "雙擊改字 · 拖曳空白處平移";
+      }
+      $("done").onclick = () => {
+        reset();
+        render();
+        canvas.focus();
+      };
+      $("shape").onchange = (e) =>
+        change(() => selected().forEach((n) => (n.shape = e.target.value)));
+      $("reverse").onclick = () =>
+        change(() => {
+          const e = current();
+          [e.from, e.to] = [e.to, e.from];
+        });
+      for (const id of ["title", "label"]) {
+        let first = true;
+        $(id).onfocus = () => (first = true);
+        $(id).oninput = (e) => {
+          const obj = id === "title" ? graph : current();
+          if (!obj) return;
+          if (first) checkpoint();
+          first = false;
+          obj[id] = e.target.value;
+          commit();
+        };
+        $(id).onkeydown = (e) => {
+          if (
+            !e.isComposing &&
+            (e.key === "Escape" || (e.key === "Enter" && !e.shiftKey))
+          ) {
+            e.preventDefault();
+            $("done").click();
+          }
+        };
+      }
+      function focusLabel() {
+        $("label").focus();
+        $("label").select();
+      }
+      function add(label = "新節點") {
+        const x = (canvas.clientWidth / 2 - tx) / scale,
+          y = (canvas.clientHeight * 0.4 - ty) / scale;
+        const n = { id: uid(), x, y, label, color: "blue", shape: "rect" };
+        const h = geometry(n).h;
+        const occupied = graph.nodes.map(geometry);
+        while (
+          occupied.some(
+            (a) =>
+              Math.abs(a.x - n.x) < (a.w + 176) / 2 + 12 &&
+              Math.abs(a.y - n.y) < (a.h + h) / 2 + 12,
+          )
+        )
+          n.y += h + 20;
+        if ((n.y + h / 2) * scale + ty > canvas.clientHeight - 12) {
+          autoFit = false;
+          ty = canvas.clientHeight * 0.55 - n.y * scale;
+        }
+        reset();
+        selection.add(n.id);
+        change(() => graph.nodes.push(n));
+        focusLabel();
+      }
+      $("add").onclick = () => add();
+      $("link").onclick = () => {
+        grouping = false;
+        selectedGroup = null;
+        if (selection.size !== 1) selection.clear();
+        edge = null;
+        linking = !linking;
+        render();
+      };
+      $("remove").onclick = () =>
+        change(() => {
+          if (selectedGroup) {
+            graph.groups = graph.groups.filter((t) => t.id !== selectedGroup);
+            reset();
+            return;
+          }
+          graph.edges = graph.edges.filter(
+            (e) =>
+              e.id !== edge && !selection.has(e.from) && !selection.has(e.to),
+          );
+          graph.nodes = graph.nodes.filter((n) => !selection.has(n.id));
+          reset();
+        });
+      let pasteOffset = 0;
+      function copy() {
+        return clone({
+          nodes: selected(),
+          edges: graph.edges.filter(
+            (e) => selection.has(e.from) && selection.has(e.to),
+          ),
+        });
+      }
+      function paste(source, offset = 26) {
+        const map = new Map(source.nodes.map((n) => [n.id, uid()]));
+        reset();
+        selection = new Set(map.values());
+        change(() => {
+          for (const n of source.nodes)
+            graph.nodes.push({
+              ...n,
+              id: map.get(n.id),
+              x: n.x + offset,
+              y: n.y + offset,
+            });
+          for (const e of source.edges)
+            graph.edges.push({
+              ...e,
+              id: uid(),
+              from: map.get(e.from),
+              to: map.get(e.to),
+            });
+        });
+      }
+      $("dup").onclick = () => {
+        paste(copy());
+      };
+      const editing = (e) => e.target.matches("input,textarea,select");
+      document.oncopy = (e) => {
+        if (picking() || editing(e) || !selection.size) return;
+        clipboard = copy();
+        pasteOffset = 0;
+        e.preventDefault();
+        e.clipboardData.setData(
+          "text/plain",
+          clipboard.nodes.map((n) => n.label).join("\n"),
+        );
+        e.clipboardData.setData(
+          "application/x-diagram-studio",
+          JSON.stringify(clipboard),
+        );
+      };
+      document.onpaste = (e) => {
+        if (picking() || switching || editing(e) || !graph) return;
+        const plain = e.clipboardData.getData("text/plain");
+        if (
+          clipboard &&
+          e.clipboardData.getData("application/x-diagram-studio") ===
+            JSON.stringify(clipboard)
+        )
+          paste(clipboard, (pasteOffset += 26));
+        else if (plain) add(plain);
+        e.preventDefault();
+      };
+      document.onkeydown = (e) => {
+        if (
+          !graph ||
+          picking() ||
+          switching ||
+          legendDialog.open ||
+          groupDialog.open ||
+          editing(e)
+        )
+          return;
+        if (drag) {
+          if (e.key === "Escape" && drag.kind) {
+            drag = null;
+            reset();
+            render();
+          }
+          return;
+        }
+        const key = e.key.toLowerCase(),
+          cmd = e.metaKey || e.ctrlKey;
+        if (cmd && key === "z") $(e.shiftKey ? "redo" : "undo").click();
+        else if (cmd && key === "d") $("dup").click();
+        else if (cmd && key === "a") {
+          reset();
+          selection = new Set(graph.nodes.map((n) => n.id));
+          render();
+        } else if (key === "escape") $("done").click();
+        else if (key === "delete" || key === "backspace") $("remove").click();
+        else if (
+          key === "enter" &&
+          current() &&
+          !linking &&
+          e.target === canvas
+        )
+          focusLabel();
+        else if (key.startsWith("arrow") && selection.size) {
+          const d = e.shiftKey ? 10 : 1;
+          change(() =>
+            selected().forEach((n) => {
+              n.x += d * ((key === "arrowright") - (key === "arrowleft"));
+              n.y += d * ((key === "arrowdown") - (key === "arrowup"));
+            }),
+          );
+        } else return;
+        e.preventDefault();
+      };
+      let lastClick = {};
+      canvas.onpointerdown = (e) => {
+        if (!graph || e.button !== 0 || drag) return;
+        canvas.focus({ preventScroll: true });
+        const groupHit = e.target.closest("[data-group]");
+        if (grouping || (groupHit && !linking)) {
+          startGroupDrag(e, grouping ? null : groupHit);
+          return;
+        }
+        selectedGroup = null;
+        const node = e.target.closest("[data-node]")?.dataset.node,
+          line = e.target.closest("[data-edge]")?.dataset.edge;
+        if (linking && node) {
+          if (!selection.size) {
+            selection.add(node);
+            render();
+            return;
+          }
+          const from = [...selection][0];
+          if (from !== node)
+            change(() => {
+              reset();
+              edge = uid();
+              graph.edges.push({ id: edge, from, to: node, label: "" });
+            });
+          return;
+        }
+        if (node) {
+          edge = null;
+          if (e.shiftKey) {
+            if (selection.has(node)) selection.delete(node);
+            else selection.add(node);
+          } else if (!selection.has(node)) selection = new Set([node]);
+        } else {
+          reset();
+          edge = line || null;
+        }
+        const key = node || line;
+        const twice =
+          key && lastClick.key === key && Date.now() - lastClick.time < 370;
+        lastClick = { key, time: Date.now() };
+        render();
+        if (twice && current()) {
+          focusLabel();
+          lastClick = {};
+          return;
+        }
+        if (line) return;
+        drag = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          tx,
+          ty,
+          node,
+          starts: selected().map((n) => [n, n.x, n.y]),
+        };
+        canvas.setPointerCapture(e.pointerId);
+      };
+      canvas.onpointermove = (e) => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x,
+          dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+        autoFit = false;
+        if (drag.kind) {
+          moveGroup(dx / scale, dy / scale);
+          return;
+        }
+        if (drag.node) {
+          if (!drag.moved) checkpoint();
+          for (const [n, x, y] of drag.starts) {
+            n.x = x + dx / scale;
+            n.y = y + dy / scale;
+          }
+          draw(world);
+        } else {
+          tx = drag.tx + dx;
+          ty = drag.ty + dy;
+          transform();
+        }
+        drag.moved = true;
+      };
+      canvas.onlostpointercapture =
+        canvas.onpointerup =
+        canvas.onpointercancel =
+          (e) => {
+            if (drag?.id !== e.pointerId) return;
+            if (drag.kind) {
+              finishGroup(e);
+              return;
+            }
+            const changed = drag.moved && drag.node;
+            drag = null;
+            if (changed) commit();
+          };
+      $("png").onclick = async () => {
+        if (!graph?.nodes.length && !graph?.groups?.length) return;
+        const out = canvas.cloneNode(true),
+          root = out.querySelector("#world");
+        draw(root, true);
+        root.removeAttribute("transform");
+        const b = world.getBBox(),
+          w = Math.ceil(b.width + 64),
+          h = Math.ceil(b.height + 64 + printLegend(root, b));
+        const ratio = Math.min(
+          3,
+          8192 / Math.max(w, h),
+          Math.sqrt(25000000 / (w * h)),
+        );
+        out.setAttribute("viewBox", [b.x - 32, b.y - 32, w, h].join(" "));
+        out.setAttribute("width", w);
+        out.setAttribute("height", h);
+        const url = URL.createObjectURL(
+          new Blob([new XMLSerializer().serializeToString(out)], {
+            type: "image/svg+xml",
+          }),
+        );
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          const bitmap = document.createElement("canvas");
+          bitmap.width = Math.ceil(w * ratio);
+          bitmap.height = Math.ceil(h * ratio);
+          const ctx = bitmap.getContext("2d");
+          ctx.fillStyle = "white";
+          ctx.fillRect(0, 0, bitmap.width, bitmap.height);
+          ctx.drawImage(img, 0, 0, bitmap.width, bitmap.height);
+          const blob = await new Promise((resolve) => bitmap.toBlob(resolve));
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = (graph.title || "diagram") + ".png";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        } catch (e) {
+          statusText("PNG 匯出失敗");
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      openPicker();
+      setInterval(read, 4000);
+      document.addEventListener("visibilitychange", read);
+    </script>
+  </body>
+</html>

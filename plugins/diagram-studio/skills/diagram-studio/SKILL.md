@@ -1,11 +1,21 @@
 ---
 name: diagram-studio
-description: Draw cloud architecture, API sequences, procedures, workflows and timelines from notes. Show native Mermaid directly in chat by default. Export Mermaid directly to JPG or JPEG on request. Use ImageGen only for explicit generated artwork.
+description: Draw cloud architecture, API sequences, procedures, workflows and timelines from notes. Preview Mermaid in chat with an embedded Codex sidebar and editable color/shape legends for flowcharts and PNG export. Export Mermaid directly to JPG or JPEG on request. Use ImageGen only for explicit generated artwork.
 ---
 
 # Diagram Studio
 
 Turn supplied text, notes, or document excerpts into a diagram that a reader can understand and revise. Mermaid is the default format. Do not add components, dependencies, dates, owners, or sequence steps that the source does not support. Mark any useful inference as an assumption.
+
+## One workflow per canvas
+
+For node-and-edge diagrams, deliver native Mermaid in chat and open the Diagram Studio thread panel once as the last tool action after the answer is prepared. Let the user choose a workflow before opening its canvas. Never combine several workflows on a single canvas by default. Identify distinct flows and split oversized flows at meaningful stage boundaries. Give each a short descriptive title. Explain handoffs using matching boundary labels. Keep the original order, share a fresh batch ID for this response, and use the source document title or a short topic as document. Reuse the same color/shape meanings across stages. Each workflow owns its own graph, layout and legend. Each workflow appears as a clickable Model Card with the title above a read-only preview. Use distinct workflow names and keep the title short. Only use MCP Apps. Never start a website, supply an editor URL or use a browser. Skip the editor for source-only output, static-only requests, specialized Mermaid syntax (sequence, architecture-beta, gantt, timeline), or unavailable tools. If the user wants those editable, offer an explicit flowchart adaptation. Do not promise identical Mermaid routing.
+
+1. Use the current host thread ID or run printenv CODEX_THREAD_ID. Never guess. Call diagram with chat, action=create, a unique short id and graph={title,document,batch,groups:[{id,label,x,y,width,height,color}],legend:[{label,color,shape}],nodes:[{id,label,x,y,color,shape}],edges:[{id,from,to,label}]}. Preserve every node and directed edge of the preview. Use plain text, newline for breaks, empty string for unlabeled edges, stable ASCII letters/digits/hyphen/underscore IDs. Colors blue, green, amber, violet, cyan, gray or red. Shapes rect, pill or diamond. Place centers in pixels, typically 220 apart horizontally and 110 vertically, leaving room for labels. Prefer one or two columns, avoid overlaps. Use the same topology to author both views.
+   Use optional groups for named background regions when the source describes a logical group or the user asks for one. Each rectangle starts at its top left, with at least 80×56 pixels. Leave space above it for its label. Groups are visual annotations, never nodes or edge endpoints. Preserve existing groups on edits.
+   Define meaningful legend labels in the user's language. Each unique color + shape pair denotes one category, shared by every matching node. Preserve user-defined mappings and match the Mermaid styles. Keep node labels clear without color.
+2. Save each graph with a separate ID, then pass the last saved showDiagram object to show_diagram exactly once for the entire batch. To reopen the current conversation picker without a diagram ID call show_diagram with {}. Use preview_diagram only if the user explicitly wants a click-to-open button. Never print view tokens. If the MCP server is unavailable keep Mermaid and disclose that editing is unavailable. Do not promise host placement or exact timing.
+3. For follow-ups use diagram_list with chat to resolve titles and IDs. Preserve document and batch on targeted edits. Read the latest graph via action=read with chat and id. Preserve manual edits and positions. Use action=update with full graph and latest revision. On conflict read again and reconcile the requested edits. Never blindly overwrite. Regenerate the chat preview from the saved graph and reuse the open editor, which reads the latest revision. Old chat previews are snapshots. PNG export in the editor uses the whole canvas. For explicit direct exports follow the export instructions below.
 
 ## Deliver directly in chat
 

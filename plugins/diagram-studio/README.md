@@ -1,8 +1,14 @@
-# Diagram Studio · 0.5.1
+# Diagram Studio · 0.6.0
 
 [繁體中文](README.zh-TW.md)
 
 Use a plugin-enabled host. Select @Diagram Studio and describe what you want to understand. Mermaid is the default chat format. ImageGen needs the host image tool. Keep secrets out of inputs.
+
+Flowcharts start with a Mermaid preview. After generating all diagrams, the plugin requests its own thread panel. Each Model Card shows a workflow name above its diagram preview. Click a card to enter its canvas. Search by document or title, or browse earlier workflows in this conversation. Switching waits for pending saves. Each workflow has its own canvas, legend and revision. Requires python3 and a Codex host with MCP Apps. The host controls placement. No web server is required. Diagrams are stored per chat in diagram-studio/diagrams.sqlite under your Codex home. Chat previews are snapshots. Specialized sequences, timelines and architecture syntax stay in Mermaid.
+
+Drag nodes, double-click labels, Shift-select and copy/paste with Cmd/Ctrl+C and V. Select a source, click Connect and pick a target. Select edges to rename, reverse or delete. Open Legend to name a color and shape pair. Editing it updates matching nodes. Removing the entry preserves their styling. Click a legend entry to select the group.
+
+Select Group and drag a rectangle, then name it and choose a color. Select the label or outline to edit the group. Drag its border to move it or the lower right handle to resize. Moving or deleting the background annotation leaves the nodes and edges intact. Groups appear in card previews and in exported PNGs with the legend.
 
 [Add the marketplace](../../docs/installation/), then run `codex plugin add diagram-studio@codex-extensions`. Start a new chat.
 
@@ -15,6 +21,8 @@ Use a plugin-enabled host. Select @Diagram Studio and describe what you want to 
 A shopper paid, but the store still says “pending.” Should they try again? These three views trace a fictional order across the storefront, payments and shipping teams.
 
 Choose **@Diagram Studio** and paste any prompt below. Use your own team names, statuses and retry rules. A plain-language description is enough. Ask for a proposed design if you want the assistant to fill gaps and label its assumptions.
+
+To try the picker, select **@Diagram Studio** in a new chat and ask “Draw separate workflows for ordering, paying and shipping, and for requesting a return, inspecting it and issuing a refund.” Expect two cards. Move a node on one canvas and verify the other canvas is unchanged.
 
 ## 1. Where does checkout end and shipping begin?
 
@@ -128,6 +136,7 @@ Run each prompt. Expect a native Mermaid block matching the relationships shown 
 
 ## Changelog
 
+- 0.6.0 — Add workflow cards in the sidebar, independent canvases, background groups, color and shape legends, local persistence and PNG export.
 - 0.5.1 — Add a branching diagram icon for the marketplace and @ menu.
 - 0.5.0 — Export native Mermaid to high-resolution JPG without generative redrawing.
 

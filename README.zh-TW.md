@@ -17,7 +17,7 @@
 | [Ambition](plugins/ambition/README.zh-TW.md) · 0.4.0 | 一次釐清一個問題，檢查假設和可用工具，再整理成可重複使用的提示詞。 | 支援外掛的 Codex | [範例](examples/ambition/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#ambition) |
 | [DeepResearch](plugins/deep-research/README.zh-TW.md) · 2.4.0 | 追查證據、畫出關係圖，比較不同版本的研究結論。 | Python 3.10+，匯出 PDF 另需 Chrome 和 Playwright | [範例](examples/deep-research/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#deepresearch) |
 | [Design Studio](plugins/design-studio/README.zh-TW.md) · 0.8.0 | 研究設計方向、規劃互動與動效，為儀表板選擇圖表。 | 選用工具需 Python 3.9+ | [範例](examples/design-studio/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#design-studio) |
-| [Diagram Studio](plugins/diagram-studio/README.zh-TW.md) · 0.5.1 | 繪製可編輯的 Mermaid 圖，匯出高解析度 JPG。 | 支援外掛的 Codex | [範例](examples/diagram-studio/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#diagram-studio) |
+| [Diagram Studio](plugins/diagram-studio/README.zh-TW.md) · 0.6.0 | 在聊天預覽 Mermaid，點開畫布編輯流程圖，匯出 PNG 或 JPG。 | 支援 MCP Apps 的 Codex 桌面版、Python 3 | [範例](examples/diagram-studio/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#diagram-studio) |
 | [ImageGen Studio](plugins/imagegen-studio/README.zh-TW.md) · 0.1.0 | 探索造型、修改參考圖，製作 Blender 建模用的三視圖。 | 內建圖片生成工具 | [範例](examples/imagegen-studio/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#imagegen-studio) |
 | [Task Progress](plugins/task-progress/README.zh-TW.md) · 0.7.2 | 在 Codex 側欄追蹤進度和檢查結果，無須另開本機 HTTP 服務。 | macOS、Codex 桌面版和 Python 3.10+ | [範例](examples/task-progress/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#task-progress) |
 | [Video Scripts](plugins/video-scripts/README.zh-TW.md) · 1.4.0 | 從企劃、旁白和分鏡一路規劃到教學影片或劇情短片。 | 選用工具需 Python 3.10+ | [範例](examples/video-scripts/runs.zh-TW.md) · [流程](docs/workflows.zh-TW.md#video-scripts) |

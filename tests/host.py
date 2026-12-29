@@ -57,6 +57,42 @@ with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE,
                 raise RuntimeError(tool)
             return reply
 
+        def diagram(i, name, **arguments):
+            reply = call("mcpServer/tool/call", dict(threadId=thread, server="diagram_studio",
+                         tool=name, arguments=arguments), i)
+            if reply.get("isError"):
+                raise RuntimeError(reply["content"])
+            return reply
+
+        if not any(s["name"] == "diagram_studio" for s in servers):
+            raise RuntimeError("Diagram Studio MCP server not discovered")
+        studio = next(s["tools"] for s in servers if s["name"] == "diagram_studio")
+        if not {"diagram", "diagram_list", "preview_diagram", "show_diagram", "diagram_save", "diagram_read"} <= set(studio):
+            raise RuntimeError("Missing Diagram Studio tools")
+        sample = dict(title="Example", nodes=[dict(id="a", label="A", color="green",
+                      shape="pill", x=10, y=10)], edges=[],
+                      legend=[dict(label="Process", color="green", shape="pill")])
+        initial = diagram(81, "diagram", chat=thread, action="create", id="qa", graph=sample)
+        handle = json.loads(initial["content"][0]["text"])["showDiagram"]
+        for i, name in enumerate(("preview_diagram", "show_diagram"), 82):
+            if diagram(i, name, **handle)["structuredContent"]["graph"] != sample:
+                raise RuntimeError("Wrong diagram")
+        sample["nodes"][0]["x"] = 150
+        diagram(84, "diagram_save", graph=sample, revision=1, **handle)
+        latest = diagram(85, "diagram", chat=thread, action="read", id="qa")
+        if json.loads(latest["content"][0]["text"])["graph"] != sample:
+            raise RuntimeError("Diagram edit lost")
+        diagram(86, "diagram", chat=thread, action="create", id="part-b",
+                graph=dict(sample, title="B", batch="new", document="Spec"))
+        diagram(87, "diagram", chat=thread, action="create", id="part-c",
+                graph=dict(sample, title="C", batch="new", document="Spec"))
+        entry = diagram(88, "show_diagram")
+        index = diagram(89, "diagram_list", **entry["_meta"])["structuredContent"]
+        if index["source"] != "part-c" or [t["title"] for t in index["items"] if t["batch"]=="new"] != ["B", "C"]:
+            raise RuntimeError("Wrong thread entry or batch")
+        print("PASS diagram_thread_picker (no input, current batch, isolated canvases)")
+        print("PASS diagram_host_roundtrip (create, preview, show, save, read with legend)")
+
         def track(i, action, **payload):
             result = invoke(i, "progress", chat=thread, action=action, payload=payload)
             data = json.loads(result["content"][0]["text"])

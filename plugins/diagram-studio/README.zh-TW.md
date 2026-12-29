@@ -1,8 +1,14 @@
-# Diagram Studio · 0.5.1
+# Diagram Studio · 0.6.0
 
 [English](README.md)
 
 請在支援外掛的環境中選取 **@Diagram Studio**，說明想了解的問題。對話預設使用 Mermaid。若要使用 ImageGen，需要平台提供影像工具。請勿輸入機密資訊。
+
+流程圖預設在聊天中顯示 Mermaid。產圖完成後，外掛會要求開啟 Diagram Studio 分頁。每個流程都有一張 Model Card，上方是圖名，下方顯示實際縮圖。點卡片才進入該流程的獨立畫布。可依文件或流程名稱搜尋，在「本對話全部」找回舊圖。「切換流程」會等候儲存完成。每張圖各自保留節點、連線、圖例及版本。支援 MCP Apps 的 Codex 可顯示內嵌畫布，位置由主機決定。需要 python3，無須啟動網站。圖依對話儲存在 Codex 設定目錄的 diagram-studio/diagrams.sqlite。聊天中的圖是快照。特殊時序圖、時間軸與架構圖保留 Mermaid。
+
+拖曳移動節點，雙擊改字，Shift 多選，⌘/Ctrl+C 和 V 複製貼上。選起點、按連線、再選終點。點連線可改字、反向或刪除。選取節點後開啟「圖例」，為顏色和形狀的組合命名。修改分類會同步更新同類節點，刪除分類保留節點樣式。點圖例可選取整組。
+
+選「群組」，拖曳拉出背景框，輸入名稱並選顏色。點框線或名稱選取群組，拖曳框線移動、拖右下角調整大小，按「編輯群組」改名。群組是背景標記，移動或刪除框線會保留原有節點和連線。卡片縮圖及 PNG 會顯示分組，PNG 也會包含圖例。
 
 先[加入市集](../../docs/installation/README.zh-TW.md)，再執行 `codex plugin add diagram-studio@codex-extensions`，然後開啟新對話。
 
@@ -19,6 +25,8 @@
 從英文 Mermaid 原始碼直接匯出的 JPG 圖檔 · [系統架構](../../examples/diagram-studio/jpg/cloud.jpg) · [API 循序圖](../../examples/diagram-studio/jpg/api.jpg) · [出貨復原流程](../../examples/diagram-studio/jpg/workflow.jpg)
 
 同一筆訂單也有[三張 ImageGen 教學插圖](../../examples/diagram-studio/imagegen/README.zh-TW.md)，可供培訓使用。
+
+試用時，在新對話選取 **@Diagram Studio**，輸入「分別畫出下單、付款、出貨，以及申請退貨、驗收、退款兩個流程」。確認出現兩張卡片，在其中一張圖移動節點，再切換到另一張確認排版保持不變。
 
 ## 1. 結帳在哪裡結束？出貨從哪裡開始？
 
@@ -138,6 +146,7 @@ flowchart TD
 
 ## 更新紀錄
 
+- 0.6.0 — 新增內嵌側欄、流程卡片、獨立畫布、背景群組、顏色與形狀圖例、本機儲存和 PNG 匯出。
 - 0.5.1 — 在市集和 `@` 選單加入分支圖示。
 - 0.5.0 — 將原生 Mermaid 直接匯出成高解析度 JPG，無須透過生成式工具重繪。
 - 0.4.0 — 對話支援原生 Mermaid，可明確要求直接顯示 ImageGen 插圖，並新增三個結帳範例。
