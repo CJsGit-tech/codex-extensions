@@ -1,17 +1,18 @@
 ---
 name: design-studio
-description: Research visual directions, wireframe and prototype interfaces, refine components, interactions and motion, review UX, choose charts for BI dashboards and sync implemented design changes.
+description: Use narrative (設計敘事、文字初稿) for a standalone Markdown design brief per screen. Research visual directions, wireframe and prototype interfaces, refine components, interactions and motion, review UX, choose charts for BI dashboards and sync implemented design changes.
 ---
 
 # Design Studio
 
 ## From research to wireframe
 
-For design work, start with the user's task, context, tastes and dislikes. Ask only about gaps that would change the design.
+Understand the user's task, context and preferences. Ask only consequential questions.
 
 1. **Research first.** Launch a research subagent (`model: gpt-6.3-astra`, `reasoning_effort: high`). Give it the brief, constraints and approval stage. Have it [study live sites and components](CREATIVE.md) online. For BI, [compare reports by question and data structure](VISUALIZATION.md). Wait for findings. If unavailable, disclose the limitation and research directly.
 2. **Synthesize.** Connect the findings to the brief. Borrow useful principles. Rethink weak references.
-3. **Wireframe.** Sketch hierarchy and key actions before styling.
+3. **00 Design Narrative.** For every screen, [save and link the Markdown narrative](NARRATIVE.md) before drawing. Stop here for `narrative`. Otherwise confirm new concepts.
+4. **Wireframe.** Sketch hierarchy and actions. Pair frames with 00 by stable page ID, cross-link and reconcile edits.
 
 ## Design behavior by default
 
@@ -26,7 +27,7 @@ For each key action, even when unasked, choose an [interaction pattern](INTERACT
 
 ## Mandatory style sign-off
 
-For a design package or new visual direction, present only [01 Creative Directions](DELIVERABLES.md). Ask the user to choose and stop. Until explicit style approval, do not draft, delegate or generate 02–04 or implement the direction. Reuse approval for unchanged scope and style. Reopen 01 if the style changes.
+For proposals, after 00 present [01 Creative Directions](DELIVERABLES.md). Ask the user to choose and stop. Until explicit style approval, do not draft, delegate or generate 02–04 or implement the direction. Reuse approval for unchanged scope and style. Reopen 01 if the style changes.
 
 ## Delivery
 

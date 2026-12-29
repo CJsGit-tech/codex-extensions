@@ -12,6 +12,18 @@
 
 **研究**　[National Rail](https://www.nationalrail.co.uk/live-trains/departures/london-kings-cross/) 讓乘客查看車站所有發車班次，也能依目的地篩選。[Transit](https://help.transitapp.com/article/103-save-your-favorite-transit-lines) 則把釘選的路線排在附近路線清單的最前面。這兩個做法分別對應到乘客打開畫面時可能最想看到的資訊。
 
+**00 設計敘事初稿 · P01 · 發車看板**
+
+只想看敘事時，可輸入 `@Design Studio narrative` 並附上前面的需求。以下示範 `design/00-design-narrative.md` 中的一頁，線框圖待製作。
+
+> **視覺方向**　發車時間採用粗體等寬數字。月台異動時用醒目的色塊加上「月台變更」文字，在灰階畫面也能辨認。
+>
+> **版面構想**　車站名稱和目的地篩選放在班次清單上方。月台號碼靠右對齊，方便乘客邊走邊比對。
+>
+> **互動方式**　點選班次展開沿途停靠站，收合後保留原本的清單位置。換月台時，在新號碼旁保留原號碼。
+
+以下示範完整提案在使用者確認 P01 後的下一步。對應的線框圖會沿用 P01 編號，並連回這段敘事。
+
 **01 設計方向（Creative Directions）**　以下時間與月台僅供示範。
 
 | A · 我的班次 | B · 車站看板 |

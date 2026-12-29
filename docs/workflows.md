@@ -61,11 +61,14 @@ For example, a higher return count can hide a lower return rate. Checking shipme
 
 ```mermaid
 flowchart TD
-    A["Share the task and your preferences"]:::user --> B["Study live examples and sketch the hierarchy"]
-    B --> C{"Style approved for this scope?"}:::choice
-    C -->|No| D["Show 01 Creative Directions only"]
-    D --> E["Choose a direction or request revisions"]:::user
-    E --> C
+    A["Share the task and your preferences"]:::user --> B["Research live examples"]
+    B --> N["Save 00 Design Narrative as Markdown"]
+    N --> P{"Narrative confirmed?"}:::choice
+    P -->|Revise| N
+    P -->|Yes| W["Link wireframes to 00 by page ID"]
+    W --> D["Present 01 Creative Directions"]
+    D --> C{"Style approved?"}:::choice
+    C -->|Revise| D
     C -->|Yes| F["Develop the flow, storyboard and design system"]
     F --> G(["Reviewed design package"])
     classDef default fill:#e6f6ec,stroke:#246342,color:#123b28
@@ -75,7 +78,7 @@ flowchart TD
 
 _Blue marks user input, gray marks decisions and green marks work or results._
 
-An explicit choice unlocks documents 02–04. A change in style reopens 01. Building the product requires separate authorization. Review and Verify stay read-only.
+Use `@Design Studio narrative` to stop at 00. In a full proposal, confirming 00 allows wireframing. An explicit style choice in 01 unlocks documents 02–04. A change in style reopens 01. Building the product requires separate authorization. Review and Verify stay read-only.
 
 [Try Design Studio](../plugins/design-studio/) · [Execution rules](../plugins/design-studio/skills/design-studio/SKILL.md)
 

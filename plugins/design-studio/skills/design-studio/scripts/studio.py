@@ -9,13 +9,17 @@ import tempfile
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 SKIP = {'.git', '.venv', 'node_modules', 'dist', 'build', 'vendor', 'coverage',
         'Pods', 'DerivedData', '__pycache__', 'target', 'out'}
 DOCS = {'.md', '.mdx', '.rst', '.txt', '.html', '.htm', '.adoc'}
 UI = {'.jsx', '.tsx', '.vue', '.svelte', '.css', '.scss', '.swift', '.dart',
       '.html', '.htm', '.astro', '.xib', '.storyboard', '.less', '.sass'}
+NARRATIVE_PATH = 'design/00-design-narrative.md'
 ROLES = {
+    'narrative': r'narrative|設計敘事|文字初稿',
+    'wireframe': r'wire[-_ ]?frame|線框',
     'system': r'design[-_ ]?system|style[-_ ]?guide|brand|components?|storybook|\.stories\.|設計系統|設計規範|樣式|元件|設計手冊',
     'tokens': r'tokens?|theme|palette|色票|色彩',
     'flow': r'flow|journey|流程|旅程',
@@ -61,6 +65,13 @@ BOUNDARY = re.compile(
 def stages(brief, existing=True):
     """Ordered suggestions, never permission to edit. Ignore context-only fragments."""
     b = brief.casefold().strip()
+    # A direct command takes the rest of the brief as subject matter.
+    if re.match(r'^(?:@?design[- ]studio[ +:：]*)?(?:mode\s*[:：]\s*)?'
+                r'(?:narrative(?![a-z0-9_-])|(?:設計敘事|文字初稿))', b):
+        subject = re.sub(r'先?不要實作|不要改程式|不改程式|do not implement|don.t implement', '', b)
+        if READ_ONLY.search(subject):
+            return ['Verify' if VERIFY.search(b) else 'Review']
+        return ['Narrative']
     b = re.sub(r'(?:先)?不要(?:修改|改動|改|動)(?:原本的?|既有的?)?(?:色調|配色|顏色|字型|品牌|資料庫|資料|功能|導覽)', '', b)
     b = re.sub(r'(?:不要|不用|無需|不需|do not |don.t |no )(?:重新設計|大改|改版|redesign)', '', b)
     read_only = READ_ONLY.search(b) or re.match(r'^(?:mode\s*[:：]\s*)?review\s*[:：]', b)
@@ -100,6 +111,8 @@ def stages(brief, existing=True):
 def route(brief, existing):
     """Prefer the first product change, then an exploratory brief."""
     steps = stages(brief, existing)
+    if steps == ['Narrative']:
+        return 'Narrative'
     return next((s for s in steps if s in EDITS), 'Explore' if steps[0] == 'Explore' else 'Review')
 
 
@@ -138,10 +151,18 @@ def discover(root, brief):
                 assets.append(rel)
     existing = bool(code or docs or assets)
     # A brief alone cannot establish user approval. Do not infer it from keywords.
-    return dict(style_signoff=dict(scope="package_or_new_visual_direction",
+    mode = route(brief, existing)
+    narratives = [d['path'] for d in docs if 'narrative' in d['roles']
+                  and not d['archived'] and d['path'].lower().endswith('.md')]
+    narrative_path = (narratives[0] if len(narratives) == 1 else
+                      None if narratives else NARRATIVE_PATH)
+    return dict(narrative=dict(path=narrative_path, standalone=mode == 'Narrative',
+                required_for='screen_design_or_wireframe', before='wireframe',
+                stop_for='end' if mode == 'Narrative' else 'concept_confirmation'),
+                style_signoff=dict(scope="package_or_new_visual_direction",
                 before_approval=["01"], stop_for="explicit_user_style_choice",
                 after_approval_if_requested=["02", "03", "04"]),
-                root=str(root), recommendation=route(brief, existing), stages=stages(brief, existing),
+                root=str(root), recommendation=mode, stages=stages(brief, existing),
                 candidates=docs, ui_count=len(code), ui_examples=code[:35],
                 asset_count=len(assets), asset_examples=assets[:35], warnings=warnings)
 
@@ -219,7 +240,7 @@ def add_decisions(root, plan, changes):
 def sync(root, plan, apply=False):
     """Apply explicit text edits only. Validate every target before writing any."""
     if plan['mode'] not in EDITS:
-        raise ValueError('Explore, Review and Verify are read-only for product sync')
+        raise ValueError('Explore, Narrative, Review and Verify are read-only for product sync')
     tracked = 'decisions' in plan or 'history' in plan
     if tracked and not ('decisions' in plan and 'history' in plan):
         raise ValueError('Missing history or decisions')
@@ -256,23 +277,100 @@ def sync(root, plan, apply=False):
     if tracked:
         add_decisions(root, plan, changes)
     if apply:
-        for path,(original,updated) in changes.items():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-                temp = Path(tmp.name)
-            try:
-                temp.write_bytes(updated.encode('utf-8'))
-                destination(root, str(path.relative_to(root)))
-                if original is None:
-                    os.link(temp, path)
-                else:
-                    if path.read_bytes() != original:
-                        raise ValueError('Document changed during sync')
-                    temp.chmod(stat.S_IMODE(path.stat().st_mode))
-                    os.replace(temp, path)
-            finally:
-                temp.unlink(missing_ok=True)
+        apply_changes(root, changes)
     return {'applied':apply, 'decisions':[entry['id'] for entry in plan.get('decisions', [])], 'paths':[str(p.relative_to(root)) for p in changes]}
+
+
+def apply_changes(root, changes):
+    for path,(original,updated) in changes.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+            temp = Path(tmp.name)
+        try:
+            temp.write_bytes(updated.encode('utf-8'))
+            destination(root, str(path.relative_to(root)))
+            if original is None:
+                os.link(temp, path)
+            else:
+                if path.read_bytes() != original:
+                    raise ValueError('Document changed during sync')
+                temp.chmod(stat.S_IMODE(path.stat().st_mode))
+                os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def narrative(root, plan, apply=False):
+    """Create 00 or fill pending wireframe references without rewriting user prose."""
+    root = root.resolve(strict=True)
+    if not isinstance(plan, dict) or ('pages' in plan) == ('links' in plan):
+        raise ValueError('Provide either pages or links')
+    target = destination(root, plan.get('path', NARRATIVE_PATH))
+    if target.suffix.lower() != '.md':
+        raise ValueError('Narrative must be Markdown')
+    original = target.read_bytes() if target.exists() else None
+    pending = ('待製作', 'Pending')
+
+    backlinks = {}
+
+    def frame_link(key, rel):
+        if not isinstance(rel, str) or not rel.strip():
+            raise ValueError('Expected wireframe path')
+        frame = root / rel
+        if Path(rel).is_absolute() or '..' in Path(rel).parts or not frame.is_file() or (
+                root not in frame.resolve().parents or frame.resolve() == target):
+            raise ValueError('Invalid wireframe path: ' + rel)
+        href = quote(os.path.relpath(target, frame.parent)) + '#' + key.lower()
+        backlinks[key] = f'[{key} · 00 Design Narrative]({href})'
+        return '[Wireframe](' + quote(os.path.relpath(frame, target.parent)) + ')'
+
+    def marker(key):
+        if not re.fullmatch(r'P[0-9]{2,}', key):
+            raise ValueError('Use page IDs like P01')
+        return '<!-- wireframe ' + key + ' --> '
+
+    if 'links' in plan:
+        links = plan['links']
+        if original is None or not isinstance(links, dict) or not links:
+            raise ValueError('Provide a saved narrative and nonempty links')
+        text = original.decode('utf-8')
+        for key, rel in links.items():
+            prefix = marker(key)
+            linked = prefix + frame_link(key, rel)
+            rows = [line for line in text.splitlines() if line.startswith(prefix)]
+            if rows == [linked]:
+                continue
+            if len(rows) != 1 or rows[0] not in [prefix + 'Wireframe · ' + t for t in pending]:
+                raise ValueError('Missing, ambiguous or changed wireframe for ' + key)
+            if text.count(rows[0]) != 1 or text.count(f'<a id="{key.lower()}"></a>') != 1:
+                raise ValueError('Check the page anchor for ' + key)
+            text = text.replace(rows[0], linked, 1)
+    else:
+        pages = plan['pages']
+        if not isinstance(pages, list) or not pages:
+            raise ValueError('Provide at least one page')
+        en = plan.get('language', 'zh-TW') == 'en'
+        pending_label = pending[1] if en else pending[0]
+        labels = (('Visual direction', 'Layout composition', 'Interaction design') if en
+                  else ('視覺方向', '版面構想', '互動方式'))
+        parts = ['# 00 Design Narrative']
+        seen = set()
+        for page in pages:
+            key = field(page, 'id')
+            if key in seen:
+                raise ValueError('Duplicate page ID: ' + key)
+            seen.add(key)
+            ref = frame_link(key, page['wireframe']) if 'wireframe' in page else 'Wireframe · ' + pending_label
+            parts.extend([f'<a id="{key.lower()}"></a>', f"## {key} · {field(page, 'title')}", marker(key) + ref])
+            for label, name in zip(labels, ('visual', 'layout', 'interaction')):
+                parts.extend(['### ' + label, field(page, name)])
+        text = '\n\n'.join(parts) + '\n'
+        if original is not None and original != text.encode('utf-8'):
+            raise ValueError('Edit the saved narrative in place to preserve existing work')
+    changed = original != text.encode('utf-8')
+    if apply and changed:
+        apply_changes(root, {target: (original, text)})
+    return dict(applied=apply, changed=changed, path=target.relative_to(root).as_posix(), markdown=text, backlinks=backlinks)
 
 
 def main():
@@ -281,15 +379,20 @@ def main():
     scan = sub.add_parser('inspect')
     scan.add_argument('root', type=Path)
     scan.add_argument('--brief',required=True)
-    write = sub.add_parser('sync')
-    write.add_argument('root', type=Path)
-    write.add_argument('--apply',action='store_true')
+    for command in ('sync', 'narrative'):
+        write = sub.add_parser(command)
+        write.add_argument('root', type=Path)
+        write.add_argument('--apply', action='store_true')
     opts = cli.parse_args()
     root = opts.root.resolve(strict=True)
     if not root.is_dir():
         cli.error('Expected a project directory')
     try:
-        data = discover(root, opts.brief) if opts.command=='inspect' else sync(root,json.load(sys.stdin),opts.apply)
+        if opts.command == 'inspect':
+            data = discover(root, opts.brief)
+        else:
+            writer = narrative if opts.command == 'narrative' else sync
+            data = writer(root, json.load(sys.stdin), opts.apply)
     except (ValueError, KeyError, OSError, TypeError) as error:
         cli.error(str(error))
     print(json.dumps(data,ensure_ascii=False,indent=2))

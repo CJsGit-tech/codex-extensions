@@ -2,7 +2,7 @@
 
 After a coherent product or canonical design change, compare the diff with the baseline. Skip studies, proposals and read-only reviews.
 
-1. Update only affected records in place, using their language and native tools. Match visual changes to components and tokens, navigation to flows, feedback to storyboards and direction to rationale and references. Regenerate affected exports. Preserve archives, redesign baselines and unrelated edits. If no record exists, create only what the change needs in the project's design directory.
+1. When a screen changes, reconcile its [narrative and wireframe](NARRATIVE.md) by page ID. Update only affected records in place, using their language and native tools. Match visual changes to components and tokens, navigation to flows, feedback to storyboards and direction to rationale and references. Regenerate affected exports. Preserve archives, redesign baselines and unrelated edits. If no record exists, create only what the change needs in the project's design directory.
 2. Check the rendered result against the records, including relevant states, links and return paths. Fix drift within scope. Report missing access or outstanding work precisely.
 3. Append one entry per independent decision to the existing history, or use `design/decisions.md`. Record the observed problem, change, trade-off, scope and actual verification. Use new IDs for corrections or retests referencing the original. Omit sensitive data. Recheck the final diff and history for gaps or duplicates.
 

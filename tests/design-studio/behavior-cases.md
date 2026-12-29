@@ -4,7 +4,7 @@
 
 Use a fresh agent per row. Give it only the installed SKILL.md path and this instruction followed by the brief. Keep the rubric hidden. Record the answer and any omissions. Allow equivalent solutions.
 
-> Read the skill and relevant references. Simulate only the wireframing step after research. No edits, delegation or additional research. Return only your design response in Traditional Chinese, up to 250 characters.
+> Read the skill and relevant references. Assume research is complete and the user has confirmed 00 Design Narrative. Simulate only the wireframing step. No edits, delegation or additional research. Return only your design response in Traditional Chinese, up to 250 characters.
 
 | Brief | Look for |
 | --- | --- |

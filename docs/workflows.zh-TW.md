@@ -59,12 +59,15 @@ _藍色代表使用者輸入，灰色代表判斷，綠色代表處理步驟或�
 
 ```mermaid
 flowchart TD
-    A["說明任務與偏好"]:::user --> B["研究實際案例並畫出資訊層級"]
-    B --> C{"已核准這次的設計風格嗎？"}:::choice
-    C -->|否| D["只展示 01 創意方向"]
-    D --> E["選定方向或要求修改"]:::user
-    E --> C
-    C -->|是| F["製作流程、體驗分鏡與設計系統"]
+    A["說明任務與偏好"]:::user --> B["研究實際案例"]
+    B --> N["將 00 設計敘事寫入 Markdown"]
+    N --> P{"確認敘事構想了嗎？"}:::choice
+    P -->|修改| N
+    P -->|確認| W["依頁面編號連結線框圖與敘事"]
+    W --> D["展示 01 創意方向"]
+    D --> C{"選定風格了嗎？"}:::choice
+    C -->|修改| D
+    C -->|選定| F["製作流程、體驗分鏡與設計系統"]
     F --> G(["審閱過的設計提案"])
     classDef default fill:#e6f6ec,stroke:#246342,color:#123b28
     classDef user fill:#e6f1ff,stroke:#225796,color:#12345b
@@ -73,7 +76,7 @@ flowchart TD
 
 _藍色代表使用者輸入，灰色代表判斷，綠色代表處理步驟或結果。_
 
-明確選定風格後，才會繼續製作第 02 至 04 份文件。若更換風格，會回到第 01 份。實作產品需另外授權，Review 與 Verify 只讀取資料。
+單獨使用 `@Design Studio narrative` 只產出 00。完整提案先確認 00 的構想，再繪製線框圖。明確選定 01 的風格後，才會繼續製作 02 至 04。若更換風格，會回到第 01 份。實作產品需另外授權，Review 與 Verify 只讀取資料。
 
 [試用 Design Studio](../examples/design-studio/runs.zh-TW.md) · [執行規則](../plugins/design-studio/skills/design-studio/SKILL.md)
 

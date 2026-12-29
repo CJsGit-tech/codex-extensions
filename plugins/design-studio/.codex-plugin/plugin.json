@@ -1,11 +1,11 @@
 {
   "name":"design-studio",
-  "version":"0.8.0",
-  "description":"Research visual directions, prototype interfaces, design interactions and motion and choose charts for BI dashboards.",
+  "version":"0.9.0",
+  "description":"Write a page-by-page Markdown design narrative, link wireframes, explore visual directions, prototype interactions and review dashboards.",
   "skills":"./skills/",
-  "interface":{"displayName":"Design Studio","shortDescription":"Explore ideas, prototype and shape product experiences","category":"Productivity",
+  "interface":{"displayName":"Design Studio","shortDescription":"Write design narratives, link wireframes and prototype","category":"Productivity",
     "brandColor":"#F75655",
     "composerIcon":"./assets/design-studio.svg",
     "logo":"./assets/design-studio.svg",
-    "defaultPrompt":["Explore creative directions for my product and show me what feels most promising."]}
+    "defaultPrompt":["narrative","Explore creative directions for my product and show me what feels most promising."]}
 }

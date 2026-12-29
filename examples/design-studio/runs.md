@@ -14,6 +14,18 @@ Compare two text-only design directions for a mobile departure board for daily c
 
 **Research.** [National Rail](https://www.nationalrail.co.uk/live-trains/departures/london-kings-cross/) lets riders check every departure from a station or narrow the list by destination. [Transit](https://help.transitapp.com/article/103-save-your-favorite-transit-lines) moves pinned lines to the top of nearby options. These suggest two different things a rider could see first.
 
+**00 Design Narrative · P01 · Departure board**
+
+To try this step alone, enter `@Design Studio narrative` with the brief above. This example illustrates one page of `design/00-design-narrative.md` while its wireframe is pending.
+
+> **Visual direction** — Set departure times in bold, evenly spaced numerals. Use a colored “Platform changed” label so the change is clear even in grayscale.
+>
+> **Layout composition** — Place the station and destination filter above the departures. Align platform numbers on the right so riders can compare them while walking.
+>
+> **Interaction design** — Tap a departure to reveal intermediate stops. Collapse it to return to the same row. A platform change keeps the old number visible beside the new one.
+
+The comparison below shows the next step for a full proposal, once the user confirms P01. The wireframe uses the same ID and links back to P01.
+
 **01 Creative Directions** · Illustrative times and platforms
 
 | A · My train | B · Station board |

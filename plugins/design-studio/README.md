@@ -1,4 +1,4 @@
-# Design Studio · 0.8.0
+# Design Studio · 0.9.0
 
 [繁體中文](README.zh-TW.md)
 
@@ -18,13 +18,19 @@ codex plugin add design-studio@codex-extensions
 
 Start a new chat and select **Design Studio** with @. To uninstall, run `codex plugin remove design-studio@codex-extensions`.
 
-## Try a design proposal
+## Write a narrative on its own
 
-> 為海邊的寵物 App 做完整四份設計提案。
+> @Design Studio narrative — Describe the beach map and dog profile for a pet travel app.
 
-Design Studio asks GPT-6.3 Astra at high reasoning effort to research real sites and components first. It relates the findings to your brief before sketching wireframes or making previews. The host handles browsing and delegation. The optional local inspector below only reads project files.
+This request produces only [00 Design Narrative](skills/design-studio/NARRATIVE.md). Design Studio saves an editable Markdown file at `design/00-design-narrative.md` or updates the project's existing narrative. Each screen has a stable ID such as `P01` and three short paragraphs covering **visual direction**, **layout composition** and **interaction design**. Screens without wireframes are marked pending.
 
-Expect **01 Creative Directions** only, normally three visual proposals with trade-offs and a recommendation. Try “我喜歡 C” to express interest, or ask to preview a blend. The agent should wait for a clear choice. Reply “就用 C” to continue with **02 User Flow**, **03 Experience Storyboard** and **04 Design System**. Building the app requires separate authorization.
+## Continue to a full proposal
+
+> Create a full design proposal for the pet travel app.
+
+1. Design Studio asks GPT-6.3 Astra at high reasoning effort to research live examples. It shares the required **00** file for your confirmation before drawing wireframes.
+2. Once you confirm the narrative, Design Studio uses the same page IDs in the wireframes and links each screen back to its narrative. When either changes, it checks the affected pair. For a full proposal, **01 Creative Directions** normally offers three visual options, trade-offs and a recommendation.
+3. Choose a style explicitly, for example “Use C.” Confirming **00** leaves this choice open. Only after your choice can the proposal continue to **02 User Flow**, **03 Experience Storyboard** and **04 Design System**. Building the app requires separate authorization.
 
 For a focused review, try “檢查篩選選單展開前後的對齊、留白和選取狀態，先不要修改。” For BI, try “比較各店營收排名和成長貢獻，應該怎麼選圖？” Review and Verify are read-only. For approved product edits the agent can update affected design documentation and decision history. Keep experimental drafts separate.
 
@@ -35,9 +41,11 @@ python3 -B -m unittest discover -s tests/design-studio
 python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect plugins/design-studio --brief '找一些海岸生活的靈感'
 ```
 
-Expect passing tests, Explore as the suggested stage and only 01 before approval. The helper reads the selected directory and reports local paths. Use non-sensitive briefs. The sync writer requires an explicit plan and --apply to write. Review plans and targets first. Stage suggestions are heuristic. Style approval is an agent instruction, with no file lock or background service.
+Expect passing tests and Explore as the suggested stage. The helper reads the selected directory and reports local paths. Use non-sensitive briefs. The sync writer requires an explicit plan and --apply to write. Review plans and targets first. Stage suggestions are heuristic. The agent follows the approval steps without a file lock or background service.
 
 ## Release and terms
+
+0.9.0 adds `@Design Studio narrative` and makes the Markdown narrative the first deliverable for screen design.
 
 0.8.0 considers [interaction patterns](skills/design-studio/INTERACTION.md) and [motion](skills/design-studio/MOTION.md) for key actions even when the brief omits them. Try “Design a watchlist for my phone.” Look for a clear result, a recovery path and transitions that suit the task.
 

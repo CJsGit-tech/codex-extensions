@@ -1,4 +1,4 @@
-# Design Studio · 0.8.0
+# Design Studio · 0.9.0
 
 [English](README.md)
 
@@ -18,13 +18,19 @@ codex plugin add design-studio@codex-extensions
 
 開啟新對話，輸入 `@` 並選取 **Design Studio**。若要移除，請執行 `codex plugin remove design-studio@codex-extensions`。
 
-## 試做設計提案
+## 單獨產出設計敘事
 
-> 為海邊的寵物 App 做完整四份設計提案。
+> @Design Studio narrative 請描述寵物旅行 App 的海灘地圖與狗狗資料頁。
 
-Design Studio 會先請 GPT-6.3 Astra 以高推理強度研究真實網站和元件，再對照你的需求整理發現，接著才畫線框圖或製作預覽。瀏覽與工作分派由執行外掛的程式負責。下方選用的本機檢查工具只會讀取專案檔案。
+這個指令只產出 [00 設計敘事初稿（Design Narrative）](skills/design-studio/NARRATIVE.md)。Design Studio 會寫入可編輯的 `design/00-design-narrative.md`，若專案已有敘事檔則沿用原路徑。每頁都有固定編號（例如 `P01`），分三段描述**視覺方向**、**版面構想**與**互動方式**。尚無線框圖的頁面會標記為「待製作」。
 
-第一輪只會提供 **01 創意方向（Creative Directions）**，通常包含三個視覺提案、各自的取捨與建議。可以說「我喜歡 C」，或要求先看混搭預覽。代理應等你明確選定。回覆「就用 C」後才繼續製作 **02 使用者流程（User Flow）**、**03 體驗分鏡（Experience Storyboard）** 與 **04 設計系統（Design System）**。實際開發 App 需另行授權。
+## 接續完整設計提案
+
+> 請為寵物旅行 App 製作完整設計提案。
+
+1. Design Studio 會先請 GPT-6.3 Astra 以高推理強度研究實際案例，接著交付必備的 **00** 敘事檔，讓你在線框繪製前確認構想。
+2. 確認後，線框圖沿用相同頁面編號，並與敘事互相連結。任一方變動時，會核對受影響的頁面。完整提案的 **01 創意方向（Creative Directions）** 通常提供三個視覺方案、取捨與建議。
+3. 確認 **00** 後，仍需另行選定 **01** 的風格。明確回覆「就用 C」後，才繼續製作 **02 使用者流程**、**03 體驗分鏡**與 **04 設計系統**。實際開發 App 需另外授權。
 
 想聚焦審查某個元件，可以說「檢查篩選選單展開前後的對齊、留白和選取狀態，先不要修改。」商業智慧（BI）分析可問「比較各店營收排名和成長貢獻，應該怎麼選圖？」審查（Review）與驗證（Verify）只讀取資料。產品修改經核准後，代理可更新相關設計文件與決策紀錄。實驗草稿請分開存放。
 
@@ -35,9 +41,10 @@ python3 -B -m unittest discover -s tests/design-studio
 python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect plugins/design-studio --brief '找一些海岸生活的靈感'
 ```
 
-預期測試通過，建議階段為 Explore，且核准前只提供 01。工具會讀取指定目錄並顯示本機路徑，請勿在需求描述中加入敏感資訊。同步工具需要明確的計畫與 `--apply` 參數才會寫入，請先檢查計畫和目標。階段建議由規則推估。風格核准由代理依指令遵守，沒有檔案鎖或背景服務強制執行。
+預期測試通過，建議階段為 Explore。工具會讀取指定目錄並顯示本機路徑，請勿在需求描述中加入敏感資訊。同步工具需要明確的計畫與 `--apply` 參數才會寫入，請先檢查計畫和目標。階段建議由規則推估。風格核准由代理依指令遵守，沒有檔案鎖或背景服務強制執行。
 
 ## 版本與條款
 
+- 0.9.0 — 新增 `@Design Studio narrative`，頁面設計一律先交付 Markdown 敘事初稿。
 - 0.8.0 — 即使需求未提及，也會為關鍵操作考量[互動模式](skills/design-studio/INTERACTION.md)與[動態效果](skills/design-studio/MOTION.md)。可以說「幫我設計手機上的自選清單。」檢查操作結果是否清楚、失敗時能否恢復，以及轉場是否適合任務。
 - 0.7.0 — 繪製線框圖前先研究，從整頁與元件兩個層級檢視視覺效果，並加入 [BI 圖表選擇](skills/design-studio/VISUALIZATION.md)。保留風格核准步驟。[原始碼與說明](skills/design-studio/SKILL.md) · [測試](../../tests/design-studio/test_signoff.py)。未另附再散布授權。

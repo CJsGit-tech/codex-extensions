@@ -2,6 +2,8 @@
 
 Review and Verify use non-mutating inspection only. Report observations and gaps. A finding grants no permission to edit.
 
+For screens, match each frame to its 00 page ID. Check both links, reading order, visual emphasis and interaction against the text. Report missing pages or drift without writing files.
+
 ## Look at two scales
 
 - **Whole page.** Zoom out and imagine the frames and shadows removed. Is the focal point still clear? Adjust proportion, spacing and alignment before adding dividers. Compare wide and narrow layouts for hierarchy, cropping and contrast.
