@@ -10,6 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1] / "plugins" / "diagram-studio"
 GROUP = dict(id="bg", label="驗證", x=-100.25, y=90, width=280, height=122.5, color="violet")
+FONT = dict(family="kai", size=32, weight=800, italic=True, color="#faB012")
 GRAPH = {
     "title": "Order review",
     "nodes": [
@@ -143,6 +144,58 @@ class DiagramTest(unittest.TestCase):
         self.assertEqual(self.call("diagram_read", **view)["structuredContent"], dict(graph=GRAPH, revision=1))
         self.model("update", graph=dict(GRAPH, groups=[GROUP]), revision=1)
         self.assertEqual(self.model("read")["graph"]["groups"], [GROUP])
+
+    def test_font_size_and_module_round_trip(self):
+        tools = {t["name"]: t for t in self.rpc("tools/list")["tools"]}
+        for name in ("diagram", "diagram_save"):
+            schema = tools[name]["inputSchema"]["properties"]["graph"]
+            self.assertNotIn("library", schema["required"])
+            for key in ("nodes", "edges"):
+                item = schema["properties"][key]["items"]
+                self.assertEqual(set(item["required"]), set(GRAPH[key][0]))
+                self.assertEqual(set(item["properties"]["font"]["required"]), set(FONT))
+        view = self.model("create", graph=GRAPH)["showDiagram"]
+        self.assertEqual(self.model("read")["graph"], GRAPH)
+        node = dict(GRAPH["nodes"][0], font=FONT, width=232.5, height=60,
+                    module=json.dumps({"ports": [{"name": "輸入"}]}, ensure_ascii=False))
+        edge = dict(GRAPH["edges"][0], font=dict(FONT, family="mono", size=10, weight=400, italic=False),
+                    wire=json.dumps({"dir": "both", "optional": True}))
+        graph = dict(GRAPH, nodes=[node, GRAPH["nodes"][1]], edges=[edge],
+                     groups=[GROUP], library=json.dumps([{"name": "Template"}]))
+        result = self.call("diagram_save", **view, graph=graph, revision=1)
+        self.assertEqual(result["structuredContent"]["revision"], 2)
+        self.assertEqual(self.model("read")["graph"], graph)
+        self.process.communicate(timeout=5)
+        self.start()
+        self.assertEqual(self.model("read")["graph"], graph)
+        self.model("update", graph=GRAPH, revision=2)
+        self.assertEqual(self.model("read")["graph"], GRAPH)
+
+    def test_font_size_and_module_validation(self):
+        view = self.model("create", graph=GRAPH)["showDiagram"]
+
+        def reject(graph):
+            result = self.call("diagram_save", **view, graph=graph, revision=1)
+            self.assertEqual(result["structuredContent"]["code"], "invalid")
+
+        for bad in (None, {}, dict(FONT, extra=1), dict(FONT, family="invalid"),
+                    dict(FONT, size=9), dict(FONT, size=33), dict(FONT, size=12.5),
+                    dict(FONT, weight=401), dict(FONT, weight=400.0), dict(FONT, italic=1),
+                    dict(FONT, color="#123"), dict(FONT, color="#112233\n")):
+            for key in ("nodes", "edges"):
+                with self.subTest(key=key, font=bad):
+                    reject(dict(GRAPH, **{key: [dict(GRAPH[key][0], font=bad)] + GRAPH[key][1:]}))
+        for changes in (dict(width=59.9), dict(height=10001), dict(width=False),
+                        dict(height=float("nan")), dict(module=None), dict(module="[]"),
+                        dict(module='{"x":NaN}'), dict(unexpected=1)):
+            with self.subTest(node=changes):
+                reject(dict(GRAPH, nodes=[dict(GRAPH["nodes"][0], **changes), GRAPH["nodes"][1]]))
+        for changes in (dict(wire={}), dict(wire="["), dict(wire="null"), dict(unexpected=1),
+                        dict(wire="{}" + " " * 65535)):
+            reject(dict(GRAPH, edges=[dict(GRAPH["edges"][0], **changes)]))
+        for library in ([], "{}", "[] trailing", "[Infinity]"):
+            reject(dict(GRAPH, library=library))
+        self.assertEqual(self.call("diagram_read", **view)["structuredContent"], dict(graph=GRAPH, revision=1))
 
     def test_edit_conflict_restart(self):
         initial = self.model("create", graph=GRAPH)

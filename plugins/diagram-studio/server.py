@@ -31,13 +31,24 @@ def record(**fields):
             "additionalProperties": False}
 
 
+FONT = record(family={"type": "string", "enum": ["sans", "serif", "mono", "rounded", "kai"]},
+              size={"type": "integer", "minimum": 10, "maximum": 32},
+              weight={"type": "integer", "enum": [400, 500, 600, 700, 800]},
+              italic={"type": "boolean"}, color={"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"})
+DIMENSION = {"type": "number", "minimum": 60, "maximum": 10000}
 NODE = record(id=ID, label=TEXT, x=POSITION, y=POSITION,
               color={"type": "string", "enum": COLORS}, shape={"type": "string", "enum": SHAPES})
+NODE["properties"].update(font=FONT, width=DIMENSION, height=DIMENSION,
+                          module=dict(TEXT, maxLength=524288, description="Editor module JSON object. Preserve on edits."))
 EDGE = record(id=ID, label=TEXT, **{"from": ID, "to": ID})
+EDGE["properties"].update(font=FONT, wire=dict(TEXT, maxLength=65536,
+                          description="Editor wire JSON object. Preserve on edits."))
 GROUP = record(id=ID, label={"type": "string", "pattern": r"\S"}, x=POSITION, y=POSITION,
                width={"type": "number", "minimum": 80}, height={"type": "number", "minimum": 56},
                color={"type": "string", "enum": COLORS})
 GRAPH = record(title=TEXT, nodes={"type": "array", "items": NODE}, edges={"type": "array", "items": EDGE})
+GRAPH["properties"]["library"] = dict(TEXT, maxLength=1048576,
+                                      description="Editor template JSON array. Preserve on edits.")
 GRAPH["properties"]["groups"] = {"type": "array", "items": GROUP,
     "description": "Named background rectangles. x,y are top-left coordinates. No node membership."}
 LEGEND = record(label=TEXT, color={"type": "string", "enum": COLORS}, shape={"type": "string", "enum": SHAPES})
@@ -87,6 +98,35 @@ def valid_id(value):
     return isinstance(value, str) and re.fullmatch(ID["pattern"], value)
 
 
+def validate_font(font):
+    spec = FONT["properties"]
+    if (not isinstance(font, dict) or set(font) != set(FONT["required"])
+            or font["family"] not in spec["family"]["enum"]
+            or type(font["size"]) is not int
+            or not spec["size"]["minimum"] <= font["size"] <= spec["size"]["maximum"]
+            or type(font["weight"]) is not int or font["weight"] not in spec["weight"]["enum"]
+            or type(font["italic"]) is not bool or not isinstance(font["color"], str)
+            or not re.fullmatch(spec["color"]["pattern"], font["color"])):
+        raise ValueError("Invalid label font.")
+
+
+def validate_metadata(item, schema, key, container):
+    if key not in item:
+        return
+    raw = item[key]
+    if not isinstance(raw, str) or len(raw) > schema["properties"][key]["maxLength"]:
+        raise ValueError(f"Invalid or oversized {key} metadata.")
+    def reject_constant(token):
+        raise ValueError(f"Non-standard JSON constant: {token}")
+
+    try:
+        decoded = json.loads(raw, parse_constant=reject_constant)
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"Invalid {key} JSON.") from error
+    if not isinstance(decoded, container):
+        raise ValueError(f"Unexpected {key} JSON container.")
+
+
 def validate(graph):
     if (not isinstance(graph, dict) or not set(GRAPH["required"]) <= graph.keys() <= GRAPH["properties"].keys()
             or not isinstance(graph.get("document", ""), str)
@@ -94,6 +134,7 @@ def validate(graph):
             or not isinstance(graph["title"], str)
             or not isinstance(graph["nodes"], list) or not isinstance(graph["edges"], list)):
         raise ValueError("Expected title, nodes and edges.")
+    validate_metadata(graph, GRAPH, "library", list)
     legend = graph.get("legend", [])
     if not isinstance(legend, list):
         raise ValueError("Expected a legend list.")
@@ -124,19 +165,29 @@ def validate(graph):
         group_ids.add(group["id"])
     ids = set()
     for node in graph["nodes"]:
-        if (not isinstance(node, dict) or set(node) != set(NODE["required"])
+        if (not isinstance(node, dict) or not set(NODE["required"]) <= node.keys() <= NODE["properties"].keys()
                 or not valid_id(node["id"]) or node["id"] in ids or not isinstance(node["label"], str)
                 or node["color"] not in COLORS
                 or node["shape"] not in SHAPES
                 or not all(type(node[k]) in (int, float) and abs(node[k]) <= 1e7 for k in ("x", "y"))):
             raise ValueError("Invalid node or duplicate node id.")
+        for key in ("width", "height"):
+            if key in node and (type(node[key]) not in (int, float)
+                                or not DIMENSION["minimum"] <= node[key] <= DIMENSION["maximum"]):
+                raise ValueError(f"Invalid node {key}.")
+        if "font" in node:
+            validate_font(node["font"])
+        validate_metadata(node, NODE, "module", dict)
         ids.add(node["id"])
     edges = set()
     for edge in graph["edges"]:
-        if (not isinstance(edge, dict) or set(edge) != set(EDGE["required"])
+        if (not isinstance(edge, dict) or not set(EDGE["required"]) <= edge.keys() <= EDGE["properties"].keys()
                 or not valid_id(edge["id"]) or edge["id"] in edges or not isinstance(edge["label"], str)
                 or not all(valid_id(edge[k]) and edge[k] in ids for k in ("from", "to"))):
             raise ValueError("Invalid edge, duplicate edge id or missing endpoint.")
+        if "font" in edge:
+            validate_font(edge["font"])
+        validate_metadata(edge, EDGE, "wire", dict)
         edges.add(edge["id"])
 
 

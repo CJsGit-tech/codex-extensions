@@ -330,6 +330,133 @@ async function testGroups(browser, errors) {
   await parent.close();
 }
 
+async function testModules(browser, errors) {
+  const id = "typography",
+    graph = {
+      title: "字型與模組",
+      batch: "typography",
+      nodes: ["訂單", "處理"].map((label, i) => ({
+        id: "n" + i,
+        label,
+        x: 100 + 260 * i,
+        y: 110,
+        color: i ? "violet" : "blue",
+        shape: "rect",
+      })),
+      edges: [{ id: "e", from: "n0", to: "n1", label: "檢查" }],
+    };
+  const { showDiagram } = await call("create", graph, undefined, id);
+  const parent = await browser.newPage({
+    viewport: { width: 420, height: 880 },
+    acceptDownloads: true,
+  });
+  parent.on("pageerror", (e) => errors.push(e));
+  parent.on("console", (m) => {
+    if (m.type() === "error") console.error(m.text());
+  });
+  parent.setDefaultTimeout(4000);
+  const page = await mount(parent, showDiagram);
+  const read = async () => {
+    await page.waitForFunction(
+      () => document.querySelector("#status").textContent === "已儲存在本機",
+    );
+    return (await call("read", undefined, undefined, id)).graph;
+  };
+  const act = (a) =>
+    page
+      .locator('[data-act="' + a + '"]')
+      .first()
+      .click();
+  const shot = async (name) => {
+    if (process.env.DIAGRAM_TEST_DIR)
+      await parent.screenshot({
+        path: path.join(process.env.DIAGRAM_TEST_DIR, name + ".png"),
+      });
+  };
+  const num = async (selector, n) => {
+    await page.fill(selector, String(n));
+    await page.press(selector, "Enter");
+  };
+  await chooseOnlyDiagram(page, graph);
+  await page.click('[data-node="n0"]');
+  await page.click("#format");
+  await page.selectOption("#fontFamily", "serif");
+  await num("#fontSize", 21);
+  await num("#nodeWidth", 201);
+  await page.check("#fontItalic");
+  const classic = await read();
+  assert.equal(classic.nodes[0].font.size, 21);
+  assert.equal(classic.nodes[0].width, 201);
+  assert.equal(
+    await page.getAttribute('[data-node="n0"] text', "font-style"),
+    "italic",
+  );
+  await shot("classic-type");
+  await page.click("#done");
+  await page.click("#moduleMode");
+  await page.locator(".node").first().waitFor();
+  await shot("module-narrow");
+  await parent.setViewportSize({ width: 1260, height: 820 });
+  await page.locator(".node").first().locator("strong").click();
+  await act("look");
+  await page.selectOption("[data-font=family]", "kai");
+  await page.selectOption("[data-font=weight]", "800");
+  await num("[data-font=size]", 26);
+  await num("[data-key=w]", 280);
+  await shot("module-type");
+  await act("io");
+  await page.locator('[data-act^="port:"]').first().click();
+  await num("[data-font=size]", 19);
+  await act("back");
+  await page.locator(".edgeLabel").click();
+  await act("direction:both");
+  await num("[data-font=size]", 18);
+  await page.check("[data-key=optional]");
+  await shot("edge-type");
+  const [download] = await Promise.all([
+    parent.waitForEvent("download"),
+    act("download"),
+  ]);
+  const bytes = fs.readFileSync(await download.path());
+  assert.equal(bytes.toString("ascii", 1, 4), "PNG");
+  assert(bytes.length > 3000);
+  if (process.env.DIAGRAM_TEST_DIR)
+    await download.saveAs(path.join(process.env.DIAGRAM_TEST_DIR, "io.png"));
+  await act("apply");
+  let stored = await read();
+  const module = JSON.parse(stored.nodes[0].module);
+  assert.equal(module.w, 280);
+  assert.equal(module.ports[0].font.size, 19);
+  assert.equal(stored.nodes[0].font.family, "kai");
+  assert.equal(stored.nodes[0].font.weight, 800);
+  assert.equal(stored.edges[0].font.size, 18);
+  assert.equal(JSON.parse(stored.edges[0].wire).dir, "both");
+  await page.click("#moduleMode");
+  await act("look");
+  assert.equal(await page.inputValue("[data-font=size]"), "26");
+  await act("io");
+  await act("out");
+  await page.fill("[data-key=name]", "通知");
+  await page.press("[data-key=name]", "Enter");
+  await act("back");
+  await act("apply");
+  stored = await read();
+  assert.equal(JSON.parse(stored.nodes[0].module).ports.at(-1).name, "通知");
+  await page.click("#moduleMode");
+  const output = page.locator(".node").first().locator(".right .dot").last();
+  const target = page.locator(".node").last().locator(".dot").first();
+  await output.dragTo(target, { steps: 12 });
+  assert.equal(await page.locator("#moduleDialog .line").count(), 2);
+  await act("undo");
+  assert.equal(await page.locator("#moduleDialog .line").count(), 1);
+  await act("exit");
+  assert.deepEqual(await read(), stored);
+  await parent.close();
+  console.log(
+    "classic and module fonts, size, ports, bidirectional edge, PNG and persistence OK",
+  );
+}
+
 let browser;
 (async () => {
   const graph = process.argv[2]
@@ -505,6 +632,7 @@ let browser;
   await chat.close();
   await testWorkflows(browser, errors);
   await testGroups(browser, errors);
+  await testModules(browser, errors);
   assert.deepEqual(errors, []);
   if (process.env.DIAGRAM_PNG) fs.writeFileSync(process.env.DIAGRAM_PNG, data);
 })()

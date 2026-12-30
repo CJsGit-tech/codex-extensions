@@ -1,8 +1,14 @@
-# Diagram Studio · 0.6.0
+# Diagram Studio · 0.7.0
 
 [繁體中文](README.zh-TW.md)
 
 Use a plugin-enabled host. Select @Diagram Studio and describe what you want to understand. Mermaid is the default chat format. ImageGen needs the host image tool. Keep secrets out of inputs.
+
+**Typography and size** — Select a node or edge and choose 字型 to change font family, size (10–32 px), weight, italics and color. Nodes also have width and height settings. The system supplies fonts and fallback glyphs.
+
+**Module I/O** — Open a workflow and choose 模組 I/O. Drag ports together, drop a wire on blank space to add a module, or select a wire and drag either square end to reconnect. Set direction, optionality, condition, routing and label style independently. Drag card corners or use 外觀 for dimensions and title typography. Click a port name to edit its type, typography and connection limits. Shift-select cards to collapse a subflow. Templates belong to the current diagram.
+
+Choose 套用 to save the draft to the original workflow. The classic view retains background groups and legends. Use the module view’s download button for a PNG with ports and detailed routing. This is a diagram editor and does not execute automations.
 
 Flowcharts start with a Mermaid preview. After generating all diagrams, the plugin requests its own thread panel. Each Model Card shows a workflow name above its diagram preview. Click a card to enter its canvas. Search by document or title, or browse earlier workflows in this conversation. Switching waits for pending saves. Each workflow has its own canvas, legend and revision. Requires python3 and a Codex host with MCP Apps. The host controls placement. No web server is required. Diagrams are stored per chat in diagram-studio/diagrams.sqlite under your Codex home. Chat previews are snapshots. Specialized sequences, timelines and architecture syntax stay in Mermaid.
 
@@ -136,6 +142,7 @@ Run each prompt. Expect a native Mermaid block matching the relationships shown 
 
 ## Changelog
 
+- 0.7.0 — Edit module ports, reconnect wires, resize cards, and style text. Export either view as PNG.
 - 0.6.0 — Add workflow cards in the sidebar, independent canvases, background groups, color and shape legends, local persistence and PNG export.
 - 0.5.1 — Add a branching diagram icon for the marketplace and @ menu.
 - 0.5.0 — Export native Mermaid to high-resolution JPG without generative redrawing.

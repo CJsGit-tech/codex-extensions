@@ -29,6 +29,15 @@ def resource(method, params):
         launch = params["uri"] == LAUNCHER["uri"]
         if launch:
             html = html.replace("<body>", '<body class="waiting"><button id="launch">在側欄編輯</button>')
+        # Ship the module editor in the same offline resource. Only trusted
+        # packaged assets enter the template. Graph data arrives via the bridge.
+        modules = ROOT / "modules"
+        def asset(name):
+            return (modules / name).read_text(encoding="utf-8")
+        panel = "<style>" + asset("panel.css") + "</style>" + asset("panel.html")
+        scripts = ("icons.js", "routes.js", "model.js", "export.js", "workspace.js")
+        html = html.replace("<!-- MODULE_PANEL -->", panel).replace(
+            "/* MODULE_SCRIPT */", "\n".join(map(asset, scripts)))
         return {"contents": [{
             **(LAUNCHER if launch else RESOURCE),
             "text": html.replace("<head>", "<head>" + BRIDGE.replace("__VERSION__", VERSION), 1),

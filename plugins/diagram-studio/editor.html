@@ -142,6 +142,42 @@
         padding: 6px;
         line-height: 1.35;
       }
+      #props {
+        max-height: calc(100% - 16px);
+        overflow: auto;
+      }
+      #formatPanel {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+      }
+      #formatPanel label {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        white-space: nowrap;
+      }
+      #formatPanel select,
+      #formatPanel input[type="number"] {
+        flex: 1;
+        width: 60px;
+      }
+      #formatPanel input[type="color"] {
+        width: 36px;
+        height: 31px;
+        padding: 2px;
+        cursor: pointer;
+      }
+      #formatPanel input[type="checkbox"] {
+        margin: 0;
+        accent-color: #6734d4;
+      }
+      #formatPanel .line {
+        flex-wrap: wrap;
+      }
+      #formatPanel .field {
+        flex: 1 0 100px;
+      }
       #props[hidden],
       [hidden] {
         display: none !important;
@@ -521,6 +557,9 @@
           display: none;
         }
       }
+      #moduleMode { color: #6838cf; background:#f1ecff; }
+      #moduleDialog { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; border-radius:0; overflow:hidden; }
+      @media(max-width:470px){header{padding-inline:8px;gap:3px}header button,#png{padding-inline:6px}header>svg{display:none}}
     </style>
   </head>
   <body>
@@ -576,6 +615,7 @@
           >載入中…</small
         >
       </div>
+      <button id="moduleMode" title="編輯模組與接點">模組 I/O</button>
       <button id="workflows">切換流程</button
       ><button id="retry" hidden>重新連線</button
       ><button id="png">匯出 PNG</button>
@@ -664,6 +704,7 @@
             aria-label="文字"
             placeholder="連線文字"
           ></textarea
+          ><button id="format" aria-pressed="false" aria-controls="formatPanel">字型</button
           ><button id="done">完成</button>
         </div>
         <select aria-label="套用圖例分類" id="category"></select>
@@ -676,6 +717,44 @@
           <div id="colors"></div>
         </div>
         <button id="reverse">反轉方向</button>
+        <div id="formatPanel" hidden>
+          <div class="line">
+            <label class="field">字型
+              <select id="fontFamily">
+                <option value="sans">黑體</option>
+                <option value="serif">明體</option>
+                <option value="mono">等寬</option>
+                <option value="rounded">圓體</option>
+                <option value="kai">楷體</option>
+              </select>
+            </label>
+            <label class="field">字級 px
+              <input id="fontSize" type="number" min="10" max="32" />
+            </label>
+          </div>
+          <div class="line">
+            <label class="field">字重
+              <select id="fontWeight">
+                <option value="400">一般</option>
+                <option value="500">中等</option>
+                <option value="600">半粗</option>
+                <option value="700">粗體</option>
+                <option value="800">特粗</option>
+              </select>
+            </label>
+            <label><input id="fontItalic" type="checkbox" />斜體</label>
+            <label>字色<input id="fontColor" type="color" /></label>
+            <button id="formatReset" title="還原預設字型與尺寸">重設</button>
+          </div>
+          <div class="line" id="nodeSize">
+            <label class="field">寬度 px
+              <input id="nodeWidth" type="number" min="60" max="10000" />
+            </label>
+            <label class="field">高度 px
+              <input id="nodeHeight" type="number" min="60" max="10000" />
+            </label>
+          </div>
+        </div>
       </section>
     </main>
     <footer>
@@ -685,6 +764,8 @@
       ><button id="plus" aria-label="放大">＋</button
       ><button id="fit">全圖</button>
     </footer>
+    <dialog id="moduleDialog" aria-label="模組 I/O"></dialog>
+    <template id="modulePanel"><!-- MODULE_PANEL --></template>
     <script>
       const $ = (id) => document.getElementById(id),
         canvas = $("canvas"),
@@ -992,7 +1073,7 @@
       };
       $("reloadList").onclick = openPicker;
       window.addEventListener("diagram-batch", () => {
-        if (!switching && !drag && !legendDialog.open && !$("groupDialog").open)
+        if (!moduleDialog.open && !switching && !drag && !legendDialog.open && !$("groupDialog").open)
           $("workflows").click();
       });
       $("workflowSearch").oninput = listChoices;
@@ -1046,7 +1127,48 @@
         } else if (graph) save();
         else read();
       };
+      const moduleDialog = $("moduleDialog");
+      let moduleChanged;
+      function mountWorkspace(root, source, signal, finish) {
+        /* MODULE_SCRIPT */
+      }
+      $("moduleMode").onclick = () => {
+        if (!graph || switching || drag || conflict) return;
+        const container = document.createElement("div");
+        const root = container.attachShadow({mode:"open"});
+        root.append($("modulePanel").content.cloneNode(true));
+        moduleDialog.replaceChildren(container);
+        const controller = new AbortController();
+        moduleDialog.oncancel = event => event.preventDefault();
+        function finish(updated) {
+          controller.abort();
+          moduleChanged = null;
+          moduleDialog.close();
+          moduleDialog.replaceChildren();
+          if (updated) {
+            checkpoint();
+            reset();
+            graph = updated;
+            commit();
+            fit();
+          }
+          canvas.focus();
+        }
+        moduleDialog.showModal();
+        container.tabIndex = -1;
+        const desk = root.querySelector("#desk");
+        desk.tabIndex = 0;
+        try {
+          moduleChanged = mountWorkspace(root, clone(graph), controller.signal, finish);
+          desk.focus();
+        } catch (error) {
+          finish();
+          statusText("無法載入模組，原圖已保留");
+          console.error(error);
+        }
+      };
       const busy = () =>
+        moduleDialog.open ||
         $("groupDialog").open ||
         grouping ||
         picking() ||
@@ -1085,13 +1207,14 @@
         }
       }
       window.onbeforeunload = (e) => {
-        if (dirty || saving) {
+        if (dirty || saving || moduleChanged?.()) {
           e.preventDefault();
           e.returnValue = true;
         }
       };
       function reset() {
         lastClick = {};
+        $("formatPanel").hidden = true;
         grouping = false;
         selectedGroup = null;
         selection.clear();
@@ -1115,13 +1238,26 @@
         return el;
       }
       const measure = document.createElement("canvas").getContext("2d");
-      measure.font = "600 14px sans-serif";
-      function linesOf(label, max) {
+      const fontFamilies = {
+        sans: "Arial, sans-serif",
+        serif: "Georgia, 'Songti TC', serif",
+        mono: "Menlo, monospace",
+        rounded: "ui-rounded, 'PingFang TC', sans-serif",
+        kai: "'Kaiti TC', 'KaiTi', serif",
+      };
+      const fontOf = (item, isEdge = false) => item?.font || {
+        family: "sans", size: isEdge ? 13 : 14,
+        weight: isEdge ? 500 : 600, italic: false, color: "#202840",
+      };
+      const leading = (font) => Math.round(font.size * 1.36);
+      function linesOf(label, max, font = fontOf()) {
+        measure.font = (font.italic ? "italic " : "") + font.weight +
+          " " + font.size + "px " + fontFamilies[font.family];
         const lines = [];
         for (const paragraph of label.split("\n")) {
           let line = "";
           for (const c of paragraph) {
-            if (measure.measureText(line + c).width > max) {
+            if (line && measure.measureText(line + c).width > max) {
               lines.push(line);
               line = "";
             }
@@ -1133,26 +1269,31 @@
       }
       function geometry(n) {
         const diamond = n.shape === "diamond",
-          lines = linesOf(n.label, diamond ? 118 : 156);
+          font = fontOf(n),
+          w = n.width ?? (diamond ? 190 : 176),
+          lines = linesOf(n.label, diamond ? Math.max(font.size, w * 0.58) : w - 20, font),
+          contentHeight = lines.length * leading(font);
         return {
           ...n,
           lines,
-          w: diamond ? 190 : 176,
-          h: diamond
-            ? Math.max(90, lines.length * 42 + 22)
-            : Math.max(60, lines.length * 19 + 18),
+          w,
+          h: Math.max(
+            n.height ?? (diamond ? 90 : 60),
+            diamond ? contentHeight * 2.5 + 16 : contentHeight + 18,
+          ),
         };
       }
-      function caption(parent, x, y, lines, isEdge = false) {
+      function caption(parent, x, y, lines, font, isEdge = false) {
         lines.forEach((line, i) => {
           const el = svg(parent, "text", {
             x,
-            y: y + (i - (lines.length - 1) / 2) * 19 + 5,
+            y: y + (i - (lines.length - 1) / 2) * leading(font) + font.size * 0.35,
             "text-anchor": "middle",
-            fill: "#202840",
-            "font-family": "Arial, sans-serif",
-            "font-size": isEdge ? 13 : 14,
-            "font-weight": isEdge ? 500 : 600,
+            fill: font.color,
+            "font-family": fontFamilies[font.family],
+            "font-size": font.size,
+            "font-weight": font.weight,
+            "font-style": font.italic ? "italic" : "normal",
             ...(isEdge
               ? { stroke: "white", "stroke-width": 5, "paint-order": "stroke" }
               : {}),
@@ -1379,6 +1520,7 @@
           const g = svg(root, "g", {
             [mini ? "data-preview-edge" : "data-edge"]: e.id,
           });
+          const wire = e.wire ? JSON.parse(e.wire) : {};
           const d = "M" + start + "L" + end,
             active = !clean && edge === e.id;
           if (!clean)
@@ -1387,14 +1529,18 @@
             d,
             stroke: active ? "#7439ed" : "#62687c",
             "stroke-width": active ? 3 : 1.7,
-            "marker-end": "url(#" + marker + ")",
+            "stroke-dasharray": wire.dash === "dots" ? "1 6" : wire.dash === "dash" ? "7 6" : "none",
+            "marker-start": ["back","both"].includes(wire.dir) ? "url(#"+marker+")" : "none",
+            "marker-end": ["none","back"].includes(wire.dir) ? "none" : "url(#"+marker+")",
           });
-          if (e.label)
+          const text = [e.label, typeof wire.condition === "string" ? wire.condition : "", wire.optional ? "選填" : ""].filter((v,i,a)=>v && a.indexOf(v)===i).join(" · ");
+          if (text)
             caption(
               g,
               (start[0] + end[0]) / 2,
               (start[1] + end[1]) / 2,
-              linesOf(e.label, 160),
+              linesOf(text, 160, fontOf(e, true)),
+              fontOf(e, true),
               true,
             );
         }
@@ -1433,7 +1579,7 @@
               rx: n.shape === "pill" ? h : 10,
               ...attrs,
             });
-          caption(g, 0, 0, n.lines);
+          caption(g, 0, 0, n.lines, fontOf(n));
         }
       }
       function transform() {
@@ -1718,8 +1864,14 @@
         );
         $("props").style.top = nearBottom ? "8px" : "auto";
         $("props").style.bottom = nearBottom ? "auto" : "8px";
-        $("styleRow").hidden = !!edge;
-        $("reverse").hidden = !edge;
+        const formatting = !$("formatPanel").hidden;
+        $("format").setAttribute("aria-pressed", formatting);
+        $("styleRow").hidden = !!edge || formatting;
+        $("reverse").hidden = !edge || formatting;
+        if (formatting) {
+          $("category").hidden = true;
+          refreshFormat();
+        }
         $("label").hidden = !obj;
         if (obj && document.activeElement !== $("label"))
           $("label").value = obj.label;
@@ -1751,6 +1903,79 @@
                 ? "Shift 多選 · ⌘C / ⌘V"
                 : "雙擊改字 · 拖曳空白處平移";
       }
+      function formatTargets() {
+        return edge ? [current()] : selected();
+      }
+      function refreshFormat() {
+        const items = formatTargets();
+        if (!items.length) return;
+        $("nodeSize").hidden = !!edge;
+        const fonts = items.map((item) => fontOf(item, !!edge));
+        for (const key of ["Family", "Size", "Weight", "Italic", "Color"]) {
+          const field = $("font" + key);
+          if (field === document.activeElement) continue;
+          const values = new Set(fonts.map((f) => f[key.toLowerCase()]));
+          if (key === "Italic") {
+            field.indeterminate = values.size > 1;
+            field.checked = fonts[0].italic;
+          } else if (key === "Color") {
+            field.value = fonts[0].color;
+          } else {
+            field.value = values.size === 1 ? [...values][0] : "";
+          }
+        }
+        if (edge) return;
+        const shapes = items.map(geometry);
+        for (const [id, key] of [["nodeWidth", "w"], ["nodeHeight", "h"]]) {
+          const values = new Set(shapes.map((shape) => Math.ceil(shape[key])));
+          if (document.activeElement !== $(id))
+            $(id).value = values.size === 1 ? [...values][0] : "";
+        }
+      }
+      $("format").onclick = () => {
+        $("formatPanel").hidden = !$("formatPanel").hidden;
+        render();
+      };
+      $("formatPanel").onchange = ({ target }) => {
+        const items = formatTargets();
+        if (!items.length) return;
+        let value = target.type === "checkbox" ? target.checked : target.value;
+        if (target.type === "number") {
+          if (!value) {
+            target.blur();
+            refreshFormat();
+            return;
+          }
+          value = Math.max(+target.min, Math.min(+target.max, Math.round(+value)));
+          target.value = value;
+        }
+        if (target.id === "fontWeight") value = +value;
+        change(() => {
+          for (const item of items) {
+            if (target.id.startsWith("node")) {
+              item[target.id.slice(4).toLowerCase()] = value;
+            } else {
+              item.font = { ...fontOf(item, !!edge), [target.id.slice(4).toLowerCase()]: value };
+            }
+          }
+        });
+      };
+      $("formatPanel").onkeydown = (event) => {
+        if (!event.target.matches('input[type="number"]')) return;
+        if (event.key === "Escape") event.target.value = event.target.defaultValue;
+        if (event.key === "Enter" || event.key === "Escape") {
+          event.preventDefault();
+          event.target.blur();
+          refreshFormat();
+        }
+      };
+      $("formatReset").onclick = () => change(() => {
+        for (const item of formatTargets()) {
+          delete item.font;
+          delete item.width;
+          delete item.height;
+        }
+      });
       $("done").onclick = () => {
         reset();
         render();
@@ -1761,7 +1986,11 @@
       $("reverse").onclick = () =>
         change(() => {
           const e = current();
-          [e.from, e.to] = [e.to, e.from];
+          if (e.wire) {
+            const wire = JSON.parse(e.wire);
+            wire.dir = wire.dir === "back" ? "forward" : "back";
+            e.wire = JSON.stringify(wire);
+          } else [e.from, e.to] = [e.to, e.from];
         });
       for (const id of ["title", "label"]) {
         let first = true;
@@ -1869,6 +2098,7 @@
       };
       const editing = (e) => e.target.matches("input,textarea,select");
       document.oncopy = (e) => {
+        if (moduleDialog.open) return;
         if (picking() || editing(e) || !selection.size) return;
         clipboard = copy();
         pasteOffset = 0;
@@ -1883,6 +2113,7 @@
         );
       };
       document.onpaste = (e) => {
+        if (moduleDialog.open) return;
         if (picking() || switching || editing(e) || !graph) return;
         const plain = e.clipboardData.getData("text/plain");
         if (
@@ -1895,6 +2126,7 @@
         e.preventDefault();
       };
       document.onkeydown = (e) => {
+        if (moduleDialog.open) return;
         if (
           !graph ||
           picking() ||

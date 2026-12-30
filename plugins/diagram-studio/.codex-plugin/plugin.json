@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "Diagram Studio",
     "shortDescription": "Edit workflows in the sidebar",
-    "longDescription": "Preview diagrams in chat. Choose a workflow in the sidebar. Each canvas has independent nodes, connections, color and shape legends, and PNG export. Continue editing the saved diagram in chat.",
+    "longDescription": "Preview diagrams in chat. Choose a workflow in the sidebar. Edit node and edge typography, connect typed ports in the module view, and export either canvas as PNG. Continue editing the saved diagram in chat.",
     "developerName": "CJsGit-tech",
     "category": "Productivity",
     "capabilities": [
@@ -19,8 +19,8 @@
     "brandColor": "#7940EC"
   },
   "name": "diagram-studio",
-  "version": "0.6.0",
-  "description": "Preview Mermaid in chat, edit flowcharts and legends in an embedded sidebar, and export PNG or JPG.",
+  "version": "0.7.0",
+  "description": "Edit flowcharts, module I/O, connections and typography in the sidebar. Export PNG or render Mermaid as JPG.",
   "author": {
     "name": "CJsGit-tech"
   },
