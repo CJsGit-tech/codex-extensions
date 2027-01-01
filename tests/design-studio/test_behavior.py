@@ -35,3 +35,21 @@ class BehaviorTests(unittest.TestCase):
             for cue in cues:
                 with self.subTest(doc=doc, cue=cue):
                     self.assertIn(cue, read(doc))
+
+    def test_context_guides_are_reachable_and_self_contained(self):
+        core = read("SKILL")
+        for doc, section, examples in (
+            ("CREATIVE", "Visual judgment", ("industry", "Keep what fits the brief",
+                                             "weight and width", "tracking", "Chinese")),
+            ("INTERACTION", "Words in context", ("Restore draft", "Clear filters", "Retry upload")),
+            ("DATA-NAVIGATION", "", ("On return", "zero results", "hidden results")),
+        ):
+            with self.subTest(doc=doc):
+                guide = read(doc)
+                anchor = "#" + section.lower().replace(" ", "-") if section else ""
+                self.assertIn(f"]({doc}.md{anchor})", core)
+                if section:
+                    guide = guide.split("## " + section, 1)[1]
+                for example in examples:
+                    self.assertIn(example, guide)
+                self.assertNotIn("frontend-design/", guide)

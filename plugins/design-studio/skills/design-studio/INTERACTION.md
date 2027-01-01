@@ -9,3 +9,9 @@ Start with the smallest change that makes the outcome clear. Compare alternative
 - **Report.** A changed control may suffice. Use a [toast](https://www.radix-ui.com/primitives/docs/components/toast) for brief secondary feedback. Keep unresolved issues visible near the field or in a persistent alert. Avoid announcing success twice.
 
 For delayed actions, distinguish pending from committed. Prevent duplicate submissions. Show progress when measurable. Preserve input on failure and provide retry. For an unknown outcome, reconcile before repeating a consequential action. Include keyboard and touch alternatives to gestures.
+
+## Words in context
+
+Use the terms people use for the task, including precise technical names when familiar. Let the action predict the result. For example, “Save draft” can become “Draft saved.” Keep names consistent and choose verbs for the actual step, as in “Delete draft” followed by “Restore draft.” Try active voice and sentence case in English when they fit the product. Replace unsupported sales claims and empty apologies with useful facts. A repeated caption can go if the surrounding content already answers the question.
+
+Consider what the person can do next. An empty project might invite “Import a layout.” An empty search might offer “Clear filters.” For failure, describe the known cause, what was preserved and the available remedy. “Upload interrupted. Your selections are saved. Retry upload” works only when those selections really persist.

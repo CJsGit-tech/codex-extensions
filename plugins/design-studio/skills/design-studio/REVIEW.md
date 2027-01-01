@@ -16,6 +16,12 @@ Report **視覺對齊** in the handoff with the page or component, the view insp
 
 Only Passed permits a visual completion claim. A text draft or review can be delivered independently. Do not draw new screens to clear a pending check in narrative-only mode.
 
+## Review the interaction as a whole
+
+- **Visual economy.** Imagine removing each outline or container. What meaning or affordance would be lost? Check that quiet controls are still discoverable by touch and keyboard.
+- **Interaction proximity.** Repeat the core task from the start, middle and end of the content. Can people see the relevant state, act and continue without hunting or unnecessary travel?
+- **Progressive disclosure.** Inspect the closed, open and applied states. Can people predict where to look, see what remains in effect and undo a choice without losing context?
+
 ## Look at two scales
 
 - **Whole page.** Zoom out and imagine the frames and shadows removed. Is the focal point still clear? Adjust proportion, spacing and alignment before adding dividers. Compare wide and narrow layouts for hierarchy, cropping and contrast.
@@ -25,8 +31,14 @@ Only Passed permits a visual completion claim. A text draft or review can be del
 
 ## Exercise the design
 
+For collections, [test a real retrieval task at scale](DATA-NAVIGATION.md#try-to-lose-your-place). Check which records actually match, where selection applies and what survives a return. Use the same lens on embedded lists.
+
 Compare samples with applied results under like conditions. Trace a selection through preview, cancellation and completion. Check recovery, keyboard access, motion and [chart accuracy](VISUALIZATION.md#verify-the-answer).
 
 Exercise a key action twice quickly, then interrupt it. Check for duplicate effects, stale feedback, focus loss and jumps. Try failure and retry. With reduced motion, verify the same outcome remains obvious. A still image cannot verify timing or responsiveness.
 
 For blind critique, share the brief and renders only. Withhold the skill, rationale and expected answer. Distinguish visual evidence from untested behavior. Retest authorized changes.
+
+## Read the screen in context
+
+Would a different product fit here unchanged? Revisit [the visual choices and type](CREATIVE.md#visual-judgment) with real content at the intended size. Follow [the wording](INTERACTION.md#words-in-context) from the action to its result. When suggesting changes, explain the effect on the reader and respect deliberate choices in the brief.

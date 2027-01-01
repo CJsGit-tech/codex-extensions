@@ -10,20 +10,23 @@ description: Use narrative (設計敘事、文字初稿) for a standalone Markdo
 Understand the user's task, context and preferences. Ask only consequential questions.
 
 1. **Research first.** Launch a research subagent (`model: gpt-6.3-astra`, `reasoning_effort: high`). Give it the brief, constraints and approval stage. Have it [study live sites and components](CREATIVE.md) online. For BI, [compare reports by question and data structure](VISUALIZATION.md). Wait for findings. If unavailable, disclose the limitation and research directly.
-2. **Synthesize.** Connect the findings to the brief. Borrow useful principles. Rethink weak references.
-3. **00 Design Narrative.** For every screen, [save and link the Markdown narrative](NARRATIVE.md) before drawing. Stop here for `narrative`. Otherwise confirm new concepts.
-4. **Wireframe.** Sketch hierarchy and actions. Pair frames with 00 by stable page ID, cross-link and reconcile edits.
+2. **Synthesize.** Adapt findings to the product and industry. Use [visual judgment and typography](CREATIVE.md#visual-judgment) to question generic choices.
+3. **00 Design Narrative.** [Save and link each screen’s Markdown narrative](NARRATIVE.md) before drawing. Stop for `narrative`. Otherwise confirm new concepts.
+4. **Wireframe.** Sketch hierarchy and actions. Cross-link frames and 00 by stable page ID. Reconcile edits.
 
 ## Design behavior by default
 
-For each key action, even when unasked, choose an [interaction pattern](INTERACTION.md) by context, frequency, risk and reversibility. Trace trigger, pending, result and recovery. Make feedback clear. Consider a [micro-interaction or transition](MOTION.md) for clarity, continuity or delight. Prefer an instant change when it works better. Show these choices in the design without reciting a checklist.
+For key actions, even when unasked, choose [interaction](INTERACTION.md) and [wording](INTERACTION.md#words-in-context) by context, frequency, risk and reversibility. Trace trigger, pending, result and recovery. Consider [motion](MOTION.md) for clarity, continuity or delight. Prefer an instant change when clearer.
+
+For collections and embedded pickers, [explore retrieval and return](DATA-NAVIGATION.md) from first visit to busiest day. Consider alternative patterns that clarify decisions. Match charts to decisions. Verify answers and linked selections.
 
 ## Visual judgment
 
-- Compose one surface. Use scale, alignment and whitespace to group content. Give borders and panels a job.
-- Let the subject shape the mark and layout. Explore silhouette, type and rhythm beyond tiled logos and repeated boxes.
-- Balance type, icons and padding across states. Reveal secondary options when needed.
-- Match each chart to a decision. Verify the answer and linked selections.
+**Visual economy.** Group by alignment and spacing. Use contrast, dividers or outlines to distinguish workspaces and controls. Preserve focus, selection and scroll cues.
+
+**Interaction proximity.** Consider the next repetition. Keep actions, feedback and warnings near affected values.
+
+**Progressive disclosure.** Reveal secondary choices as needed without hiding active conditions or recovery.
 
 ## Mandatory style sign-off
 
