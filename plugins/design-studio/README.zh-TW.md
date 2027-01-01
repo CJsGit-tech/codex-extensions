@@ -1,4 +1,4 @@
-# Design Studio · 0.10.0
+# Design Studio · 1.0.0
 
 [English](README.md)
 
@@ -49,6 +49,7 @@ python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect 
 
 ## 版本與條款
 
+- 1.0.0 — 將 0.10.0 的設計指南定為正式版，工作流程與工具維持不變。
 - 0.10.0 — 從產業情境探索[視覺與排版](skills/design-studio/CREATIVE.md#visual-judgment)，檢視[介面文案](skills/design-studio/INTERACTION.md#words-in-context)與[資料導覽](skills/design-studio/DATA-NAVIGATION.md)。試試「檢視工程師如何篩選失敗記錄、定位問題，再返回原本的選取位置。」
 - 0.9.1 — 宣告視覺設計完成前，必須檢查最新畫面的視覺對齊。可以說「請用原尺寸檢查這兩個按鈕，指出偏移的位置。」
 - 0.9.0 — 新增 `@Design Studio narrative`，頁面設計一律先交付 Markdown 敘事初稿。

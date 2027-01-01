@@ -1,6 +1,6 @@
 {
   "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name":"design-studio",
-  "version":"0.10.0",
+  "version":"1.0.0",
   "description":"Write a page-by-page Markdown design narrative, link wireframes, explore visual directions, prototype interactions and review dashboards."
 }

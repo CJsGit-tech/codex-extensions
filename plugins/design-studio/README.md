@@ -1,4 +1,4 @@
-# Design Studio · 0.10.0
+# Design Studio · 1.0.0
 
 [繁體中文](README.zh-TW.md)
 
@@ -48,6 +48,8 @@ python3 -B plugins/design-studio/skills/design-studio/scripts/studio.py inspect 
 Expect passing tests and Explore as the suggested stage. The helper reads the selected directory and reports local paths. Use non-sensitive briefs. The sync writer requires an explicit plan and --apply to write. Review plans and targets first. Stage suggestions are heuristic. The agent follows the approval steps without a file lock or background service.
 
 ## Release and terms
+
+1.0.0 marks the stable release of the design guidance introduced in 0.10.0. The workflow and tools are unchanged.
 
 0.10.0 connects [visual choices and typography](skills/design-studio/CREATIVE.md#visual-judgment) to the industry, with [interface writing](skills/design-studio/INTERACTION.md#words-in-context) and [record navigation](skills/design-studio/DATA-NAVIGATION.md). Try “Review how engineers filter failed runs, locate a fault and return to their selection.”
 
